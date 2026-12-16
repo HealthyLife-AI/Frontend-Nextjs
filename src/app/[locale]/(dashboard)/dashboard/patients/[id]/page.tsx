@@ -27,6 +27,7 @@ import { MealLogSection } from "@/components/followUp/MealLogSection";
 import { ReviewsPanel } from "@/components/followUp/ReviewsPanel";
 import { PatientAppointmentCard } from "@/components/appointments/PatientAppointmentCard";
 import { AlertSettingsCard } from "@/components/alerts/AlertSettingsCard";
+import { PatientTimezoneCard } from "@/components/clients/PatientTimezoneCard";
 import { MeasurementScheduleCard } from "@/components/healthRecords/MeasurementScheduleCard";
 import { CheckinCard } from "@/components/checkins/CheckinCard";
 import { FoodPreferencesCard } from "@/components/healthRecords/FoodPreferencesCard";
@@ -449,6 +450,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       <div role="tabpanel" id="patient-panel-settings" aria-labelledby="patient-tab-settings" hidden={tab !== "settings"} className="flex flex-col gap-6">
         <MeasurementScheduleCard subscriberId={id} readOnly={client.archived_at !== null} />
         <AlertSettingsCard subscriberId={id} readOnly={client.archived_at !== null} />
+        <PatientTimezoneCard subscriberId={id} readOnly={client.archived_at !== null} />
 
         {/* Account actions, away from the everyday actions in the header. */}
         <section className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between">
