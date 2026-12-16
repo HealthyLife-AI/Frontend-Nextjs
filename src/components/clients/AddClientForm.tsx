@@ -10,7 +10,7 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { CredentialsCard } from "@/components/clients/CredentialsCard";
 import { createClient, type PatientCredentials } from "@/lib/clients/api";
-import { COUNTRY_CODES, internationalPhone, usernameErrorKey } from "@/lib/clients/credentials";
+import { COUNTRY_CODES, defaultCountryCode, internationalPhone, localPhonePlaceholder, usernameErrorKey } from "@/lib/clients/credentials";
 import { GOAL_TYPES, type GoalType } from "@/lib/clients/types";
 
 
@@ -38,10 +38,10 @@ export function AddClientForm({
 } = {}) {
   const t = useTranslations("clients.add");
   const tGoals = useTranslations("healthRecords.goal");
-  const { authorizedFetch } = useAuth();
+  const { authorizedFetch, user } = useAuth();
 
   const [name, setName] = useState("");
-  const [countryCode, setCountryCode] = useState<string>(COUNTRY_CODES[0]);
+  const [countryCode, setCountryCode] = useState<string>(() => defaultCountryCode(user?.country));
   const [phone, setPhone] = useState("");
   const [username, setUsername] = useState("");
   const [goal, setGoal] = useState<GoalType>("weight_loss");
@@ -147,7 +147,7 @@ export function AddClientForm({
               type="tel"
               inputMode="tel"
               dir="ltr"
-              placeholder="599 123 456"
+              placeholder={localPhonePlaceholder(countryCode)}
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
