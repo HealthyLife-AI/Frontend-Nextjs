@@ -2161,6 +2161,7 @@
       "Asia_Damascus": "Damascus",
       "Africa_Cairo": "Cairo",
       "Europe_Istanbul": "Istanbul"
-    }
+    },
+    "appointmentTimesIn": "Times are in {zone} time ({offset})."
   }
 }
