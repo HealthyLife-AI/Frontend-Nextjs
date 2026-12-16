@@ -2161,6 +2161,7 @@
       "Asia_Damascus": "دمشق",
       "Africa_Cairo": "القاهرة",
       "Europe_Istanbul": "إسطنبول"
-    }
+    },
+    "appointmentTimesIn": "الأوقات بتوقيت {zone} ({offset})."
   }
 }
