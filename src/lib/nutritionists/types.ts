@@ -26,6 +26,8 @@ export type NutritionistProfile = {
    * than letting a nutritionist promote themselves by adding a field.
    */
   plan_tier: PlanTier | null;
+  /** X-01: the clinic zone (IANA); null = the server's SCHEDULE_TIMEZONE. */
+  timezone?: string | null;
   updated_at: string | null;
 };
 

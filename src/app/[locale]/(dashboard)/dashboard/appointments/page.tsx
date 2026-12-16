@@ -11,6 +11,8 @@ import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { BookAppointmentDialog } from "@/components/appointments/BookAppointmentDialog";
 import { RescheduleDialog } from "@/components/appointments/RescheduleDialog";
+import { useClinicZone } from "@/components/appointments/useClinicZone";
+import { ZoneNote } from "@/components/appointments/ZoneNote";
 import { cancelAppointment, closeAppointment, listAppointments, type Appointment } from "@/lib/appointments/api";
 
 const DAYS = 14;
@@ -26,6 +28,7 @@ export default function AppointmentsPage() {
   const t = useTranslations("appointments");
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
+  const zone = useClinicZone() ?? undefined;
   const [items, setItems] = useState<Appointment[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [cancelling, setCancelling] = useState<Appointment | null>(null);
@@ -48,8 +51,8 @@ export default function AppointmentsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const day = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
-  const time = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+  const day = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: zone });
+  const time = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone });
   const groups = new Map<string, Appointment[]>();
   for (const a of items ?? []) {
     const key = day.format(new Date(a.starts_at));
@@ -78,6 +81,7 @@ export default function AppointmentsPage() {
         subtitle={t("subtitle")}
         actions={<Button onClick={() => setBooking(true)}>{t("bookButton")}</Button>}
       />
+      {items && items.length > 0 && <ZoneNote zone={zone} />}
       {failed && <p role="alert" className="rounded-field bg-status-late-bg px-4 py-3 text-sm text-status-late">{t("loadFailed")}</p>}
       {items && items.length === 0 && (
         <div className="flex flex-col items-center gap-3 rounded-panel border border-border/70 bg-card p-8 text-center text-sm text-ink-muted shadow-panel">

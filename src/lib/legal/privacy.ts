@@ -7,7 +7,7 @@ import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
  * The date the published policy text was last changed. The one place to edit when the
  * policy is updated (together with the two files in content/legal/).
  */
-export const PRIVACY_LAST_UPDATED = "2026-10-29";
+export const PRIVACY_LAST_UPDATED = "2026-12-16";
 
 const FILES: Record<Locale, string> = { ar: "privacy.ar.md", en: "privacy.en.md" };
 
