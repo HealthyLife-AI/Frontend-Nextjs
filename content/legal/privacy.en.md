@@ -25,7 +25,7 @@ We collect only what the service needs. Health information is the most sensitive
 | Sleep and wellbeing | Sleep hours and quality, stress, mood, optional notes | You, only if you choose to log them |
 | Medical reports | Lab results, imaging, prescriptions or letters you upload | You, only after a separate consent (section 5) |
 | Appointments | Booked times and their status | You and your nutritionist |
-| Device and technical data | Push-notification token, notification preferences, app version, error and security logs (including IP address and time of access) | Your device and our servers |
+| Device and technical data | Push-notification token, notification preferences, app version, device model, crash reports, error and security logs (including IP address and time of access) | Your device and our servers |
 
 We do not collect your location, contacts, photos you do not choose to upload, or payment card details.
 
@@ -56,7 +56,7 @@ Some features use an AI language model to draft text for your nutritionist. The 
 
 What is never sent to the AI provider: your name, phone number, username, password, medical reports, free-text notes you write in requests or questionnaires, and your appointments.
 
-The AI provider is Groq. Zero Data Retention is turned on for our Groq account: Groq processes requests in the United States and does not store their content or the replies (\[Groq: Your data\](https://console.groq.com/docs/your-data)). Texts the AI writes for patients are checked automatically before they are shown: they may not mention diagnoses, medicines or calorie numbers, and are replaced with a fixed text if they do.
+The AI provider is Groq. Groq processes these requests in the United States; how long it keeps them is set by Groq's own data policy (\[Groq: Your data\](https://console.groq.com/docs/your-data)). Texts the AI writes for patients are checked automatically before they are shown: they may not mention diagnoses, medicines or calorie numbers, and are replaced with a fixed text if they do.
 
 ## 5. Medical reports
 
@@ -66,7 +66,7 @@ Uploading medical reports is optional and needs your separate consent, which you
 - **How they are stored:** encrypted on our servers, never on a public link. Location data and other hidden details are removed from photos when they are uploaded.
 - **What we do not do:** reports are never sent to the AI provider and are not used in summaries or statistics.
 - **Limits:** photos or PDF files, up to 10 MB each and 30 reports per account.
-- **Deleting:** you can delete any report in the app. It disappears immediately from your account and your nutritionist's view, and the file is permanently erased within 30 days. If you delete your account, all your reports are erased immediately.
+- **Deleting:** you can delete any report in the app. It disappears immediately from your account and your nutritionist's view, and the file is erased from our server within 30 days. If you delete your account, all your reports are erased from our server immediately. Encrypted backup copies (section 8) remain until those backups are deleted.
 
 Reports are for your nutritionist's context only. A nutritionist is not a physician; questions about test results should go to your doctor.
 
@@ -79,11 +79,17 @@ We use a small number of service providers to run the platform. They process dat
 | Provider | Purpose | Data involved |
 | --- | --- | --- |
 | Taqat (hosting) | Runs the server and database | All data stored on the platform |
-| Vercel | Hosts the nutritionist dashboard website | Data shown to nutritionists while they use the dashboard; nothing stored there |
+| Vercel | Hosts the website and the nutritionist dashboard | Pages and dashboard data pass through it while nutritionists use the dashboard, and the dashboard's sign-in cookie; Vercel keeps standard request logs (address visited, time, IP address) for a limited time |
 | Google Firebase Cloud Messaging | Delivers push notifications | Device token and the generic notification text |
+| Google Firebase Crashlytics | Crash reports from the mobile app | Error type and technical trace, app version, device model, operating system and an installation identifier; the text of error messages is removed in the app before sending |
 | Groq | Drafts and summaries (section 4) | Only the fields listed in section 4 |
-| Sentry (EU data region) | Error monitoring | Technical details of server errors; emails, phone numbers, Arabic text, request contents and user details are removed before sending |
-| Telegram | Off-site storage of daily database backups | Encrypted backup files only; Telegram cannot read their contents |
+| Sentry (EU data region) | Error monitoring for the server | Technical details of server errors; emails, phone numbers, Arabic text, request contents and user details are removed before sending |
+| Sentry (EU data region) | Error monitoring for the nutritionist dashboard | Technical details of errors in the nutritionist's browser; request contents, user details and web-address parameters are removed before sending, and the error message itself is kept |
+| Telegram | Off-site storage of daily backups of the database and of uploaded medical report files | Encrypted backup files only; Telegram cannot read their contents |
+| Google Sign-In | Lets nutritionists sign in to the dashboard with a Google account, if they choose to | The nutritionist's Google name, email address and profile picture; patients' data is not involved |
+| Email delivery provider | Sends nutritionists account emails such as email verification and password-reset links | The nutritionist's email address and the email itself; patients' data is not involved |
+
+When your nutritionist sends you your username and temporary password, they do it from their own WhatsApp; HealthyLife does not send that message. Change the temporary password after your first sign-in.
 
 We may disclose information if the law requires it, and only to the extent required. If HealthyLife is transferred to another organisation, your data would move only under this policy, and we would tell you first.
 
@@ -102,20 +108,20 @@ How we protect it:
 - passwords are stored only as one-way hashes; sign-in tokens on your phone are kept in the phone's secure storage;
 - each nutritionist can access only their own patients, and every request is checked on the server;
 - medical reports are encrypted at rest and every access is logged;
-- error logs are filtered so they do not contain health data;
-- the database is backed up every day. Each backup is encrypted on our server (AES-256) before it leaves it, and the encrypted file is kept off-site with a storage provider that cannot read it, because only HealthyLife holds the key.
+- error reports sent to our monitoring services are filtered as described in section 6; server logs stay on our server and only HealthyLife's technical team can read them;
+- the database and the medical report files are backed up every day. Each backup is encrypted on our server (AES-256) before it leaves it, and the encrypted file is kept off-site with a storage provider that cannot read it, because only HealthyLife holds the key.
 
 How long we keep it:
 
 | Data | Kept for |
 | --- | --- |
-| Account and health data | While your account is active, and 12 months after follow-up with your nutritionist ends, unless you ask us to delete it sooner |
-| Deleted medical reports | Erased within 30 days of deletion |
-| Security and access logs | 6 months |
-| Backups | Deleted within 30 days |
+| Account and health data | While your account is active. When your follow-up ends, your account is archived and kept until you, your nutritionist or we delete it; you can ask us to delete it at any time |
+| Deleted medical reports | Erased from our server within 30 days of deletion |
+| Server logs and medical-report access records | Kept on our server for security and troubleshooting; report access records are deleted with your account |
+| Backups | Kept encrypted off-site until we delete them; they are not yet deleted automatically |
 | AI usage records (token counts and cost only, no text) | 13 months |
 
-When you delete your account, your personal and health data are erased from the live system immediately and from backups within 30 days, as older backups are deleted.
+When you delete your account, your personal and health data are erased from the live system immediately. Copies remain inside the encrypted backups made before that day until those backups are deleted; a backup is opened only to restore the service after a failure.
 
 ## 9. Your rights and choices
 
@@ -127,6 +133,8 @@ You control your data. You can:
 - **withdraw consent:** for medical reports or data processing in general, in the app or by writing to us. Withdrawing does not affect what was done before;
 - **limit notifications and optional features:** turn off notification types, and skip optional logs such as sleep and mood;
 - **complain:** contact us first at abedalmufti@gmail.com; we reply within 30 days. You may also contact the data-protection authority where you live, if there is one.
+
+If you are a nutritionist, you can delete your own account from the dashboard's settings once you have no patients left on it.
 
 We may ask you to confirm your identity before acting on a request, so that no one else can access or delete your data.
 
