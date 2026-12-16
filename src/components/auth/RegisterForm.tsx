@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
 import { useAuth } from "./AuthProvider";
 import { AuthDivider } from "./AuthDivider";
 import { GOOGLE_ENABLED, GoogleButton } from "./GoogleButton";
@@ -46,6 +47,7 @@ export function RegisterForm() {
       password,
       password_confirmation: passwordConfirmation,
       locale,
+      terms_version: TERMS_LAST_UPDATED,
     });
 
     if (result.ok) {
@@ -136,7 +138,20 @@ export function RegisterForm() {
           {!submitting && <ArrowUpRight size={17} strokeWidth={2.2} className="rtl:-scale-x-100" />}
         </Button>
 
-        <p className="text-center text-xs leading-relaxed text-ink-muted">{tCommon("terms")}</p>
+        <p className="text-center text-xs leading-relaxed text-ink-muted">
+          {tCommon.rich("terms", {
+            terms: (chunks) => (
+              <Link href="/terms" target="_blank" className="font-semibold text-mkt-teal-deep underline underline-offset-2 hover:text-primary">
+                {chunks}
+              </Link>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" target="_blank" className="font-semibold text-mkt-teal-deep underline underline-offset-2 hover:text-primary">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </form>
 
       <p className="text-center text-sm text-ink-muted">

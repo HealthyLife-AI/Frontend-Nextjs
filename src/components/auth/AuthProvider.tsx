@@ -39,13 +39,15 @@ type RegisterPayload = {
   password_confirmation: string;
   /** The language of the verification e-mail (BE-17). */
   locale?: string;
+  /** The terms version shown on the sign-up screen; the server records its acceptance (FE-01). */
+  terms_version?: string;
 };
 
 type AuthContextValue = AuthState & {
   login: (email: string, password: string) => Promise<AuthActionResult>;
   register: (payload: RegisterPayload) => Promise<AuthActionResult>;
   /** "Continue with Google" — `accessToken` comes from Google Identity Services (GoogleButton). */
-  loginWithGoogle: (accessToken: string) => Promise<AuthActionResult>;
+  loginWithGoogle: (accessToken: string, termsVersion?: string) => Promise<AuthActionResult>;
   logout: () => Promise<void>;
   /**
    * Call Laravel's data API directly (clients, health profiles, foods,
@@ -290,11 +292,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const loginWithGoogle = useCallback(
-    async (accessToken: string): Promise<AuthActionResult> => {
+    async (accessToken: string, termsVersion?: string): Promise<AuthActionResult> => {
       const res = await fetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ access_token: accessToken }),
+        body: JSON.stringify(termsVersion ? { access_token: accessToken, terms_version: termsVersion } : { access_token: accessToken }),
       });
 
       if (!res.ok) return parseError(res);

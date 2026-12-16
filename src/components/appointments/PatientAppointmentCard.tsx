@@ -7,6 +7,8 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { BookAppointmentDialog } from "@/components/appointments/BookAppointmentDialog";
 import { RescheduleDialog } from "@/components/appointments/RescheduleDialog";
+import { useClinicZone } from "@/components/appointments/useClinicZone";
+import { ZoneNote } from "@/components/appointments/ZoneNote";
 import { listPatientAppointments, type Appointment } from "@/lib/appointments/api";
 
 /**
@@ -19,6 +21,7 @@ export function PatientAppointmentCard({ subscriberId, subscriberName, readOnly 
   const t = useTranslations("appointments");
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
+  const zone = useClinicZone();
   const [next, setNext] = useState<Appointment | null>(null);
   const [moving, setMoving] = useState<Appointment | null>(null);
   const [booking, setBooking] = useState(false);
@@ -61,7 +64,7 @@ export function PatientAppointmentCard({ subscriberId, subscriberName, readOnly 
     );
   }
 
-  const when = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(next.starts_at));
+  const when = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: zone ?? undefined }).format(new Date(next.starts_at));
 
   return (
     <section className="flex flex-col gap-3 rounded-panel border border-border/70 bg-card p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between">
@@ -72,6 +75,7 @@ export function PatientAppointmentCard({ subscriberId, subscriberName, readOnly 
           <p className="text-sm text-ink-muted">
             {when} · {t(`type.${next.type}`)} · {t(`channel.${next.channel}`)}
           </p>
+          <ZoneNote zone={zone} />
         </div>
       </div>
       {!readOnly && (
