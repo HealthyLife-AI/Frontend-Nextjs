@@ -56,7 +56,7 @@ Some features use an AI language model to draft text for your nutritionist. The 
 
 What is never sent to the AI provider: your name, phone number, username, password, medical reports, free-text notes you write in requests or questionnaires, and your appointments.
 
-The AI provider is Groq. Zero Data Retention is turned on for our Groq account: Groq processes requests in the United States and does not store their content or the replies (\[Groq: Your data\](https://console.groq.com/docs/your-data)). Texts the AI writes for patients are checked automatically before they are shown: they may not mention diagnoses, medicines or calorie numbers, and are replaced with a fixed text if they do.
+The AI provider is Groq. Groq processes these requests in the United States; how long it keeps them is set by Groq's own data policy (\[Groq: Your data\](https://console.groq.com/docs/your-data)). Texts the AI writes for patients are checked automatically before they are shown: they may not mention diagnoses, medicines or calorie numbers, and are replaced with a fixed text if they do.
 
 ## 5. Medical reports
 
