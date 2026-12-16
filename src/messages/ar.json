@@ -453,6 +453,7 @@
     "new": "جديد",
     "openRequest": "فتح الطلب",
     "openPatient": "فتح ملف المريض",
+    "whatsappFollowUp": "مراسلة {name} على واتساب",
     "read": "مقروء"
   },
   "plans": {

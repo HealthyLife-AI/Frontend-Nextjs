@@ -14,6 +14,8 @@ export type Alert = {
   subscriber_id: number;
   subscriber_name: string;
   subscriber_code: string;
+  /** The patient's number as stored; absent (older API) or null when there is none. */
+  subscriber_phone?: string | null;
   type: AlertType;
   severity: AlertSeverity;
   message: string;

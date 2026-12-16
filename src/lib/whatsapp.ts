@@ -12,3 +12,32 @@ export function whatsappHref(phone: string | null | undefined, text: string): st
 
 /** Optional link to the patient app; the message drops that line when it isn't configured. */
 export const PATIENT_APP_URL = process.env.NEXT_PUBLIC_PATIENT_APP_URL?.trim() || null;
+
+/** The alert types a nutritionist follows up with the patient by message. */
+type FollowUpAlert = "no_log" | "calories_exceeded" | "measurement_overdue" | "milestone";
+
+/**
+ * A2: the prefilled Arabic message for an adherence alert, addressed to the patient by first name. It is a
+ * patient-facing message, so it is Arabic whatever the dashboard language. Null for an alert that is not a
+ * follow-up (a request, a check-in flag, a report). Gentle on purpose: it asks, never scolds.
+ */
+export function alertFollowUpText(type: string, patientName: string): string | null {
+  const name = patientName.trim().split(/\s+/)[0] ?? "";
+  const hello = `مرحبًا ${name}`.trim();
+
+  const bodies: Record<FollowUpAlert, string> = {
+    no_log: "لاحظت أنك لم تسجّل وجباتك في الأيام الماضية. هل كل شيء بخير؟ إن واجهتك صعوبة أخبرني لأساعدك.",
+    calories_exceeded: "لاحظت أن سعراتك زادت عن هدفك في الأيام الماضية. لا تقلق، دعنا نراجع معًا ما يناسبك أكثر.",
+    measurement_overdue: "حان موعد تسجيل قياساتك الجديدة. هل تستطيع إضافتها في التطبيق هذا الأسبوع؟",
+    milestone: "أحسنت! لقد حققت إنجازًا جميلًا في رحلتك. يسعدني التزامك، واصل هكذا.",
+  };
+
+  return type in bodies ? `${hello}، ${bodies[type as FollowUpAlert]}` : null;
+}
+
+/** The wa.me link for that message, or null when the patient has no phone (or the alert is not a follow-up). */
+export function alertFollowUpHref(type: string, patientName: string, phone: string | null | undefined): string | null {
+  const text = alertFollowUpText(type, patientName);
+
+  return text && phone?.trim() ? whatsappHref(phone, text) : null;
+}
