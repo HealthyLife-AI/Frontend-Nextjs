@@ -7,6 +7,7 @@ import type { Food } from "@/lib/clients/types";
 import { AllergenNotice, PreferenceNote, useAllergenChecks } from "./AllergenChecks";
 import { FoodAutocomplete } from "./FoodAutocomplete";
 import { FoodTagBadges } from "@/components/foods/FoodTagBadges";
+import { KitchenStar } from "@/components/foods/KitchenStar";
 import { displayCalories, displayGrams, foodName, itemMacros, type EditableItem } from "./mealSlots";
 
 /**
@@ -62,6 +63,7 @@ export function MealItemRow({
           </span>
           <FoodTagBadges food={item.food} />
           <span className="shrink-0 text-xs tabular-nums text-ink-muted">{t("quantityGrams", { value: displayGrams(item.quantityGrams) })}</span>
+          <KitchenStar foodId={item.food.id} initial={item.food.in_kitchen} />
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <span className="text-sm font-medium tabular-nums text-ink">{t("caloriesValue", { value: displayCalories(macros.calories) })}</span>

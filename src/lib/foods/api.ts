@@ -68,3 +68,10 @@ export function setFoodCost(fetcher: Fetcher, id: number, costTier: string | nul
 export function listMyFoods(fetcher: Fetcher, page = 1) {
   return fetcher(`/foods/mine?page=${page}`).then((res) => parseJson<FoodPage>(res));
 }
+
+/** «مطبخي»: star or unstar a food. Idempotent; only an approved food can be starred. */
+export function setKitchen(fetcher: Fetcher, id: number, inKitchen: boolean) {
+  return fetcher(`/foods/${id}/kitchen`, { method: inKitchen ? "PUT" : "DELETE" }).then((res) =>
+    parseJson<{ food_id: number; in_kitchen: boolean }>(res)
+  );
+}

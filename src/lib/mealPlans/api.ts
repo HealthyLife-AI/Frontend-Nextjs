@@ -158,6 +158,12 @@ export function suggestPlanSummary(fetcher: Fetcher, subscriberId: number | stri
   );
 }
 
+/** «من مطبخي فقط»: the slots that had fewer than three of her foods, and every catalogue food used to fill them. */
+export type KitchenDraftReport = {
+  short_slots: ("breakfast" | "snack" | "lunch" | "dinner")[];
+  catalogue_items: { meal: string; food_id: number; role: "planned" | "alternative" }[];
+};
+
 /**
  * F-5 (PRD, P1): "Suggest a starting plan" — rule-based, always returns
  * a draft. `approvedCalories` is the figure typed into the decision card
@@ -169,7 +175,7 @@ export function generateAiDraft(
   subscriberId: number | string,
   approvedCalories?: number | null,
   // Phase 4, B6: soft preferences, off unless ticked.
-  options: { preferEconomical?: boolean; preferEasyPrep?: boolean } = {}
+  options: { preferEconomical?: boolean; preferEasyPrep?: boolean; onlyKitchen?: boolean } = {}
 ) {
   // `warnings`: "pending_allergy_proposal" while a patient-proposed allergy awaits approval; "ai_draft_limit_reached" (with `ai_limit`) when the monthly AI cap made this the rule-based draft.
   return fetcher(`/clients/${subscriberId}/meal-plans/ai-draft`, {
@@ -179,8 +185,9 @@ export function generateAiDraft(
       ...(approvedCalories ? { approved_calories: approvedCalories } : {}),
       ...(options.preferEconomical ? { prefer_economical: true } : {}),
       ...(options.preferEasyPrep ? { prefer_easy_prep: true } : {}),
+      ...(options.onlyKitchen ? { only_kitchen: true } : {}),
     }),
-  }).then((res) => parseJson<MealPlan & { warnings?: string[]; ai_limit?: { message_ar: string; message_en: string } | null }>(res));
+  }).then((res) => parseJson<MealPlan & { warnings?: string[]; ai_limit?: { message_ar: string; message_en: string } | null; kitchen?: KitchenDraftReport }>(res));
 }
 
 /** `name` is optional — see `MealPlan.name`'s note on why only a template ever has one. */
@@ -225,9 +232,9 @@ export function applyMealPlanTemplate(
 export type FoodSearchResponse = { data: Food[] };
 
 /** FR-25: prefix match on either language. `q` must be at least 2 characters. */
-export function searchFoods(fetcher: Fetcher, q: string, filters: { economical?: boolean; quickPrep?: boolean } = {}) {
+export function searchFoods(fetcher: Fetcher, q: string, filters: { economical?: boolean; quickPrep?: boolean; kitchen?: boolean } = {}) {
   // Phase 4, B4: the picker's chips. They filter the results, never what is already in the plan.
-  const extra = `${filters.economical ? "&economical=1" : ""}${filters.quickPrep ? "&quick_prep=1" : ""}`;
+  const extra = `${filters.economical ? "&economical=1" : ""}${filters.quickPrep ? "&quick_prep=1" : ""}${filters.kitchen ? "&kitchen=1" : ""}`;
 
   return fetcher(`/foods/search?q=${encodeURIComponent(q)}&per_page=10${extra}`).then((res) =>
     parseJson<FoodSearchResponse>(res)

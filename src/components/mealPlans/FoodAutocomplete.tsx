@@ -7,6 +7,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { searchFoods } from "@/lib/mealPlans/api";
 import { FoodTagBadges } from "@/components/foods/FoodTagBadges";
+import { KitchenStar } from "@/components/foods/KitchenStar";
 import type { Food } from "@/lib/clients/types";
 import { AllergenNotice, PreferenceNote, useAllergenChecks } from "./AllergenChecks";
 import { foodName } from "./mealSlots";
@@ -46,7 +47,10 @@ export function FoodAutocomplete({
   // Phase 4, B4: chips that narrow the search results (never what is already in the plan).
   const [economical, setEconomical] = useState(false);
   const [quickPrep, setQuickPrep] = useState(false);
+  // «مطبخي»: only the foods she has starred.
+  const [kitchenOnly, setKitchenOnly] = useState(false);
   const tTags = useTranslations("foodTags");
+  const tKitchen = useTranslations("kitchen");
   const [quantity, setQuantity] = useState("100");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -70,7 +74,7 @@ export function FoodAutocomplete({
     setLoading(true);
 
     const timer = setTimeout(async () => {
-      const result = await searchFoods(authorizedFetch, query.trim(), { economical, quickPrep });
+      const result = await searchFoods(authorizedFetch, query.trim(), { economical, quickPrep, kitchen: kitchenOnly });
       if (cancelled) return;
       const found = result.ok ? result.data.data : [];
       setResults(found);
@@ -84,7 +88,7 @@ export function FoodAutocomplete({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, authorizedFetch, request, economical, quickPrep]);
+  }, [query, authorizedFetch, request, economical, quickPrep, kitchenOnly]);
 
   // With a food picked, its warnings follow the quantity typed (a high index
   // of a small amount is not raised); the call waits for the typing to settle.
@@ -113,7 +117,10 @@ export function FoodAutocomplete({
     return (
       <div className="flex flex-col gap-2 rounded-field border border-primary/20 bg-primary/5 p-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-ink">{foodName(selected, locale)}</span>
+          <span className="flex min-w-0 items-center gap-1 text-sm font-medium text-ink">
+            {foodName(selected, locale)}
+            <KitchenStar foodId={selected.id} initial={selected.in_kitchen} />
+          </span>
           <button type="button" onClick={() => setSelected(null)} className="text-ink-muted hover:text-ink">
             <X size={16} />
           </button>
@@ -169,6 +176,7 @@ export function FoodAutocomplete({
           [
             ["economical", economical, setEconomical, tTags("chipEconomical")],
             ["quickPrep", quickPrep, setQuickPrep, tTags("chipQuickPrep")],
+            ["kitchen", kitchenOnly, setKitchenOnly, tKitchen("onlyMine")],
           ] as const
         ).map(([key, on, set, label]) => (
           <button
@@ -202,11 +210,11 @@ export function FoodAutocomplete({
               const Icon = conflict?.severity === "confirmed_allergy" ? ShieldAlert : AlertTriangle;
 
               return (
+                <div key={food.id} className="flex items-start border-b border-divider last:border-0 hover:bg-canvas">
                 <button
-                  key={food.id}
                   type="button"
                   onClick={() => setSelected(food)}
-                  className="flex w-full flex-col items-stretch gap-0.5 border-b border-divider px-3 py-2 text-start text-sm last:border-0 hover:bg-canvas"
+                  className="flex min-w-0 flex-1 flex-col items-stretch gap-0.5 px-3 py-2 text-start text-sm"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span className="flex min-w-0 items-center gap-1.5 text-ink">
@@ -226,6 +234,10 @@ export function FoodAutocomplete({
                   </span>
                   {(conflict || checks[food.id]?.unverified || (checks[food.id]?.nutrition_warnings?.length ?? 0) > 0) && <AllergenNotice check={checks[food.id]} compact />}
                 </button>
+                <span className="pe-1.5 pt-1">
+                  <KitchenStar foodId={food.id} initial={food.in_kitchen} />
+                </span>
+                </div>
               );
             })}
         </div>

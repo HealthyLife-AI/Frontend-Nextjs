@@ -115,7 +115,7 @@ export default function FoodsPage() {
                 {t("costFailed")}
               </p>
             )}
-            <FoodTable foods={results.data} empty={t("noResults")} onCostChange={changeCost} />
+            <FoodTable foods={results.data} empty={t("noResults")} onCostChange={changeCost} showKitchen />
             <Pager page={results.meta.current_page} lastPage={results.meta.last_page} total={results.meta.total} onPage={setPage} />
           </>
         ) : (

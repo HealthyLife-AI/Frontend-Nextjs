@@ -102,6 +102,10 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
   // Phase 4, B6: soft preferences for the draft, off by default.
   const [preferEconomical, setPreferEconomical] = useState(false);
   const [preferEasyPrep, setPreferEasyPrep] = useState(false);
+  // «من مطبخي فقط»: draft from her kitchen; a slot with too few of her foods says so after the draft.
+  const [onlyKitchen, setOnlyKitchen] = useState(false);
+  const [kitchenNote, setKitchenNote] = useState<{ slots: string[]; foods: string[] } | null>(null);
+  const tKitchen = useTranslations("kitchen");
   const tTags = useTranslations("foodTags");
   const [savingTemplate, setSavingTemplate] = useState(false);
   const [savingDecision, setSavingDecision] = useState(false);
@@ -459,7 +463,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
 
     setError(null);
     setGeneratingDraft(true);
-    const result = await generateAiDraft(authorizedFetch, subscriberId, approvedCalories ? Number(approvedCalories) : null, { preferEconomical, preferEasyPrep });
+    const result = await generateAiDraft(authorizedFetch, subscriberId, approvedCalories ? Number(approvedCalories) : null, { preferEconomical, preferEasyPrep, onlyKitchen });
     setGeneratingDraft(false);
 
     if (!result.ok) {
@@ -476,6 +480,23 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
     setNoticeReason(null);
     if (result.data.warnings?.includes("pending_allergy_proposal")) setPendingAllergy(true);
     setAiLimitReached(Boolean(result.data.ai_limit) || Boolean(result.data.warnings?.includes("ai_draft_limit_reached")));
+
+    // The catalogue foods the draft used where her kitchen had too few: named, so none passes as hers.
+    const short = result.data.kitchen?.short_slots ?? [];
+    if (short.length > 0) {
+      const used = new Set((result.data.kitchen?.catalogue_items ?? []).map((row) => row.food_id));
+      const names = new Map<number, string>();
+      for (const meal of result.data.meals) {
+        for (const item of meal.items) {
+          for (const row of [item, ...item.alternatives]) {
+            if (used.has(row.food.id)) names.set(row.food.id, foodName(row.food, locale));
+          }
+        }
+      }
+      setKitchenNote({ slots: short, foods: [...names.values()] });
+    } else {
+      setKitchenNote(null);
+    }
   }
 
   async function handleSaveAsTemplate() {
@@ -513,6 +534,13 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
         <p role="status" className="flex flex-wrap items-center gap-2 rounded-field border border-status-attention/30 bg-status-attention-bg px-3.5 py-2.5 text-sm text-ink">
           <Info size={17} className="shrink-0 text-status-attention" aria-hidden="true" />
           {t("aiLimitBanner")}
+        </p>
+      )}
+
+      {kitchenNote && (
+        <p role="status" className="flex flex-wrap items-center gap-2 rounded-field border border-status-attention/30 bg-status-attention-bg px-3.5 py-2.5 text-sm text-ink">
+          <Info size={17} className="shrink-0 text-status-attention" aria-hidden="true" />
+          {tKitchen("topUpNote", { slots: kitchenNote.slots.map((slot) => tKitchen(`slots.${slot}`)).join("، "), foods: kitchenNote.foods.join("، ") })}
         </p>
       )}
 
@@ -588,6 +616,10 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={preferEconomical} onChange={(e) => setPreferEconomical(e.target.checked)} className="accent-[var(--color-primary)]" />
               {tTags("preferEconomical")}
+            </label>
+            <label className="flex items-center gap-1.5">
+              <input type="checkbox" checked={onlyKitchen} onChange={(e) => setOnlyKitchen(e.target.checked)} className="accent-[var(--color-primary)]" />
+              {tKitchen("draftOnlyMine")}
             </label>
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={preferEasyPrep} onChange={(e) => setPreferEasyPrep(e.target.checked)} className="accent-[var(--color-primary)]" />
