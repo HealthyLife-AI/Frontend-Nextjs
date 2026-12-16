@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 
 /**
- * Shell for the public information pages (privacy policy, account
+ * Shell for the public information pages (privacy policy, terms, account
  * deletion): a slim top bar with the logo and the language switch, one
  * readable column, a small footer. Deliberately not the homepage header —
  * its links are in-page anchors (`#faq`) that mean nothing off the
@@ -49,6 +49,9 @@ export async function LegalPage({
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="font-semibold text-mkt-teal-deep hover:text-primary">
               {t("privacyPolicy")}
+            </Link>
+            <Link href="/terms" className="font-semibold text-mkt-teal-deep hover:text-primary">
+              {t("terms")}
             </Link>
             <Link href="/" className="font-semibold text-mkt-teal-deep hover:text-primary">
               {t("backHome")}

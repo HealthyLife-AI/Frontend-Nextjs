@@ -55,7 +55,7 @@
       "googleUnavailable": "Google sign-in isn't set up on this deployment yet. Use your e-mail and password instead.",
       "googleFailed": "Google sign-in didn't complete. Please try again.",
       "backToLogin": "Back to sign in",
-      "terms": "By continuing you agree to our terms of service and privacy policy."
+      "terms": "By continuing you agree to our <terms>terms of service</terms> and <privacy>privacy policy</privacy>."
     },
     "login": {
       "title": "Welcome back",
@@ -1388,7 +1388,8 @@
     "shell": {
       "backHome": "Back to the home page",
       "privacyPolicy": "Privacy policy",
-      "copyright": "© {year} HealthyLife AI"
+      "copyright": "© {year} HealthyLife AI",
+      "terms": "Terms of service"
     },
     "accountDeletion": {
       "title": "Delete your account",
@@ -1410,6 +1411,12 @@
     "privacy": {
       "title": "Privacy policy",
       "metaDescription": "The HealthyLife privacy policy: what information we collect, how we use and protect it, and your rights.",
+      "lastUpdated": "Last updated: {date}",
+      "switchLanguage": "العربية"
+    },
+    "terms": {
+      "title": "Terms of service",
+      "metaDescription": "The HealthyLife terms of service: what the service is, the responsibilities of nutritionists and patients, and how accounts end.",
       "lastUpdated": "Last updated: {date}",
       "switchLanguage": "العربية"
     }

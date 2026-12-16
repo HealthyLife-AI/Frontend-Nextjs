@@ -10,9 +10,9 @@ import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
  * decoration), a gradient hairline on top, and the locale switcher in
  * the bottom bar.
  *
- * Not included on purpose: social icons (no accounts behind them yet)
- * and a terms link (no page exists yet — plain text rather than a dead
- * link). The privacy policy links to /privacy. The year is computed.
+ * Not included on purpose: social icons (no accounts behind them yet).
+ * The privacy policy links to /privacy and the terms to /terms. The year
+ * is computed.
  */
 export async function HomeFooter() {
   const t = await getTranslations("home.footer");
@@ -51,7 +51,7 @@ export async function HomeFooter() {
             <span className={heading}>{t("supportLinks")}</span>
             <div className="flex flex-col gap-2.5">
               <Link href="/privacy" className={link}>{t("privacyPolicy")}</Link>
-              <span className="text-sm text-ink-muted">{t("terms")}</span>
+              <Link href="/terms" className={link}>{t("terms")}</Link>
               <Link href="/account-deletion" className={link}>{t("accountDeletion")}</Link>
               <a href={`mailto:${email}`} className={link}>{t("supportTechnical")}</a>
             </div>

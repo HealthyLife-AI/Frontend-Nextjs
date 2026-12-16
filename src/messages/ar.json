@@ -55,7 +55,7 @@
       "googleUnavailable": "تسجيل الدخول عبر Google غير مفعّل على هذا الخادم بعد. استخدم بريدك وكلمة المرور.",
       "googleFailed": "لم يكتمل تسجيل الدخول عبر Google. حاول مرة أخرى.",
       "backToLogin": "العودة لتسجيل الدخول",
-      "terms": "بمتابعتك فأنت توافق على شروط الخدمة وسياسة الخصوصية."
+      "terms": "بمتابعتك فأنت توافق على <terms>شروط الاستخدام</terms> و<privacy>سياسة الخصوصية</privacy>."
     },
     "login": {
       "title": "أهلًا بعودتك",
@@ -1388,7 +1388,8 @@
     "shell": {
       "backHome": "العودة إلى الصفحة الرئيسية",
       "privacyPolicy": "سياسة الخصوصية",
-      "copyright": "© {year} HealthyLife AI"
+      "copyright": "© {year} HealthyLife AI",
+      "terms": "شروط الاستخدام"
     },
     "accountDeletion": {
       "title": "حذف حسابك",
@@ -1410,6 +1411,12 @@
     "privacy": {
       "title": "سياسة الخصوصية",
       "metaDescription": "سياسة الخصوصية في HealthyLife: ما المعلومات التي نجمعها، وكيف نستخدمها ونحميها، وحقوقك فيها.",
+      "lastUpdated": "آخر تحديث: {date}",
+      "switchLanguage": "English"
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "metaDescription": "شروط استخدام HealthyLife: ما الخدمة، ومسؤوليات الأخصائيين والمرضى، وكيف تنتهي الحسابات.",
       "lastUpdated": "آخر تحديث: {date}",
       "switchLanguage": "English"
     }
