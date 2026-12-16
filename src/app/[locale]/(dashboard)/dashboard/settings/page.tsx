@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Briefcase, CalendarClock, Globe, Lock, User } from "lucide-react";
+import { Briefcase, CalendarClock, Clock, Globe, Lock, User } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { AvailabilitySettings } from "@/components/appointments/AvailabilitySettings";
+import { ClinicTimezoneSection } from "@/components/settings/ClinicTimezoneSection";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useNutritionistProfile } from "@/components/nutritionists/NutritionistProfileProvider";
 import { ProfileCompletion } from "@/components/settings/ProfileCompletion";
@@ -70,6 +71,7 @@ const LOCALE_LABELS: Record<string, string> = { ar: "العربية", en: "Engli
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const tAvailability = useTranslations("appointments.availability");
+  const tTimezones = useTranslations("timezones");
   const { user, authorizedFetch } = useAuth();
   const { setProfile: shareProfile } = useNutritionistProfile();
 
@@ -190,9 +192,10 @@ export default function SettingsPage() {
       { id: "account", label: t("accountSection"), icon: User },
       { id: "profile", label: t("profileSection"), icon: Briefcase },
       { id: "availability", label: tAvailability("title"), icon: CalendarClock },
+      { id: "timezone", label: tTimezones("clinicTitle"), icon: Clock },
       { id: "language", label: t("languageSection"), icon: Globe },
     ],
-    [t, tAvailability]
+    [t, tAvailability, tTimezones]
   );
 
   // Same rule as ProfileCompletionBanner for gender and WhatsApp (missing =
@@ -352,6 +355,8 @@ export default function SettingsPage() {
             </form>
 
             <AvailabilitySettings />
+
+            <ClinicTimezoneSection />
 
             <LanguageSection />
 
