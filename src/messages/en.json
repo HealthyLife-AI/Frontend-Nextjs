@@ -579,7 +579,7 @@
   "home": {
     "meta": {
       "title": "HealthyLife AI — Nutrition plans built faster, clients who stay on track",
-      "description": "The Arabic-first platform for clinical nutritionists: manage clients, design meal plans with local alternatives that are checked for allergies and glycemic load, follow up between visits, and get an alert the moment someone needs you."
+      "description": "The Arabic-first platform for clinical nutritionists: manage clients, design meal plans with local alternatives and warnings for recorded allergens and glycemic load, follow up between visits, and get an alert the moment someone needs you."
     },
     "nav": {
       "home": "Home",
@@ -662,7 +662,7 @@
       "step1Note": "Sign-in details sent over WhatsApp in one tap",
       "step2Number": "02",
       "step2Title": "Design their plan with alternatives",
-      "step2Body": "Pick meals from a rich local library, set flexible alternatives, and let the platform calculate calories and macros — and flag allergens, glycemic load and sodium as you build.",
+      "step2Body": "Pick meals from a rich local library, set flexible alternatives, and let the platform calculate calories and macros — and flag recorded allergens, glycemic load and sodium as you build.",
       "step2Note": "Cuts plan prep and editing time dramatically",
       "step3Number": "03",
       "step3Title": "Follow up between visits",
@@ -718,7 +718,7 @@
       "title": "Why clinics choose <highlight>HealthyLife</highlight>",
       "subtitle": "Built with practicing nutritionists, for the way an Arabic clinic actually works.",
       "item1Title": "AI-drafted nutrition plans",
-      "item1Body": "Generate a personalised draft in seconds — checked against their allergies, culturally right, and yours to edit before it reaches the client.",
+      "item1Body": "Generate a personalised draft in seconds — foods recorded as containing their allergens are left out, it's culturally right, and it's yours to review and edit before it reaches the client.",
       "item1Chip": "Higher accuracy, less time",
       "item2Title": "Integrated client management",
       "item2Body": "Profiles, measurements, health history and plans in one place — isolated per clinic, never mixed.",
@@ -752,9 +752,9 @@
     "clinical": {
       "eyebrow": "Clinical depth",
       "title": "Every plan is checked <highlight>as you build it</highlight>",
-      "subtitle": "Allergies, glycemic load, sodium and calories are checked on every food and alternative you add. The warnings guide you — the decision stays yours.",
+      "subtitle": "Recorded allergens, glycemic load, sodium and calories are checked for every food and alternative you add, and a food whose allergens aren't verified yet is marked. The warnings guide you — the decision stays yours.",
       "item1Title": "Allergy conflicts",
-      "item1Body": "Each food and alternative is checked against the client's approved allergies and intolerances — celiac counts as a gluten allergy.",
+      "item1Body": "Each food and alternative with recorded allergens is checked against the client's approved allergies and intolerances — celiac counts as a gluten allergy. A food whose allergens aren't verified yet is marked, so you check it yourself.",
       "item2Title": "Glycemic index and load",
       "item2Body": "For diabetes, insulin resistance and prediabetes, high-GI foods — and high loads for the amount you chose — are flagged.",
       "item3Title": "Calorie target and safe floor",
