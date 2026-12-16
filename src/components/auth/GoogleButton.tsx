@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
 import { useAuth } from "./AuthProvider";
 
 const GIS_SRC = "https://accounts.google.com/gsi/client";
@@ -106,7 +107,8 @@ export function GoogleButton({ onError, mode }: { onError: (message: string) => 
           onError(t("googleFailed"));
           return;
         }
-        const result = await loginWithGoogle(response.access_token);
+        // Only the sign-up screen shows the terms notice, so only it records acceptance (FE-01).
+        const result = await loginWithGoogle(response.access_token, mode === "register" ? TERMS_LAST_UPDATED : undefined);
         if (result.ok) {
           router.push("/dashboard");
           return;

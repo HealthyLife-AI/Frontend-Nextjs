@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useLocale } from "next-intl";
 import type { AuthUser } from "@/lib/auth/types";
+import { withRateLimitRetry } from "@/lib/rateLimit";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 
@@ -38,13 +39,15 @@ type RegisterPayload = {
   password_confirmation: string;
   /** The language of the verification e-mail (BE-17). */
   locale?: string;
+  /** The terms version shown on the sign-up screen; the server records its acceptance (FE-01). */
+  terms_version?: string;
 };
 
 type AuthContextValue = AuthState & {
   login: (email: string, password: string) => Promise<AuthActionResult>;
   register: (payload: RegisterPayload) => Promise<AuthActionResult>;
   /** "Continue with Google" — `accessToken` comes from Google Identity Services (GoogleButton). */
-  loginWithGoogle: (accessToken: string) => Promise<AuthActionResult>;
+  loginWithGoogle: (accessToken: string, termsVersion?: string) => Promise<AuthActionResult>;
   logout: () => Promise<void>;
   /**
    * Call Laravel's data API directly (clients, health profiles, foods,
@@ -164,7 +167,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
    */
   const refreshAccessToken = useCallback(async (): Promise<string | null> => {
     try {
-      const res = await fetch("/api/auth/refresh", { method: "POST" });
+      const res = await withRateLimitRetry(() => fetch("/api/auth/refresh", { method: "POST" }));
       if (!res.ok) return null;
 
       const { access_token: accessToken } = await res.json();
@@ -189,9 +192,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
-        const meRes = await fetch("/api/auth/me", {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        });
+        const meRes = await withRateLimitRetry(() =>
+          fetch("/api/auth/me", {
+            headers: { Authorization: `Bearer ${accessToken}` },
+          })
+        );
 
         if (!meRes.ok) {
           clearSession();
@@ -209,12 +214,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const authorizedFetch = useCallback(
     async (path: string, init: RequestInit = {}): Promise<Response> => {
+      // FE-16: a 429 is retried after Retry-After (lib/rateLimit), never handed
+      // to the page as if the list were empty.
       const doRequest = (token: string) =>
-        fetch(`${LARAVEL_API_URL}${path}`, {
-          ...init,
-          // The language the dashboard shows, so the API answers its refusals in it (BE-17).
-          headers: { "Accept-Language": locale, ...init.headers, Authorization: `Bearer ${token}` },
-        });
+        withRateLimitRetry(() =>
+          fetch(`${LARAVEL_API_URL}${path}`, {
+            ...init,
+            // The language the dashboard shows, so the API answers its refusals in it (BE-17).
+            headers: { "Accept-Language": locale, ...init.headers, Authorization: `Bearer ${token}` },
+          })
+        );
 
       let response: Response | undefined;
 
@@ -283,11 +292,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const loginWithGoogle = useCallback(
-    async (accessToken: string): Promise<AuthActionResult> => {
+    async (accessToken: string, termsVersion?: string): Promise<AuthActionResult> => {
       const res = await fetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ access_token: accessToken }),
+        body: JSON.stringify(termsVersion ? { access_token: accessToken, terms_version: termsVersion } : { access_token: accessToken }),
       });
 
       if (!res.ok) return parseError(res);
