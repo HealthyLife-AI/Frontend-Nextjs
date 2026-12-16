@@ -42,7 +42,7 @@ We work to keep the service available and its data backed up, but we cannot prom
 
 ## 8. Fees
 
-Using HealthyLife is currently free of charge. If paid plans are introduced, their prices and terms will be shown before you can choose one, and nothing will be charged without your agreement.
+HealthyLife is free for a nutritionist with up to 5 active patients, and always free for patients. Plans for more active patients, and their prices, are shown before you can choose one; nothing is charged without your agreement. Prices may change: we will tell you in advance, and a change never applies to a period you have already paid for.
 
 ## 9. Responsibility
 
