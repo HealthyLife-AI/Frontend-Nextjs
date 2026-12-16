@@ -1129,6 +1129,12 @@
     "addButton": "Add food",
     "addTitle": "Add a new food",
     "addNote": "Sent for review — it becomes available to you and every nutritionist in plans as soon as an admin approves it.",
+    "visibilityLabel": "Who can use this food",
+    "visibilityPrivate": "Just for me",
+    "visibilityPublic": "Suggest to the catalogue",
+    "addNotePrivate": "Usable right away, by you and your patients only. It joins «My kitchen».",
+    "submitPrivate": "Add my food",
+    "addedPrivate": "Food added to your kitchen. Only you and your patients can use it.",
     "submit": "Send for review",
     "submitted": "Food sent for review.",
     "mySubmissions": "My added foods",
@@ -1148,6 +1154,7 @@
       "nutritionist": "Nutritionist"
     },
     "status": {
+      "private": "Private",
       "approved": "Approved",
       "pending": "In review",
       "rejected": "Rejected"

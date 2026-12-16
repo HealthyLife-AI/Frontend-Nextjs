@@ -125,7 +125,7 @@ export function FoodTable({
                 )}
                 {showStatus && (
                   <td className="px-3 py-3">
-                    <Badge tone={STATUS_TONE[food.status]}>{t(`status.${food.status}`)}</Badge>
+                    <Badge tone={STATUS_TONE[food.status]}>{t(food.is_private ? "status.private" : `status.${food.status}`)}</Badge>
                   </td>
                 )}
                 {actions && <td className="px-5 py-3 text-end">{actions(food)}</td>}

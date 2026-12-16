@@ -9,7 +9,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { FoodForm } from "@/components/foods/FoodForm";
 import { FoodTable, Pager } from "@/components/foods/FoodTable";
-import { listMyFoods, searchCatalog, setFoodCost, submitFood, type CatalogFood, type FoodPage } from "@/lib/foods/api";
+import { addMyFood, listMyFoods, searchCatalog, setFoodCost, submitFood, type CatalogFood, type FoodPage } from "@/lib/foods/api";
 
 /**
  * Nutritionist's view of the food catalog: search the approved database
@@ -27,7 +27,8 @@ export default function FoodsPage() {
   const [results, setResults] = useState<FoodPage | null>(null);
   const [mine, setMine] = useState<FoodPage | null>(null);
   const [adding, setAdding] = useState(false);
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState<"private" | "review" | null>(null);
+  const [visibility, setVisibility] = useState<"private" | "public">("private");
   const [costError, setCostError] = useState(false);
 
   const term = query.trim();
@@ -82,10 +83,10 @@ export default function FoodsPage() {
         }
       />
 
-      {notice && (
+      {notice !== null && (
         <p role="status" className="flex items-center gap-2 rounded-field bg-status-on-track-bg px-4 py-3 text-sm font-semibold text-status-on-track">
           <CheckCircle2 size={18} />
-          {t("submitted")}
+          {t(notice === "private" ? "addedPrivate" : "submitted")}
         </p>
       )}
 
@@ -133,15 +134,31 @@ export default function FoodsPage() {
       </section>
 
       <Dialog open={adding} onClose={() => setAdding(false)} title={t("addTitle")} size="lg">
-        <p className="mb-4 rounded-field bg-mkt-mint-bg px-4 py-3 text-sm text-mkt-teal-deep">{t("addNote")}</p>
+        <fieldset className="mb-4 grid gap-2 sm:grid-cols-2">
+          <legend className="sr-only">{t("visibilityLabel")}</legend>
+          {(["private", "public"] as const).map((v) => (
+            <label
+              key={v}
+              className={`flex cursor-pointer flex-col gap-1 rounded-field border px-4 py-3 text-sm transition-colors ${
+                visibility === v ? "border-primary bg-primary/5" : "border-border hover:border-primary/30"
+              }`}
+            >
+              <span className="flex items-center gap-2 font-semibold text-ink">
+                <input type="radio" name="visibility" value={v} checked={visibility === v} onChange={() => setVisibility(v)} className="accent-primary" />
+                {t(v === "private" ? "visibilityPrivate" : "visibilityPublic")}
+              </span>
+              <span className="text-ink-muted">{t(v === "private" ? "addNotePrivate" : "addNote")}</span>
+            </label>
+          ))}
+        </fieldset>
         <FoodForm
-          submitLabel={t("submit")}
+          submitLabel={t(visibility === "private" ? "submitPrivate" : "submit")}
           onCancel={() => setAdding(false)}
           onSubmit={async (payload) => {
-            const result = await submitFood(authorizedFetch, payload);
+            const result = visibility === "private" ? await addMyFood(authorizedFetch, payload) : await submitFood(authorizedFetch, payload);
             if (!result.ok) return { ok: false, error: result.error };
             setAdding(false);
-            setNotice(true);
+            setNotice(visibility === "private" ? "private" : "review");
             loadMine();
             return { ok: true };
           }}
