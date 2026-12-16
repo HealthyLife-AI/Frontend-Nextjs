@@ -12,7 +12,13 @@
 
 export type Fetcher = (path: string, init?: RequestInit) => Promise<Response>;
 
-export type ApiError = { message: string; errors?: Record<string, string[]> };
+export type ApiError = {
+  message: string;
+  errors?: Record<string, string[]>;
+  /** A stable machine-readable reason some refusals carry (ApiCodeException on the server). */
+  code?: string;
+  [extra: string]: unknown;
+};
 
 export type ApiResult<T> =
   | { ok: true; data: T }

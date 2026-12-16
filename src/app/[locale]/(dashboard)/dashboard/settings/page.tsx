@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Briefcase, CalendarClock, Clock, Globe, Lock, User } from "lucide-react";
+import { Briefcase, CalendarClock, Clock, Globe, Lock, User, UserX } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -10,6 +10,7 @@ import { AvailabilitySettings } from "@/components/appointments/AvailabilitySett
 import { ClinicTimezoneSection } from "@/components/settings/ClinicTimezoneSection";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useNutritionistProfile } from "@/components/nutritionists/NutritionistProfileProvider";
+import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
 import { ProfileCompletion } from "@/components/settings/ProfileCompletion";
 import { ProfilePreview } from "@/components/settings/ProfilePreview";
 import { SettingsNav } from "@/components/settings/SettingsNav";
@@ -194,6 +195,7 @@ export default function SettingsPage() {
       { id: "availability", label: tAvailability("title"), icon: CalendarClock },
       { id: "timezone", label: tTimezones("clinicTitle"), icon: Clock },
       { id: "language", label: t("languageSection"), icon: Globe },
+      { id: "delete-account", label: t("deleteAccount.title"), icon: UserX },
     ],
     [t, tAvailability, tTimezones]
   );
@@ -359,6 +361,8 @@ export default function SettingsPage() {
             <ClinicTimezoneSection />
 
             <LanguageSection />
+
+            <DeleteAccountSection />
 
             {/* Shown once the profile footer has scrolled away, so save / discard stay at hand. */}
             {dirty && (

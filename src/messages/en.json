@@ -565,6 +565,25 @@
       "add": "Add",
       "addField": "Add {field}",
       "done": "Your profile is complete"
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "description": "Permanently delete your account and data.",
+      "open": "Delete my account",
+      "whatGoes": "Your account, professional profile, appointments and templates are deleted, and every session ends.",
+      "patientsFirst": "No patient is deleted with it: delete your patients first, from each patient's page.",
+      "noUndo": "This cannot be undone.",
+      "confirmationLabel": "Password",
+      "confirmationHint": "If you created your account with Google sign-in, type your email address instead.",
+      "confirmationRequired": "Type your password to confirm.",
+      "confirmationWrong": "The password is incorrect.",
+      "hasPatients": "Your account can't be deleted while you still have {count, plural, one {# patient} other {# patients}}, archived ones included.",
+      "toPatients": "Go to patients",
+      "admin": "An admin account can't be deleted from settings.",
+      "failed": "The account could not be deleted. Try again.",
+      "confirm": "Delete my account permanently",
+      "deleting": "Deleting…",
+      "cancel": "Cancel"
     }
   },
   "aiSummary": {
