@@ -2123,5 +2123,45 @@
       "ok": "OK",
       "low": "Low"
     }
+  },
+  "timezones": {
+    "clinicTitle": "Time zone",
+    "clinicHelper": "Your clinic's time zone. It decides \"today\" for patients whose phone hasn't shared its zone yet.",
+    "clinicLabel": "Clinic time zone",
+    "notSaved": "Not saved yet: this browser's zone is suggested.",
+    "patientTitle": "Patient's time zone",
+    "patientHelper": "The patient's days (today's meals, the day view, adherence) follow this zone. Change it only if their phone's zone is wrong.",
+    "inUse": "In use: {zone}",
+    "overrideLabel": "Set a zone for this patient",
+    "noOverride": "No override (use the phone's zone)",
+    "source": {
+      "override": "set by you",
+      "phone": "from the patient's phone",
+      "clinic": "your clinic zone",
+      "server": "server default"
+    },
+    "save": "Save",
+    "saved": "Time zone saved.",
+    "saveFailed": "Couldn't save the time zone. Try again.",
+    "loadFailed": "Couldn't load the time zone.",
+    "zones": {
+      "Asia_Gaza": "Gaza",
+      "Asia_Hebron": "West Bank (Hebron)",
+      "Asia_Jerusalem": "Jerusalem",
+      "Asia_Amman": "Amman",
+      "Asia_Aden": "Yemen (Aden)",
+      "Asia_Kuwait": "Kuwait",
+      "Asia_Riyadh": "Riyadh",
+      "Asia_Qatar": "Doha",
+      "Asia_Bahrain": "Bahrain",
+      "Asia_Dubai": "Dubai",
+      "Asia_Muscat": "Muscat",
+      "Asia_Baghdad": "Baghdad",
+      "Asia_Beirut": "Beirut",
+      "Asia_Damascus": "Damascus",
+      "Africa_Cairo": "Cairo",
+      "Europe_Istanbul": "Istanbul"
+    },
+    "appointmentTimesIn": "Times are in {zone} time ({offset})."
   }
 }
