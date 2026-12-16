@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Briefcase, CalendarClock, Globe, Lock, User } from "lucide-react";
+import { Briefcase, CalendarClock, Globe, Lock, User, UserX } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { AvailabilitySettings } from "@/components/appointments/AvailabilitySettings";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useNutritionistProfile } from "@/components/nutritionists/NutritionistProfileProvider";
+import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
 import { ProfileCompletion } from "@/components/settings/ProfileCompletion";
 import { ProfilePreview } from "@/components/settings/ProfilePreview";
 import { SettingsNav } from "@/components/settings/SettingsNav";
@@ -191,6 +192,7 @@ export default function SettingsPage() {
       { id: "profile", label: t("profileSection"), icon: Briefcase },
       { id: "availability", label: tAvailability("title"), icon: CalendarClock },
       { id: "language", label: t("languageSection"), icon: Globe },
+      { id: "delete-account", label: t("deleteAccount.title"), icon: UserX },
     ],
     [t, tAvailability]
   );
@@ -354,6 +356,8 @@ export default function SettingsPage() {
             <AvailabilitySettings />
 
             <LanguageSection />
+
+            <DeleteAccountSection />
 
             {/* Shown once the profile footer has scrolled away, so save / discard stay at hand. */}
             {dirty && (
