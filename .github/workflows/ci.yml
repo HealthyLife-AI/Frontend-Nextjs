@@ -37,6 +37,10 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit -p .
 
+      # Plain unit tests with Node's own runner: no test framework installed.
+      - name: Unit tests
+        run: npm test
+
       # No secrets are given to the build: the bundle must build from the
       # public defaults alone, as it does for a fork PR.
       - name: Build
