@@ -2131,6 +2131,11 @@
       "low": "Low"
     }
   },
+  "rateLimit": {
+    "retrying": "Too many requests right now. Retrying in a moment…",
+    "failed": "Some data on this page didn't load because of too many requests, so an empty list here may be wrong.",
+    "reload": "Reload"
+  },
   "timezones": {
     "clinicTitle": "Time zone",
     "clinicHelper": "Your clinic's time zone. It decides \"today\" for patients whose phone hasn't shared its zone yet.",

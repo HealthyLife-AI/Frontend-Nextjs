@@ -31,6 +31,13 @@ export async function POST(request: NextRequest) {
     { method: "POST", body: JSON.stringify({ refresh_token: refreshToken }) }
   );
 
+  // FE-16: a throttled refresh never reached the controller, so the token is
+  // still good. Keep the cookie and pass the 429 on; the client waits and
+  // retries (lib/rateLimit) instead of being signed out.
+  if (status === 429) {
+    return NextResponse.json(data, { status });
+  }
+
   if (!ok || !data) {
     const response = NextResponse.json(data, { status });
     clearRefreshCookie(response);
