@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Locale } from "@/i18n/routing";
+import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
 
 /**
  * The date the published policy text was last changed. The one place to edit when the
@@ -29,8 +30,7 @@ export async function loadPrivacyPolicy(locale: Locale): Promise<string> {
   return loadLegalMarkdown(FILES[locale]);
 }
 
-/** The date the published terms of service were last changed (with content/legal/terms.*.md). */
-export const TERMS_LAST_UPDATED = "2026-12-16";
+export { TERMS_LAST_UPDATED };
 
 /** "16 ديسمبر 2026" / "16 December 2026". */
 export function formatTermsDate(locale: Locale): string {

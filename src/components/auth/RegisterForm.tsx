@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
 import { useAuth } from "./AuthProvider";
 import { AuthDivider } from "./AuthDivider";
 import { GOOGLE_ENABLED, GoogleButton } from "./GoogleButton";
@@ -46,6 +47,7 @@ export function RegisterForm() {
       password,
       password_confirmation: passwordConfirmation,
       locale,
+      terms_version: TERMS_LAST_UPDATED,
     });
 
     if (result.ok) {
