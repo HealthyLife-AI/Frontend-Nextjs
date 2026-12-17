@@ -453,6 +453,7 @@
     "new": "New",
     "openRequest": "Open request",
     "openPatient": "Open patient file",
+    "whatsappFollowUp": "Message {name} on WhatsApp",
     "read": "Read"
   },
   "plans": {

@@ -15,6 +15,7 @@ import {
   ClipboardList,
   FileText,
   Flame,
+  MessageCircle,
   MessageSquareMore,
   Ruler,
   TriangleAlert,
@@ -35,6 +36,7 @@ import type { Alert, AlertSeverity, AlertType } from "@/lib/alerts/types";
 import { listClients } from "@/lib/clients/api";
 import type { Client } from "@/lib/clients/types";
 import { formatListDateTime } from "@/lib/format/date";
+import { alertFollowUpHref } from "@/lib/whatsapp";
 
 const TYPE_ICON: Record<AlertType, LucideIcon> = {
   no_log: CalendarX,
@@ -393,6 +395,8 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
   // false for it same as an open problem, so the tag is type-gated, not
   // field-gated (see lib/alerts/types.ts).
   const showsResolution = alert.type !== "milestone";
+  // A2: one tap opens WhatsApp with an Arabic message for this alert; only when the patient has a phone.
+  const whatsappLink = alertFollowUpHref(alert.type, alert.subscriber_name, alert.subscriber_phone);
 
   // A request alert opens that request; without its id (an API that does
   // not send `quick_request_id` yet) it opens the requests list.
@@ -435,6 +439,18 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
         >
           {action.label}
         </Link>
+        {whatsappLink && (
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("whatsappFollowUp", { name: alert.subscriber_name })}
+            title={t("whatsappFollowUp", { name: alert.subscriber_name })}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-field border border-border text-ink-muted transition-colors hover:border-primary/40 hover:bg-canvas hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          >
+            <MessageCircle size={18} strokeWidth={1.9} aria-hidden="true" />
+          </a>
+        )}
         {unread ? (
           <button
             type="button"
