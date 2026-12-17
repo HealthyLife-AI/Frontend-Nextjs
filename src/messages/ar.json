@@ -2194,5 +2194,18 @@
       "Europe_Istanbul": "إسطنبول"
     },
     "appointmentTimesIn": "الأوقات بتوقيت {zone} ({offset})."
+  },
+  "kitchen": {
+    "add": "أضف إلى مطبخي",
+    "remove": "أزل من مطبخي",
+    "onlyMine": "من مطبخي فقط",
+    "draftOnlyMine": "من مطبخي فقط",
+    "topUpNote": "عندك أقل من 3 أطعمة في مطبخك تناسب هذه الوجبات: {slots}. أكملناها من الكتالوج بهذه الأطعمة: {foods}.",
+    "slots": {
+      "breakfast": "الفطور",
+      "snack": "السناك",
+      "lunch": "الغداء",
+      "dinner": "العشاء"
+    }
   }
 }

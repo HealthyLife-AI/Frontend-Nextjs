@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/Badge";
+import { KitchenStar } from "@/components/foods/KitchenStar";
 import { COST_TIERS, type CatalogFood } from "@/lib/foods/api";
 
 const STATUS_TONE = { approved: "success", pending: "warning", rejected: "danger" } as const;
@@ -14,6 +15,7 @@ export function FoodTable({
   showSource = true,
   showMissing = false,
   onCostChange,
+  showKitchen = false,
   actions,
   empty,
 }: {
@@ -24,6 +26,8 @@ export function FoodTable({
   showMissing?: boolean;
   /** Nutritionist: an inline cost selector ("التكلفة في بلدك") that writes the tier for their own country. */
   onCostChange?: (food: CatalogFood, tier: string | null) => void;
+  /** Nutritionist: a star beside each name that puts the food in her kitchen («مطبخي»). */
+  showKitchen?: boolean;
   actions?: (food: CatalogFood) => ReactNode;
   empty?: ReactNode;
 }) {
@@ -63,7 +67,10 @@ export function FoodTable({
             return (
               <tr key={food.id} className="border-b border-divider last:border-0 hover:bg-mkt-mint-bg/40">
                 <td className="max-w-[340px] px-5 py-3">
-                  <div className="truncate font-bold text-ink">{primary}</div>
+                  <div className="flex items-center gap-1">
+                    <span className="min-w-0 truncate font-bold text-ink">{primary}</span>
+                    {showKitchen && <KitchenStar foodId={food.id} initial={food.in_kitchen} />}
+                  </div>
                   {secondary && secondary !== primary && (
                     <div className="truncate text-xs text-ink-muted" dir={locale === "ar" ? "ltr" : "rtl"}>
                       {secondary}

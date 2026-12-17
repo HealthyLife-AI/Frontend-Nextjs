@@ -2194,5 +2194,18 @@
       "Europe_Istanbul": "Istanbul"
     },
     "appointmentTimesIn": "Times are in {zone} time ({offset})."
+  },
+  "kitchen": {
+    "add": "Add to my kitchen",
+    "remove": "Remove from my kitchen",
+    "onlyMine": "My kitchen only",
+    "draftOnlyMine": "From my kitchen only",
+    "topUpNote": "Your kitchen has fewer than 3 foods that suit: {slots}. We filled them from the catalogue with: {foods}.",
+    "slots": {
+      "breakfast": "Breakfast",
+      "snack": "Snack",
+      "lunch": "Lunch",
+      "dinner": "Dinner"
+    }
   }
 }
