@@ -4,7 +4,7 @@ import { type Fetcher, parseJson } from "@/lib/api";
 export type FoodStatus = "approved" | "pending" | "rejected";
 
 /** A catalog food as the API returns it, including review status. */
-export type CatalogFood = Food & { status: FoodStatus };
+export type CatalogFood = Food & { status: FoodStatus; is_private?: boolean };
 
 export type FoodPage = {
   data: CatalogFood[];
@@ -46,6 +46,15 @@ export function searchCatalog(fetcher: Fetcher, q: string, page = 1) {
 /** Nutritionist: submit a local food for admin review (BR-5 — pending until approved). */
 export function submitFood(fetcher: Fetcher, payload: FoodInput) {
   return fetcher("/foods", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).then((res) => parseJson<CatalogFood>(res));
+}
+
+/** "Add my food": approved at once, private to her and her patients, and in her kitchen. */
+export function addMyFood(fetcher: Fetcher, payload: FoodInput) {
+  return fetcher("/foods/private", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
