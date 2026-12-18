@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RecipeForm } from "@/components/recipes/RecipeForm";
-import { archiveRecipe, listRecipes, saveRecipe, type Recipe } from "@/lib/recipes/api";
+import { archiveRecipe, listRecipes, saveRecipe, updateRecipePlans, type Recipe } from "@/lib/recipes/api";
 
 /**
  * Her recipes: a dish built from ingredients, with calories, macros and allergens computed from them. A recipe a plan
@@ -23,6 +23,7 @@ export default function RecipesPage() {
   const [recipes, setRecipes] = useState<Recipe[] | null>(null);
   const [editing, setEditing] = useState<Recipe | "new" | null>(null);
   const [notice, setNotice] = useState<"saved" | "versioned" | "archived" | null>(null);
+  const [planResult, setPlanResult] = useState<{ updated: number; review: number } | "failed" | null>(null);
   const [confirmArchive, setConfirmArchive] = useState<Recipe | null>(null);
 
   const load = useCallback(() => {
@@ -55,6 +56,12 @@ export default function RecipesPage() {
         <p role="status" className="flex items-center gap-2 rounded-field bg-status-on-track-bg px-4 py-3 text-sm font-semibold text-status-on-track-ink">
           <CheckCircle2 size={18} />
           {t(`notice.${notice}`)}
+        </p>
+      )}
+
+      {planResult !== null && (
+        <p role="status" className={`rounded-field px-4 py-3 text-sm font-semibold ${planResult === "failed" || planResult.review > 0 ? "bg-status-attention-bg text-status-attention-ink" : "bg-status-on-track-bg text-status-on-track-ink"}`}>
+          {planResult === "failed" ? t("plansFailed") : t("plansUpdated", { updated: planResult.updated, review: planResult.review })}
         </p>
       )}
 
@@ -107,6 +114,18 @@ export default function RecipesPage() {
                       {tGroup(g as never)}
                     </span>
                   ))
+                )}
+                {r.version > 1 && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await updateRecipePlans(authorizedFetch, r.id);
+                      setPlanResult(res.ok ? { updated: res.data.updated, review: res.data.needs_review.length } : "failed");
+                    }}
+                    className="rounded-full border border-primary/40 px-2.5 py-1 text-primary hover:bg-primary/5"
+                  >
+                    {t("updatePlans")}
+                  </button>
                 )}
                 {!r.grams_loggable && <span className="rounded-full bg-canvas px-2.5 py-1 text-ink-soft">{t("servingsOnly")}</span>}
               </div>
