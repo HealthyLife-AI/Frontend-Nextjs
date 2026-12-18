@@ -25,7 +25,8 @@
     "appointments": "Appointments",
     "requests": "Requests",
     "openRequestsBadge": "{count, plural, one {1 open request} other {# open requests}}",
-    "posts": "Tips"
+    "posts": "Tips",
+    "recipes": "Recipes"
   },
   "emailVerification": {
     "verify": {
@@ -2214,6 +2215,45 @@
       "snack": "Snack",
       "lunch": "Lunch",
       "dinner": "Dinner"
+    }
+  },
+  "recipes": {
+    "eyebrow": "Recipes",
+    "title": "My recipes",
+    "subtitle": "Build a dish from ingredients. Calories, macros and allergens are worked out for you, and you can put it in a plan like any food.",
+    "add": "Add recipe",
+    "addTitle": "New recipe",
+    "editTitle": "Edit recipe",
+    "empty": "No recipes yet. Add your first dish.",
+    "name": "Recipe name",
+    "servings": "Servings",
+    "cookedWeight": "Cooked weight (g), optional",
+    "cookedWeightHint": "Without it the recipe is logged in servings only.",
+    "ingredients": "Ingredients",
+    "ingredientsEmpty": "Add at least one ingredient.",
+    "addIngredient": "Add ingredient",
+    "removeIngredient": "Remove ingredient",
+    "grams": "Grams",
+    "note": "Note (e.g. chopped)",
+    "steps": "Steps",
+    "stepsHint": "One step per line",
+    "versionNote": "If a plan or a patient's log already uses this recipe, saving creates a new version. Existing plans keep the old one until you update them.",
+    "cancel": "Cancel",
+    "save": "Save recipe",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archiveTitle": "Archive this recipe?",
+    "archiveBody": "“{name}” will leave your list and the food search. Plans that already use it keep working.",
+    "servingsCount": "{count, plural, one {# serving} other {# servings}}",
+    "version": "version {n}",
+    "perServing": "Per serving: {kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g",
+    "unverified": "Allergens not verified",
+    "noAllergens": "No recorded allergens",
+    "servingsOnly": "Servings only",
+    "notice": {
+      "saved": "Recipe saved.",
+      "versioned": "Saved as a new version. Plans keep the previous version until you update them.",
+      "archived": "Recipe archived."
     }
   }
 }
