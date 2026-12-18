@@ -8,9 +8,11 @@ import type { Food } from "@/lib/clients/types";
  * nutritionist has reviewed shows (null = unknown = nothing). Never rendered on
  * the print sheet, which does not use this component.
  */
-export function FoodTagBadges({ food }: { food: Pick<Food, "cost_tier" | "prep_level"> }) {
+export function FoodTagBadges({ food }: { food: Pick<Food, "cost_tier" | "prep_level" | "is_recipe"> }) {
   const t = useTranslations("foodTags");
   const tags: string[] = [];
+
+  if (food.is_recipe) tags.push(t("recipe"));
 
   if (food.cost_tier === "economical") tags.push(t("economical"));
   if (food.prep_level === "no_cook") tags.push(t("noCook"));

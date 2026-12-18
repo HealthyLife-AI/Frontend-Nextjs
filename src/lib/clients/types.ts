@@ -187,6 +187,8 @@ export type Food = {
   prep_level?: "no_cook" | "easy" | "normal" | null;
   /** «مطبخي»: in the viewer's kitchen (a nutritionist's own; a patient's nutritionist's). */
   in_kitchen?: boolean;
+  /** True when this food is one of her recipes (null/absent: unknown). */
+  is_recipe?: boolean | null;
   /** Nutritionist / admin responses only (never the patient's): the reviewed values and what is still missing. */
   glycemic_index?: number | null;
   sodium_mg_per_100g?: number | null;

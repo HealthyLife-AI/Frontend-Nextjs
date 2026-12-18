@@ -2116,7 +2116,8 @@
       "no_cook": "No cooking",
       "easy": "Easy prep",
       "normal": "Normal prep"
-    }
+    },
+    "recipe": "Recipe"
   },
   "reports": {
     "title": "Medical reports",
@@ -2254,6 +2255,9 @@
       "saved": "Recipe saved.",
       "versioned": "Saved as a new version. Plans keep the previous version until you update them.",
       "archived": "Recipe archived."
-    }
+    },
+    "updatePlans": "Update plans to this version",
+    "plansUpdated": "{updated, plural, =0 {No plan was using an older version.} one {# plan updated.} other {# plans updated.}}{review, plural, =0 {} one { 1 plan needs an allergen review before you rely on it.} other { # plans need an allergen review before you rely on them.}}",
+    "plansFailed": "We couldn't update the plans just now. Try again."
   }
 }
