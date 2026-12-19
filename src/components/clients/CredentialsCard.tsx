@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle, Check, Copy, MessageCircle } from "lucide-react";
+import { patientWebUrl } from "@/lib/patient/install";
 import { PATIENT_APP_URL, whatsappHref } from "@/lib/whatsapp";
 
 type Props = {
@@ -21,6 +22,9 @@ type Props = {
  */
 export function CredentialsCard({ name, phone, username, password, kind }: Props) {
   const t = useTranslations("credentials");
+  const locale = useLocale();
+  // Patients without the app (iPhone, no store build yet) sign in on the web.
+  const webLine = t("message.web", { url: patientWebUrl(typeof window === "undefined" ? "" : window.location.origin, locale) });
   const [copied, setCopied] = useState<"username" | "password" | null>(null);
 
   async function copy(which: "username" | "password") {
@@ -35,10 +39,11 @@ export function CredentialsCard({ name, phone, username, password, kind }: Props
           t("message.newGreeting", { name }),
           t("message.username", { username }),
           t("message.password", { password }),
+          webLine,
           ...(PATIENT_APP_URL ? [t("message.app", { url: PATIENT_APP_URL })] : []),
           t("message.newHint"),
         ]
-      : [t("message.resetGreeting", { name }), t("message.username", { username }), t("message.newPassword", { password }), t("message.resetHint")];
+      : [t("message.resetGreeting", { name }), t("message.username", { username }), t("message.newPassword", { password }), webLine, t("message.resetHint")];
 
   const row = (label: string, value: string, which: "username" | "password") => (
     <div className="flex flex-col gap-1.5">
