@@ -1,8 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { UserRoundCog } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { getDashboardOverview } from "@/lib/clients/api";
+import { showProfileBanner } from "@/lib/firstRun/pending";
+import type { DashboardOverview } from "@/lib/clients/types";
 import { useNutritionistProfile } from "./NutritionistProfileProvider";
 
 /**
@@ -17,8 +22,20 @@ export function ProfileCompletionBanner() {
   const t = useTranslations("settings.completionBanner");
   const pathname = usePathname();
   const { profile } = useNutritionistProfile();
+  const { authorizedFetch } = useAuth();
+  const [overview, setOverview] = useState<DashboardOverview | null>(null);
 
-  if (profile === null || pathname === "/dashboard/settings") return null;
+  useEffect(() => {
+    let live = true;
+    getDashboardOverview(authorizedFetch).then((r) => {
+      if (live && r.ok) setOverview(r.data);
+    });
+    return () => {
+      live = false;
+    };
+  }, [authorizedFetch]);
+
+  if (profile === null || pathname === "/dashboard/settings" || !showProfileBanner(overview)) return null;
 
   const missing = [
     profile.gender === null ? t("gender") : null,

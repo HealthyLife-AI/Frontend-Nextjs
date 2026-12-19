@@ -151,7 +151,8 @@
     "stable": "مستقر",
     "declining": "متراجع",
     "stopped_logging": "توقّف عن التسجيل",
-    "none": "لم يُتابع بعد"
+    "none": "لم يُتابع بعد",
+    "awaiting_first_login": "بانتظار أول دخول"
   },
   "clients": {
     "list": {

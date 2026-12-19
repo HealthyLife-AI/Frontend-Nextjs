@@ -307,7 +307,7 @@ function ClientRow({ client }: { client: Client }) {
         </div>
       </td>
       <td className="px-5 py-3.5">
-        <AdherenceBadge status={client.adherence_status} />
+        <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
       </td>
       <td className="px-5 py-3.5 text-end">
         <Link

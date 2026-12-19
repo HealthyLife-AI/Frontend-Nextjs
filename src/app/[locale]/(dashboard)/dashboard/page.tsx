@@ -242,7 +242,7 @@ export default function DashboardHomePage() {
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 {importantIds.has(client.id) && <Badge tone="danger">{tAlerts("severityImportant")}</Badge>}
-                <AdherenceBadge status={client.adherence_status} />
+                <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
               </div>
             </Link>
           ))}

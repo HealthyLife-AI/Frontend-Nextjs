@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/Badge";
-import type { AdherenceStatus } from "@/lib/clients/types";
+import type { AdherenceStatus, ClientStatus } from "@/lib/clients/types";
+import { adherenceDisplay } from "@/lib/firstRun/pending";
 
 const TONES = {
   stable: "success",
@@ -16,12 +17,17 @@ const TONES = {
  * is modest — holding steady is not a problem to flag, and the rate
  * itself is shown as context elsewhere (AdherenceHeadline), not here.
  */
-export function AdherenceBadge({ status }: { status: AdherenceStatus }) {
+export function AdherenceBadge({ status, clientStatus }: { status: AdherenceStatus; clientStatus?: ClientStatus }) {
   const t = useTranslations("adherence");
+  const shown = clientStatus === undefined ? status : adherenceDisplay(clientStatus, status);
 
-  if (status === null) {
+  if (shown === "awaiting_first_login") {
+    return <Badge tone="neutral">{t("awaiting_first_login")}</Badge>;
+  }
+
+  if (shown === null) {
     return <Badge tone="neutral">{t("none")}</Badge>;
   }
 
-  return <Badge tone={TONES[status]}>{t(status)}</Badge>;
+  return <Badge tone={TONES[shown]}>{t(shown)}</Badge>;
 }
