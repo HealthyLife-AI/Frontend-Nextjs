@@ -1,4 +1,5 @@
 import { parseJson, type ApiResult, type Fetcher } from "@/lib/api";
+import type { MealLogPayload } from "./logMeal";
 import type { ConsentState, PatientMealLog, PatientPlan } from "./types";
 
 /** The patient's own API (`me/*`), called with the patient session's `patientFetch`. */
@@ -37,4 +38,19 @@ export async function getLogsForDay(fetcher: Fetcher, day: string): Promise<ApiR
   }
 
   return { ok: true, data: logs };
+}
+
+export function logMealItem(fetcher: Fetcher, payload: MealLogPayload): Promise<ApiResult<PatientMealLog>> {
+  return fetcher("/me/meal-logs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).then((res) => parseJson<PatientMealLog>(res));
+}
+
+/** A recipe's photo, read with the patient token (the server only serves it behind auth). Null when there is none. */
+export async function getRecipePhoto(fetcher: Fetcher, foodId: number): Promise<Blob | null> {
+  const res = await fetcher(`/foods/${foodId}/recipe-photo`, { headers: { Accept: "image/*" } });
+
+  return res.ok ? res.blob() : null;
 }
