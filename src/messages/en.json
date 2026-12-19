@@ -2306,6 +2306,25 @@
       "read": "Read the privacy policy",
       "accept": "I agree, continue",
       "failed": "Your agreement could not be saved. Try again."
+    },
+    "meal": {
+      "loading": "Loading…",
+      "missing": "This meal is no longer in your plan.",
+      "error": "The meal could not be loaded.",
+      "back": "← Today's meals",
+      "choose": "Choose what you ate",
+      "swap": "Swap",
+      "amount": "{grams} g · {kcal} kcal",
+      "log": "I ate this meal ({kcal} kcal)",
+      "alreadyLogged": "Logged today ✓",
+      "failed": "Not saved. Try again.",
+      "offline": "No internet connection. Not saved; try again when you're back online."
+    },
+    "recipe": {
+      "servings": "{count, plural, one {# serving} other {# servings}}",
+      "ingredients": "Ingredients",
+      "steps": "Steps",
+      "grams": "g"
     }
   }
 }
