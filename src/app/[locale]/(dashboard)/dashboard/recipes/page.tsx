@@ -1,8 +1,9 @@
 "use client";
 
+import { NextStepEmpty } from "@/components/ui/NextStepEmpty";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Archive, CheckCircle2, Pencil, Plus, ShieldAlert } from "lucide-react";
+import { Archive, CheckCircle2, ChefHat, Pencil, Plus, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -68,7 +69,9 @@ export default function RecipesPage() {
       {recipes === null ? (
         <p className="py-10 text-center text-sm text-ink-muted">…</p>
       ) : recipes.length === 0 ? (
-        <p className="rounded-panel border border-border/70 bg-card px-5 py-14 text-center text-sm text-ink-muted shadow-panel">{t("empty")}</p>
+        <div className="rounded-panel border border-border/70 bg-card px-5 py-14 shadow-panel">
+          <NextStepEmpty icon={ChefHat} title={t("firstRun.title")} body={t("firstRun.body")} action={{ label: t("add"), onClick: () => setEditing("new") }} />
+        </div>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {recipes.map((r) => (
