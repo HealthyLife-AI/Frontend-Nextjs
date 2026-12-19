@@ -1,0 +1,130 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
+import type { AuthUser } from "@/lib/auth/types";
+import { withRateLimitRetry } from "@/lib/rateLimit";
+
+type Status = "loading" | "authenticated" | "unauthenticated";
+
+export type PatientLoginResult = { ok: true } | { ok: false; status: number; code: string | null };
+
+type PatientAuthValue = {
+  user: AuthUser | null;
+  status: Status;
+  login: (username: string, password: string) => Promise<PatientLoginResult>;
+  logout: () => Promise<void>;
+  /** Calls the patient's own `me/*` API with the patient token; refreshes once on a 401. */
+  patientFetch: (path: string, init?: RequestInit) => Promise<Response>;
+};
+
+const LARAVEL_API_URL = process.env.NEXT_PUBLIC_LARAVEL_API_URL ?? "";
+
+const PatientAuthContext = createContext<PatientAuthValue | null>(null);
+
+/**
+ * The patient web session (mobile Safari first). Same model as AuthProvider,
+ * on its own cookie: the refresh token stays HttpOnly behind
+ * `/api/patient/auth/*`, the access token lives in memory only. Kept apart
+ * from the dashboard session so a nutritionist and a patient on one browser
+ * never share a token, and a patient token never reaches a dashboard page.
+ */
+export function PatientAuthProvider({ children }: { children: React.ReactNode }) {
+  const locale = useLocale();
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [status, setStatus] = useState<Status>("loading");
+  const tokenRef = useRef<string | null>(null);
+  const bootstrapStartedRef = useRef(false);
+
+  const refresh = useCallback(async (): Promise<string | null> => {
+    try {
+      const res = await withRateLimitRetry(() => fetch("/api/patient/auth/refresh", { method: "POST" }));
+      if (!res.ok) return null;
+      const { access_token: token } = await res.json();
+      tokenRef.current = token as string;
+      return tokenRef.current;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    // Single-use rotating refresh token: one bootstrap per mount (see AuthProvider).
+    if (bootstrapStartedRef.current) return;
+    bootstrapStartedRef.current = true;
+
+    (async () => {
+      const token = await refresh();
+      const me = token ? await fetch("/api/auth/me", { headers: { Authorization: `Bearer ${token}` } }).catch(() => null) : null;
+      const found = me?.ok ? ((await me.json()) as AuthUser) : null;
+
+      setUser(found?.role === "client" ? found : null);
+      setStatus(found?.role === "client" ? "authenticated" : "unauthenticated");
+    })();
+  }, [refresh]);
+
+  const patientFetch = useCallback(
+    async (path: string, init: RequestInit = {}): Promise<Response> => {
+      const send = (token: string) =>
+        withRateLimitRetry(() =>
+          fetch(`${LARAVEL_API_URL}${path}`, {
+            ...init,
+            headers: { Accept: "application/json", "Accept-Language": locale, ...init.headers, Authorization: `Bearer ${token}` },
+          })
+        );
+
+      const current = tokenRef.current;
+      const first = current ? await send(current) : null;
+      if (first && first.status !== 401) return first;
+
+      const fresh = await refresh();
+      if (!fresh) {
+        setUser(null);
+        setStatus("unauthenticated");
+        return first ?? new Response(JSON.stringify({ message: "Unauthenticated." }), { status: 401 });
+      }
+
+      return send(fresh);
+    },
+    [locale, refresh]
+  );
+
+  const login = useCallback(async (username: string, password: string): Promise<PatientLoginResult> => {
+    let res: Response;
+    try {
+      res = await fetch("/api/patient/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+    } catch {
+      return { ok: false, status: 0, code: null };
+    }
+
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.access_token) return { ok: false, status: res.ok ? 502 : res.status, code: data?.code ?? null };
+
+    tokenRef.current = data.access_token;
+    setUser(data.user);
+    setStatus("authenticated");
+
+    return { ok: true };
+  }, []);
+
+  const logout = useCallback(async () => {
+    await fetch("/api/patient/auth/logout", { method: "POST" }).catch(() => null);
+    tokenRef.current = null;
+    setUser(null);
+    setStatus("unauthenticated");
+  }, []);
+
+  return (
+    <PatientAuthContext.Provider value={{ user, status, login, logout, patientFetch }}>{children}</PatientAuthContext.Provider>
+  );
+}
+
+export function usePatientAuth(): PatientAuthValue {
+  const ctx = useContext(PatientAuthContext);
+  if (!ctx) throw new Error("usePatientAuth must be used within PatientAuthProvider");
+  return ctx;
+}

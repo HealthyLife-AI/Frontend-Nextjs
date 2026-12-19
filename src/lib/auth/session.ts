@@ -15,8 +15,9 @@ export const REFRESH_TOKEN_COOKIE = "hl_refresh";
 
 const THIRTY_DAYS_SECONDS = 60 * 60 * 24 * 30;
 
-export function setRefreshCookie(response: NextResponse, token: string): void {
-  response.cookies.set(REFRESH_TOKEN_COOKIE, token, {
+/** `name` defaults to the dashboard cookie; the patient web session passes its own (lib/patient/access). */
+export function setRefreshCookie(response: NextResponse, token: string, name: string = REFRESH_TOKEN_COOKIE): void {
+  response.cookies.set(name, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -25,8 +26,8 @@ export function setRefreshCookie(response: NextResponse, token: string): void {
   });
 }
 
-export function clearRefreshCookie(response: NextResponse): void {
-  response.cookies.set(REFRESH_TOKEN_COOKIE, "", {
+export function clearRefreshCookie(response: NextResponse, name: string = REFRESH_TOKEN_COOKIE): void {
+  response.cookies.set(name, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
