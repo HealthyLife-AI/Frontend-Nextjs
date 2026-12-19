@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle, Check, Copy, MessageCircle } from "lucide-react";
+import { markCredentialsShared } from "@/lib/firstRun/shared";
 import { patientWebUrl } from "@/lib/patient/install";
 import { PATIENT_APP_URL, whatsappHref } from "@/lib/whatsapp";
 
@@ -74,6 +75,7 @@ export function CredentialsCard({ name, phone, username, password, kind }: Props
         href={whatsappHref(phone, lines.join("\n"))}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={markCredentialsShared}
         className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-field bg-[#25D366] px-5 text-sm font-bold text-white transition-opacity hover:opacity-90"
       >
         <MessageCircle size={18} aria-hidden="true" />

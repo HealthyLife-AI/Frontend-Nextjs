@@ -326,7 +326,10 @@
     "activeLabel": "Active clients",
     "adherenceLabel": "Stable share",
     "appointmentsToday": "Appointments today",
-    "pendingProposals": "Changes awaiting approval"
+    "pendingProposals": "Changes awaiting approval",
+    "greetingNew": "Welcome, {name}",
+    "heroNew": "Add your first patient and design their plan, then send them the sign-in details. Follow-up starts when they log their first meal.",
+    "actionAddFirst": "Add your first patient"
   },
   "progress": {
     "markers": {
@@ -2349,5 +2352,25 @@
     },
     "appName": "HealthyLife",
     "offlineBanner": "No internet connection. Nothing you log now is saved until you're back online."
+  },
+  "firstRun": {
+    "title": "Get started in three steps",
+    "progress": "{done} of {total}",
+    "done": "Done",
+    "addPatient": {
+      "title": "Add your first patient",
+      "hint": "A name and a phone number are enough. Their account is created at once.",
+      "action": "Add patient"
+    },
+    "designPlan": {
+      "title": "Design their plan",
+      "hint": "Pick their meals from the food list, or start from a ready draft and adjust it.",
+      "action": "Design the plan"
+    },
+    "sendCredentials": {
+      "title": "Send them the sign-in details",
+      "hint": "Send the username, password and link on WhatsApp. They sign in from the browser, iPhone or Android.",
+      "action": "Send the sign-in details"
+    }
   }
 }

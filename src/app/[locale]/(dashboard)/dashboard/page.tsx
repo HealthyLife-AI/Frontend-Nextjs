@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AlertTriangle, ArrowLeft, Bell, CalendarClock, CheckCircle2, ClipboardCheck, Plus } from "lucide-react";
@@ -9,8 +9,12 @@ import { AdherenceBadge } from "@/components/clients/AdherenceBadge";
 import { Badge } from "@/components/ui/Badge";
 import { AddPatientDialog } from "@/components/clients/AddPatientDialog";
 import { DashboardStatTiles } from "@/components/clients/DashboardStatTiles";
+import { FirstRunChecklist } from "@/components/clients/FirstRunChecklist";
 import { getDashboardOverview, listClients } from "@/lib/clients/api";
 import { listAlerts } from "@/lib/alerts/api";
+import { checklistState } from "@/lib/firstRun/checklist";
+import { wasCredentialsShared } from "@/lib/firstRun/shared";
+import { listMealPlans } from "@/lib/mealPlans/api";
 import type { Client, DashboardOverview } from "@/lib/clients/types";
 import type { Alert } from "@/lib/alerts/types";
 import { localizedAlertMessage } from "@/lib/alerts/message";
@@ -57,6 +61,9 @@ export default function DashboardHomePage() {
   // Phase 1, C3: patients with an open important alert, so they lead the list below.
   const [importantIds, setImportantIds] = useState<Set<number>>(new Set());
   const [adding, setAdding] = useState(false);
+  // First-run: the first patients (only fetched while nobody has signed in) and whether any has a plan.
+  const [firstPatients, setFirstPatients] = useState<Client[]>([]);
+  const [firstPatientHasPlan, setFirstPatientHasPlan] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -96,6 +103,32 @@ export default function DashboardHomePage() {
     };
   }, [authorizedFetch]);
 
+  const loadFirstRun = useCallback(async () => {
+    const list = await listClients(authorizedFetch, {});
+    if (!list.ok) return;
+    const patients = list.data.data.slice(0, 3);
+    setFirstPatients(patients);
+    const plans = await Promise.all(patients.map((patient) => listMealPlans(authorizedFetch, patient.id)));
+    setFirstPatientHasPlan(plans.some((result) => result.ok && result.data.some((plan) => !plan.is_template)));
+  }, [authorizedFetch]);
+
+  // Only a nutritionist whose patients have not signed in yet can still be in their first run.
+  const firstRunPossible = overview !== null && overview.active === 0;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads on mount, after the overview says first-run applies
+    if (firstRunPossible && overview.total > 0) loadFirstRun();
+  }, [firstRunPossible, overview?.total, loadFirstRun]);
+
+  const isNew = overview !== null && overview.total === 0 && overview.archived === 0;
+  const checklist = overview
+    ? checklistState({
+        patientCount: overview.total,
+        firstPatientHasPlan,
+        anyPatientSignedIn: overview.active > 0,
+        credentialsSharedHere: overview.total > 0 && wasCredentialsShared(),
+      })
+    : null;
+
   return (
     <div className="flex flex-col gap-6">
       {/*
@@ -115,11 +148,13 @@ export default function DashboardHomePage() {
               {t("heroEyebrow")}
             </span>
             {/* AppShell only renders this page once status === "authenticated", so user is never null here. */}
-            <h1 className="text-2xl font-extrabold leading-tight sm:text-[32px]">{t("greeting", { name: user!.name })}</h1>
+            <h1 className="text-2xl font-extrabold leading-tight sm:text-[32px]">{t(isNew ? "greetingNew" : "greeting", { name: user!.name })}</h1>
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-              {needsAttention && alerts && needsAttention.length + alerts.length === 0
-                ? t("heroAllClear")
-                : t("heroSummary", { attention: needsAttention?.length ?? "…", alerts: alerts?.length ?? "…" })}
+              {isNew
+                ? t("heroNew")
+                : needsAttention && alerts && needsAttention.length + alerts.length === 0
+                  ? t("heroAllClear")
+                  : t("heroSummary", { attention: needsAttention?.length ?? "…", alerts: alerts?.length ?? "…" })}
             </p>
           </div>
 
@@ -130,8 +165,9 @@ export default function DashboardHomePage() {
               className="inline-flex h-11 items-center gap-2 rounded-field bg-white px-5 text-sm font-bold text-mkt-teal-deep shadow-lg transition-transform hover:-translate-y-0.5"
             >
               <Plus size={18} strokeWidth={2.2} />
-              {t("actionAddPatient")}
+              {t(isNew ? "actionAddFirst" : "actionAddPatient")}
             </button>
+            {!isNew && (
             <Link
               href="/dashboard/alerts"
               className="inline-flex h-11 items-center gap-2 rounded-field border border-white/30 bg-white/10 px-5 text-sm font-bold backdrop-blur transition-colors hover:bg-white/20"
@@ -139,13 +175,16 @@ export default function DashboardHomePage() {
               {t("actionAlerts")}
               <ArrowLeft size={17} strokeWidth={2.2} className="ltr:rotate-180" />
             </Link>
+            )}
           </div>
         </div>
       </section>
 
-      {overview && <DashboardStatTiles overview={overview} />}
+      {checklist?.visible && <FirstRunChecklist state={checklist} firstPatientId={firstPatients[0]?.id ?? null} onAddPatient={() => setAdding(true)} />}
 
-      {overview && (
+      {overview && !isNew && <DashboardStatTiles overview={overview} />}
+
+      {overview && !isNew && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link href="/dashboard/appointments" className="flex items-center gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-colors hover:border-primary/40">
             <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-mkt-mint-bg text-mkt-teal-deep"><CalendarClock size={20} strokeWidth={1.9} /></span>
@@ -164,6 +203,7 @@ export default function DashboardHomePage() {
         </div>
       )}
 
+      {!isNew && (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="flex flex-col gap-2 rounded-panel border border-border/70 bg-card p-5 shadow-panel">
           <div className="mb-2 flex items-center justify-between">
@@ -246,12 +286,15 @@ export default function DashboardHomePage() {
           ))}
         </section>
       </div>
+      )}
 
       <AddPatientDialog
         key={adding ? "open" : "closed"}
         open={adding}
         onClose={() => setAdding(false)}
-        onCreated={() => getDashboardOverview(authorizedFetch).then((r) => r.ok && setOverview(r.data))}
+        onCreated={() => {
+          getDashboardOverview(authorizedFetch).then((r) => r.ok && setOverview(r.data));
+        }}
       />
     </div>
   );
