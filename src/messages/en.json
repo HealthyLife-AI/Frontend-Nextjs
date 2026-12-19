@@ -151,7 +151,8 @@
     "stable": "Stable",
     "declining": "Declining",
     "stopped_logging": "Stopped logging",
-    "none": "Not tracked yet"
+    "none": "Not tracked yet",
+    "awaiting_first_login": "Awaiting first sign-in"
   },
   "clients": {
     "list": {

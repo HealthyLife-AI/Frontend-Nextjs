@@ -351,7 +351,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
               {progress ? (
                 <AdherenceBadge status={progress.adherence.status} />
               ) : progressFailed ? (
-                <AdherenceBadge status={client.adherence_status} />
+                <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
               ) : (
                 <span className="inline-block h-6 w-24 animate-pulse rounded-full bg-ink-muted/10" role="status" aria-label={tCommon("loading")} />
               )}
