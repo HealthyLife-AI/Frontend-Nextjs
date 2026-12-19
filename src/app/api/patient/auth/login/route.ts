@@ -21,8 +21,13 @@ export async function POST(request: NextRequest) {
     body: JSON.stringify({ username: body?.username, password: body?.password }),
   });
 
-  if (!ok || !data) {
+  if (!ok) {
     return NextResponse.json(data, { status });
+  }
+
+  // A 200 without a token pair (a proxy page, a PHP error) is not a session.
+  if (!data?.access_token || !data.refresh_token || !data.user) {
+    return NextResponse.json({ message: "The sign-in service did not answer properly." }, { status: 502 });
   }
 
   if (data.user.role !== PATIENT_ROLE) {
