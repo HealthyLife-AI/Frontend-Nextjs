@@ -179,7 +179,12 @@
       "nextPage": "Next",
       "filterArchived": "Follow-up ended",
       "emptyArchived": "No patients whose follow-up ended.",
-      "pendingProposals": "{count, plural, one {# change to approve} other {# changes to approve}}"
+      "pendingProposals": "{count, plural, one {# change to approve} other {# changes to approve}}",
+      "firstRun": {
+        "title": "Start with your first patient",
+        "body": "Add their name and phone number: their account is created at once and you get the sign-in details to send on WhatsApp.",
+        "action": "Add patient"
+      }
     },
     "stats": {
       "total": "Total clients",
@@ -458,7 +463,11 @@
     "openRequest": "Open request",
     "openPatient": "Open patient file",
     "whatsappFollowUp": "Message {name} on WhatsApp",
-    "read": "Read"
+    "read": "Read",
+    "firstRun": {
+      "title": "No alerts yet",
+      "action": "Go to patients"
+    }
   },
   "plans": {
     "title": "Plan templates",
@@ -1143,7 +1152,7 @@
     "submit": "Send for review",
     "submitted": "Food sent for review.",
     "mySubmissions": "My added foods",
-    "mySubmissionsEmpty": "You haven't added any foods yet.",
+    "mySubmissionsEmpty": "The foods you add show here. Press “Add food” for one you cannot find in the database: it stays private to you and your patients and goes into your kitchen.",
     "colName": "Food",
     "colCalories": "Calories",
     "colProtein": "Protein",
@@ -2262,7 +2271,11 @@
     },
     "updatePlans": "Update plans to this version",
     "plansUpdated": "{updated, plural, =0 {No plan was using an older version.} one {# plan updated.} other {# plans updated.}}{review, plural, =0 {} one { 1 plan needs an allergen review before you rely on it.} other { # plans need an allergen review before you rely on them.}}",
-    "plansFailed": "We couldn't update the plans just now. Try again."
+    "plansFailed": "We couldn't update the plans just now. Try again.",
+    "firstRun": {
+      "title": "Add your first recipe",
+      "body": "Build a dish from its ingredients: we work out calories, macros and allergens, and you can put it in a plan like any food."
+    }
   },
   "patient": {
     "title": "HealthyLife for patients",

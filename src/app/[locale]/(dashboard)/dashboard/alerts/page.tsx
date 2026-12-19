@@ -1,5 +1,6 @@
 "use client";
 
+import { NextStepEmpty } from "@/components/ui/NextStepEmpty";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -270,11 +271,17 @@ export default function AlertsPage() {
         {loading && <div className="py-10 text-center text-sm text-ink-muted">…</div>}
 
         {!loading && alerts?.length === 0 && (
-          <div className="flex flex-col items-center gap-3 rounded-panel border border-border/70 bg-card py-16 text-center shadow-panel">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Bell size={22} strokeWidth={1.75} />
-            </div>
-            <p className="max-w-xs text-sm text-ink-muted">{filtered ? t("noResults") : t("emptyHint")}</p>
+          <div className="rounded-panel border border-border/70 bg-card py-16 shadow-panel">
+            {filtered ? (
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Bell size={22} strokeWidth={1.75} />
+                </div>
+                <p className="max-w-xs text-sm text-ink-muted">{t("noResults")}</p>
+              </div>
+            ) : (
+              <NextStepEmpty icon={Bell} title={t("firstRun.title")} body={t("emptyHint")} action={{ label: t("firstRun.action"), href: "/dashboard/patients" }} />
+            )}
           </div>
         )}
 

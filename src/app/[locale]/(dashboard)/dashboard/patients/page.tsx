@@ -1,5 +1,6 @@
 "use client";
 
+import { NextStepEmpty } from "@/components/ui/NextStepEmpty";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -213,14 +214,21 @@ export default function PatientsPage() {
               {!loading && clients?.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-4 py-16">
-                    <div className="flex flex-col items-center gap-3 text-center">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Users size={22} strokeWidth={1.75} />
+                    {archived || search || status || adherence ? (
+                      <div className="flex flex-col items-center gap-3 text-center">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Users size={22} strokeWidth={1.75} />
+                        </div>
+                        <p className="text-sm text-ink-muted">{archived ? t("emptyArchived") : t("noResults")}</p>
                       </div>
-                      <p className="text-sm text-ink-muted">
-                        {archived ? t("emptyArchived") : search || status || adherence ? t("noResults") : t("empty")}
-                      </p>
-                    </div>
+                    ) : (
+                      <NextStepEmpty
+                        icon={Users}
+                        title={t("firstRun.title")}
+                        body={t("firstRun.body")}
+                        action={{ label: t("firstRun.action"), href: "/dashboard/patients/new" }}
+                      />
+                    )}
                   </td>
                 </tr>
               )}
