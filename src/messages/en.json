@@ -2281,6 +2281,31 @@
         "offline": "No internet connection. Check your connection and try again.",
         "generic": "Something went wrong. Try again."
       }
+    },
+    "meals": {
+      "breakfast": "Breakfast",
+      "snack": "Snack",
+      "lunch": "Lunch",
+      "dinner": "Dinner"
+    },
+    "today": {
+      "title": "Today's meals",
+      "loading": "Loading your plan…",
+      "progress": "{done} of {total} logged",
+      "kcal": "{value} kcal",
+      "logged": "Logged",
+      "noPlan": "Your nutritionist hasn't sent a plan yet. It will show here when it's ready.",
+      "noMealsToday": "No meals in your plan for today.",
+      "error": "Your plan could not be loaded.",
+      "offline": "No internet connection. This page needs a connection to show your plan.",
+      "retry": "Try again"
+    },
+    "consent": {
+      "title": "Before we start",
+      "body": "We need your agreement to the privacy policy to show your plan and save what you log. The policy explains what we collect, who sees it and how to delete it.",
+      "read": "Read the privacy policy",
+      "accept": "I agree, continue",
+      "failed": "Your agreement could not be saved. Try again."
     }
   }
 }
