@@ -2259,5 +2259,28 @@
     "updatePlans": "Update plans to this version",
     "plansUpdated": "{updated, plural, =0 {No plan was using an older version.} one {# plan updated.} other {# plans updated.}}{review, plural, =0 {} one { 1 plan needs an allergen review before you rely on it.} other { # plans need an allergen review before you rely on them.}}",
     "plansFailed": "We couldn't update the plans just now. Try again."
+  },
+  "patient": {
+    "title": "HealthyLife for patients",
+    "loading": "Loading…",
+    "hello": "Hello {name}",
+    "signOut": "Sign out",
+    "login": {
+      "title": "Patient sign-in",
+      "subtitle": "Use the username and password your nutritionist sent you.",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Sign in",
+      "help": "Forgot your password? Ask your nutritionist for a new one.",
+      "errors": {
+        "invalidCredentials": "The username or password is not correct.",
+        "locked": "Too many attempts. Wait a little and try again.",
+        "followUpEnded": "Your follow-up with your nutritionist has ended. Contact them if you want to return.",
+        "notPatient": "This sign-in is for patients only. Nutritionists sign in on the dashboard.",
+        "tooMany": "Too many attempts. Try again in a minute.",
+        "offline": "No internet connection. Check your connection and try again.",
+        "generic": "Something went wrong. Try again."
+      }
+    }
   }
 }

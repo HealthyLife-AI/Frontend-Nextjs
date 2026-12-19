@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "@/i18n/routing";
 import { REFRESH_TOKEN_COOKIE } from "@/lib/auth/session";
+import { PATIENT_REFRESH_COOKIE, isPatientAppPath } from "@/lib/patient/access";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -22,7 +23,16 @@ function isDashboardPath(pathname: string): boolean {
   );
 }
 
+function localeOf(pathname: string): string {
+  return routing.locales.find((l) => pathname.startsWith(`/${l}/`)) ?? routing.defaultLocale;
+}
+
 export default function proxy(request: NextRequest) {
+  // Patient web pages: no patient session cookie -> the patient sign-in.
+  if (isPatientAppPath(request.nextUrl.pathname) && !request.cookies.has(PATIENT_REFRESH_COOKIE)) {
+    return NextResponse.redirect(new URL(`/${localeOf(`${request.nextUrl.pathname}/`)}/patient/login`, request.url));
+  }
+
   if (isDashboardPath(request.nextUrl.pathname)) {
     const hasSession = request.cookies.has(REFRESH_TOKEN_COOKIE);
 
