@@ -12,7 +12,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 
 type NavItem = {
   href: string;
-  labelKey: "dashboard" | "patients" | "appointments" | "plans" | "foods" | "recipes" | "alerts" | "requests" | "posts" | "settings" | "adminOverview" | "adminFoods" | "adminNutritionists" | "adminAiUsage";
+  labelKey: "dashboard" | "patients" | "appointments" | "plans" | "foods" | "recipes" | "alerts" | "requests" | "posts" | "howItWorks" | "settings" | "adminOverview" | "adminFoods" | "adminNutritionists" | "adminAiUsage";
   icon: ComponentType<{ size?: number; strokeWidth?: number }>;
 };
 
