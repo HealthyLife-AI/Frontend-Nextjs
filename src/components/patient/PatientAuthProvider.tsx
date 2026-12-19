@@ -102,7 +102,7 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
     }
 
     const data = await res.json().catch(() => null);
-    if (!res.ok) return { ok: false, status: res.status, code: data?.code ?? null };
+    if (!res.ok || !data?.access_token) return { ok: false, status: res.ok ? 502 : res.status, code: data?.code ?? null };
 
     tokenRef.current = data.access_token;
     setUser(data.user);
