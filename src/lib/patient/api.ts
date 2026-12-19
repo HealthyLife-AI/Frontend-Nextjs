@@ -54,3 +54,24 @@ export async function getRecipePhoto(fetcher: Fetcher, foodId: number): Promise<
 
   return res.ok ? res.blob() : null;
 }
+
+/** The patient's weight for a day (one reading per day: re-sending updates it). */
+export function logWeight(fetcher: Fetcher, weightKg: number, day: string): Promise<ApiResult<unknown>> {
+  return fetcher("/me/measurements", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ weight_kg: weightKg, recorded_at: day }),
+  }).then((res) => parseJson<unknown>(res));
+}
+
+export type PatientProgress = { weight_trend: { recorded_at: string; weight_kg: number | null }[] };
+
+/** `GET me/adherence` with the server's default window (the last 7 days). */
+export function getAdherence(fetcher: Fetcher): Promise<ApiResult<{ adherence_percent: number | null }>> {
+  return fetcher("/me/adherence").then((res) => parseJson<{ adherence_percent: number | null }>(res));
+}
+
+/** `GET me/progress` for a window; only the weight series is used here. */
+export function getProgress(fetcher: Fetcher, from: string, to: string): Promise<ApiResult<PatientProgress>> {
+  return fetcher(`/me/progress?from=${from}&to=${to}`).then((res) => parseJson<PatientProgress>(res));
+}

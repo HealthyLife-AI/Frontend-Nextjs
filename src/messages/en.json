@@ -2325,6 +2325,26 @@
       "ingredients": "Ingredients",
       "steps": "Steps",
       "grams": "g"
+    },
+    "nav": {
+      "today": "Today",
+      "progress": "Weight & progress"
+    },
+    "progress": {
+      "title": "Log today's weight",
+      "weight": "Weight (kg)",
+      "save": "Save weight",
+      "saved": "Your weight was saved.",
+      "invalid": "Type your weight in kg, like 82.5",
+      "failed": "Not saved. Try again.",
+      "offline": "No internet connection. Not saved; try again when you're back online.",
+      "loadFailed": "Your progress could not be loaded.",
+      "latest": "Latest weight",
+      "kg": "{value} kg",
+      "down": "Down {value} since your first reading",
+      "up": "Up {value} since your first reading",
+      "adherence": "Plan adherence, last 7 days: {value}%",
+      "empty": "No readings yet. Log your weight above."
     }
   }
 }
