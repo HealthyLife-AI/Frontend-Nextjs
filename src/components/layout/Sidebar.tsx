@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, Bell, BrainCircuit, ChefHat, CalendarClock, LayoutGrid, Lightbulb, LogOut, MessageSquareMore, Settings, Stethoscope, Users, UtensilsCrossed, X } from "lucide-react";
+import { Apple, Bell, BrainCircuit, ChefHat, CalendarClock, CircleHelp, LayoutGrid, Lightbulb, LogOut, MessageSquareMore, Settings, Stethoscope, Users, UtensilsCrossed, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { ComponentType } from "react";
@@ -26,6 +26,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/alerts", labelKey: "alerts", icon: Bell },
   { href: "/dashboard/requests", labelKey: "requests", icon: MessageSquareMore },
   { href: "/dashboard/posts", labelKey: "posts", icon: Lightbulb },
+  { href: "/dashboard/how-it-works", labelKey: "howItWorks", icon: CircleHelp },
   { href: "/dashboard/settings", labelKey: "settings", icon: Settings },
 ];
 

@@ -26,7 +26,8 @@
     "requests": "Requests",
     "openRequestsBadge": "{count, plural, one {1 open request} other {# open requests}}",
     "posts": "Tips",
-    "recipes": "Recipes"
+    "recipes": "Recipes",
+    "howItWorks": "How it works"
   },
   "emailVerification": {
     "verify": {
@@ -2385,6 +2386,26 @@
       "title": "Send them the sign-in details",
       "hint": "Send the username, password and link on WhatsApp. They sign in from the browser, iPhone or Android.",
       "action": "Send the sign-in details"
+    }
+  },
+  "howItWorks": {
+    "title": "How the platform works",
+    "subtitle": "From adding your first patient to following them up, in five steps.",
+    "flowTitle": "The whole journey",
+    "flowAlt": "Diagram of the patient journey from adding to follow-up",
+    "flow": {
+      "addPatient": "Add the patient with their name and phone number",
+      "designPlan": "Design their meal plan",
+      "sendCredentials": "Send them their sign-in details on WhatsApp",
+      "patientLogs": "They sign in from the link or the app and log meals",
+      "followUp": "You follow their progress and get alerts when needed"
+    },
+    "videosTitle": "Short videos",
+    "soon": "Video coming soon",
+    "videos": {
+      "addPatient": "Add a patient and send sign-in details",
+      "designPlan": "Design the meal plan",
+      "followUp": "Follow up your patient"
     }
   }
 }
