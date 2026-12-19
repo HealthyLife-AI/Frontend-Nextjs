@@ -54,4 +54,4 @@ You can stop using HealthyLife at any time and delete your account as described 
 
 ## 11. Changes and contact
 
-If we change these terms in a way that affects you, we will tell you before the change takes effect; the date at the top shows the current version. For any question, contact AbdAlaziz Al-Mufti at abedalmufti@gmail.com, Gaza, Palestine.
+If we change these terms in a way that affects you, we will tell you before the change takes effect; the date at the top shows the current version. For any question, contact AbdAlaziz Al-Mufti at abedalmufti@gmail.com.

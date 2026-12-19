@@ -83,8 +83,8 @@ We use a small number of service providers to run the platform. They process dat
 | Google Firebase Cloud Messaging | Delivers push notifications | Device token and the generic notification text |
 | Google Firebase Crashlytics | Crash reports from the mobile app | Error type and technical trace, app version, device model, operating system and an installation identifier; the text of error messages is removed in the app before sending |
 | Groq | Drafts and summaries (section 4) | Only the fields listed in section 4 |
-| Sentry (EU data region) | Error monitoring for the server | Technical details of server errors; emails, phone numbers, Arabic text, request contents and user details are removed before sending |
-| Sentry (EU data region) | Error monitoring for the nutritionist dashboard | Technical details of errors in the nutritionist's browser; request contents, user details and web-address parameters are removed before sending, and the error message itself is kept |
+| Sentry | Error monitoring for the server | Technical details of server errors; emails, phone numbers, Arabic text, request contents and user details are removed before sending |
+| Sentry | Error monitoring for the nutritionist dashboard | Technical details of errors in the nutritionist's browser; request contents, user details and web-address parameters are removed before sending, and the error message itself is kept |
 | Telegram | Off-site storage of daily backups of the database and of uploaded medical report files | Encrypted backup files only; Telegram cannot read their contents |
 | Google Sign-In | Lets nutritionists sign in to the dashboard with a Google account, if they choose to | The nutritionist's Google name, email address and profile picture; patients' data is not involved |
 | Email delivery provider | Sends nutritionists account emails such as email verification and password-reset links | The nutritionist's email address and the email itself; patients' data is not involved |
@@ -101,7 +101,7 @@ You can turn off each type of notification (meal reminders, morning message, nut
 
 ## 8. Storage, security and retention
 
-Your data is stored on servers located in Gaza, Palestine. The AI provider (section 4) processes the fields listed there in the United States. Connections between the app, the dashboard and our servers are encrypted (HTTPS).
+The AI provider (section 4) processes the fields listed there in the United States. Connections between the app, the dashboard and our servers are encrypted (HTTPS).
 
 How we protect it:
 
@@ -146,4 +146,4 @@ Patients of any age can be followed on HealthyLife. For a patient under 18, the 
 
 If we change this policy in a way that affects how your data is used, we will tell you in the app before the change takes effect and, where the law or this policy requires it, ask for your consent again. The date at the top shows the current version.
 
-For any question or request about your data, contact AbdAlaziz Al-Mufti at abedalmufti@gmail.com, Gaza, Palestine.
+For any question or request about your data, contact AbdAlaziz Al-Mufti at abedalmufti@gmail.com.
