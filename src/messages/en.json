@@ -1660,9 +1660,9 @@
       "password": "Password: {password}",
       "newPassword": "New password: {password}",
       "app": "Get the app: {url}",
-      "newHint": "You can change the password in the app: Account → Password.",
+      "newHint": "Sign in from the link or the app with these details. To change your password, contact your nutritionist.",
       "resetGreeting": "Hi {name}, here are your new HealthyLife sign-in details.",
-      "resetHint": "Your previous password no longer works; you can change this one in the app.",
+      "resetHint": "Your previous password no longer works. Sign in from the link or the app with these details. To change your password, contact your nutritionist.",
       "web": "Sign in from your browser (iPhone or Android): {url}"
     },
     "reset": {
