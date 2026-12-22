@@ -646,7 +646,7 @@
       "reassurance": "Free to start · Arabic and English · Ready in minutes",
       "scrollHint": "Scroll to explore",
       "visual": {
-        "chromeUrl": "app.healthylife.ai/clinic",
+        "chromeUrl": "healthylifecoach.app",
         "clinicName": "Dr. Amal Alshamri's clinic",
         "live": "Live",
         "navPatients": "Clients",
@@ -994,7 +994,7 @@
       "terms": "Terms & conditions",
       "accountDeletion": "Delete your account",
       "supportTechnical": "Technical support",
-      "email": "info@healthylife.ai",
+      "email": "info@healthylifecoach.app",
       "location": "Palestine",
       "copyright": "© {year} HealthyLife AI. All rights reserved.",
       "privacyShort": "Privacy",
