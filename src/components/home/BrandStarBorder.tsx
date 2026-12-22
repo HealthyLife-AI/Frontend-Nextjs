@@ -22,8 +22,8 @@ import { Link } from "@/i18n/navigation";
  * with no JavaScript at all — this is a link, not decoration.
  *
  * Star Border stops the point moving under `prefers-reduced-motion` on
- * its own (`cruise = reduce ? 0 : …`), which leaves a plain static
- * button.
+ * its own (`cruise = reduce ? 0 : …`), and does not draw at all on a
+ * touch screen: both leave a plain static button.
  */
 export function BrandStarBorder({
   href,

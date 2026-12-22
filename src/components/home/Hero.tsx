@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, PlayCircle, Sparkles } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { BlurText } from "./BlurText";
 import { BrandStarBorder } from "./BrandStarBorder";
 import { HeroRays } from "./HeroRays";
 import { HeroVisual } from "./HeroVisual";
@@ -23,10 +22,9 @@ import { SplitWords, countWords } from "./SplitWords";
  * photo's teal wave rather than being cropped by it.
  *
  * The word stagger is a single sequence across the three copy runs, so
- * `startIndex` carries the count forward from run to run — the headline
- * itself is handed to GSAP (`BlurText`), and the badge/body/CTA runs stay
- * on the CSS `.mkt-word` sequence, whose 55 ms step `BlurText` matches so
- * the whole block still reads as one entrance.
+ * `startIndex` carries the count forward from run to run. It is all CSS
+ * (`.mkt-word`), so the headline shows with the first paint instead of
+ * waiting for the page's scripts.
  *
  * `HeroRays` adds React Bits' Light Rays over the photo in the brand
  * mint; like every layer here it is gone under reduced motion.
@@ -36,8 +34,6 @@ export async function Hero() {
   const start = t("headlineStart");
   const highlight = t("headlineHighlight");
   const end = t("headlineEnd");
-  // The headline's own stagger is GSAP's (BlurText); this count only keeps
-  // the copy below it on the same `.mkt-word` sequence it always was.
   const totalWords = countWords(start) + 1 + countWords(end);
 
   return (
@@ -78,12 +74,11 @@ export async function Hero() {
           </p>
 
           <h1 className="mt-7 text-balance text-[2.25rem] font-extrabold leading-[1.18] text-ink sm:text-5xl lg:text-[58px] lg:leading-[1.12] ltr:tracking-[-0.02em]">
-            <BlurText>
-              <SplitWords text={start} blur />{" "}
+              <SplitWords text={start} startIndex={1} />{" "}
               <span className="relative inline-block whitespace-nowrap">
                 <SplitWords
                   text={highlight}
-                  blur
+                  startIndex={1 + countWords(start)}
                   className="bg-gradient-to-br from-primary via-mkt-teal-deep to-mkt-emerald bg-clip-text text-transparent"
                 />
               <svg
@@ -106,8 +101,7 @@ export async function Hero() {
                 />
                 </svg>
               </span>{" "}
-              <SplitWords text={end} blur />
-            </BlurText>
+              <SplitWords text={end} startIndex={1 + countWords(start) + countWords(highlight)} />
           </h1>
 
           <p
