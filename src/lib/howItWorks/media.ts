@@ -13,7 +13,7 @@ export type VideoSlot = { id: "addPatient" | "designPlan" | "followUp"; src: str
 
 export const VIDEOS: VideoSlot[] = [
   { id: "addPatient", src: "/how-it-works/add-patient.mp4", poster: "/how-it-works/add-patient.webp", seconds: 71 },
-  { id: "designPlan", src: null, poster: null, seconds: 0 },
+  { id: "designPlan", src: "/how-it-works/design-plan.mp4", poster: "/how-it-works/design-plan.webp", seconds: 87 },
   { id: "followUp", src: "/how-it-works/follow-up.mp4", poster: "/how-it-works/follow-up.webp", seconds: 72 },
 ];
 
