@@ -2360,20 +2360,24 @@
       "account": "Account"
     },
     "progress": {
-      "title": "Log today's weight",
+      "title": "What do you weigh today?",
       "weight": "Weight (kg)",
-      "save": "Save weight",
+      "save": "Save",
       "saved": "Your weight was saved.",
       "invalid": "Type your weight in kg, like 82.5",
-      "failed": "Not saved. Try again.",
-      "offline": "No internet connection. Not saved; try again when you're back online.",
-      "loadFailed": "Your progress could not be loaded.",
       "latest": "Latest weight",
       "kg": "{value} kg",
       "down": "Down {value} since your first reading",
       "up": "Up {value} since your first reading",
-      "adherence": "Plan adherence, last 7 days: {value}%",
-      "empty": "No readings yet. Log your weight above."
+      "empty": "Log your weight once to start tracking.",
+      "editToday": "Change today's weight",
+      "emptyTitle": "No readings yet",
+      "chartLabel": "Weight chart from {from} to {to}, {count} readings",
+      "week": "Your last 7 days",
+      "percent": "{value}%",
+      "weekMeaning": "The share of what you logged that was in your plan.",
+      "daysLogged": "You logged on {logged} of {days} days.",
+      "needDays": "The percentage appears once you log on at least {required} days."
     },
     "appName": "HealthyLife",
     "offlineBanner": "No internet connection. Nothing you log now is saved until you're back online.",
@@ -2440,6 +2444,59 @@
       "servings": "{value} servings",
       "about": "About {value} kcal",
       "save": "Log it"
+    },
+    "saving": {
+      "failed": "Not saved. Try again.",
+      "offline": "You're offline. This wasn't saved.",
+      "tooMany": "Too many tries. Wait a minute."
+    },
+    "wellbeing": {
+      "title": "Sleep and mood",
+      "subtitle": "Half a minute each morning",
+      "pickDay": "Pick a day",
+      "today": "Today",
+      "hours": "How long did you sleep?",
+      "tapToSet": "Tap to set",
+      "hoursShort": "{value}h",
+      "hoursLong": "{count, plural, one {{value} hour} other {{value} hours}}",
+      "less": "Half an hour less",
+      "more": "Half an hour more",
+      "quality": {
+        "label": "How was your sleep?",
+        "good": "Good",
+        "ok": "Okay",
+        "poor": "Broken"
+      },
+      "mood": {
+        "label": "Your mood",
+        "good": "Good",
+        "ok": "Okay",
+        "low": "Low"
+      },
+      "stress": {
+        "label": "Stress",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "note": "Note (optional)",
+      "save": "Save",
+      "saved": "Saved. Thank you."
+    },
+    "checkin": {
+      "title": "Quick check-in",
+      "waiting": "A few questions from your nutritionist, one minute",
+      "progress": "Question {current} of {total}",
+      "upTo": "Choose up to {max}",
+      "optional": "Optional",
+      "previous": "Back",
+      "next": "Next",
+      "submit": "Send",
+      "thanks": "Thank you! Your answers reached your nutritionist.",
+      "expired": "This check-in has closed. The next one will arrive on its date.",
+      "already": "You already answered this check-in.",
+      "none": "No check-in right now",
+      "noneBody": "It will appear here when your nutritionist sends one."
     }
   },
   "firstRun": {

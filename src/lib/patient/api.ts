@@ -1,4 +1,5 @@
 import { parseJson, type ApiResult, type Fetcher } from "@/lib/api";
+import type { CheckinAnswers, PendingCheckin } from "./checkin";
 import type { FoodLogPayload } from "./logFood";
 import type { MealLogPayload } from "./logMeal";
 import type { ConsentState, PatientFood, PatientMealLog, PatientPlan } from "./types";
@@ -10,11 +11,7 @@ export function getConsent(fetcher: Fetcher): Promise<ApiResult<ConsentState>> {
 }
 
 export function acceptConsent(fetcher: Fetcher, version: string): Promise<ApiResult<ConsentState>> {
-  return fetcher("/me/consent", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ version }),
-  }).then((res) => parseJson<ConsentState>(res));
+  return sendJson<ConsentState>(fetcher, "/me/consent", "POST", { version });
 }
 
 /** The active plan, or null when there is none yet (204). */
@@ -42,11 +39,7 @@ export async function getLogsForDay(fetcher: Fetcher, day: string): Promise<ApiR
 }
 
 export function logMealItem(fetcher: Fetcher, payload: MealLogPayload | FoodLogPayload): Promise<ApiResult<PatientMealLog>> {
-  return fetcher("/me/meal-logs", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  }).then((res) => parseJson<PatientMealLog>(res));
+  return sendJson<PatientMealLog>(fetcher, "/me/meal-logs", "POST", payload);
 }
 
 /** Foods matching what the patient typed; their nutritionist's own foods come first. */
@@ -79,21 +72,57 @@ export async function getRecipePhoto(fetcher: Fetcher, foodId: number): Promise<
 
 /** The patient's weight for a day (one reading per day: re-sending updates it). */
 export function logWeight(fetcher: Fetcher, weightKg: number, day: string): Promise<ApiResult<unknown>> {
-  return fetcher("/me/measurements", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ weight_kg: weightKg, recorded_at: day }),
-  }).then((res) => parseJson<unknown>(res));
+  return sendJson<unknown>(fetcher, "/me/measurements", "POST", { weight_kg: weightKg, recorded_at: day });
 }
 
-export type PatientProgress = { weight_trend: { recorded_at: string; weight_kg: number | null }[] };
+/** `GET me/adherence` with the server's default window (the last 7 days); the percent is null when too few days were logged. */
+export type PatientAdherence = { adherence_percent: number | null; logged_days?: number; window_days?: number; required_days?: number };
 
-/** `GET me/adherence` with the server's default window (the last 7 days). */
-export function getAdherence(fetcher: Fetcher): Promise<ApiResult<{ adherence_percent: number | null }>> {
-  return fetcher("/me/adherence").then((res) => parseJson<{ adherence_percent: number | null }>(res));
+export function getAdherence(fetcher: Fetcher): Promise<ApiResult<PatientAdherence>> {
+  return fetcher("/me/adherence").then((res) => parseJson<PatientAdherence>(res));
 }
 
-/** `GET me/progress` for a window; only the weight series is used here. */
-export function getProgress(fetcher: Fetcher, from: string, to: string): Promise<ApiResult<PatientProgress>> {
-  return fetcher(`/me/progress?from=${from}&to=${to}`).then((res) => parseJson<PatientProgress>(res));
+export type Measurement = { id: number; recorded_at: string; weight_kg: number | null };
+
+/** Every reading, the clinic's and the patient's own, oldest first. */
+export function getMeasurements(fetcher: Fetcher): Promise<ApiResult<Measurement[]>> {
+  return fetcher("/me/measurements").then((res) => parseJson<Measurement[]>(res));
+}
+
+/** The explanation of the last weight change, or null when the nutritionist has not shared it. Written in Arabic. */
+export function getWeightInsight(fetcher: Fetcher): Promise<ApiResult<{ text_ar: string } | null>> {
+  return fetcher("/me/weight-insight").then((res) => parseJson<{ text_ar: string } | null>(res));
+}
+
+/** The check-in waiting for an answer, or null. */
+export function getCheckin(fetcher: Fetcher): Promise<ApiResult<PendingCheckin | null>> {
+  return fetcher("/me/checkins/current").then((res) => parseJson<PendingCheckin | null>(res));
+}
+
+export function sendCheckin(fetcher: Fetcher, id: number, answers: CheckinAnswers): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/checkins/${id}`, "POST", { answers });
+}
+
+export type Wellbeing = {
+  date: string;
+  sleep_hours: number | null;
+  sleep_quality: "good" | "ok" | "poor" | null;
+  stress: "low" | "medium" | "high" | null;
+  mood: "good" | "ok" | "low" | null;
+  note: string | null;
+};
+
+export function getWellbeing(fetcher: Fetcher, from: string, to: string): Promise<ApiResult<Wellbeing[]>> {
+  return fetcher(`/me/wellbeing?from=${from}&to=${to}`).then((res) => parseJson<{ data: Wellbeing[] } | Wellbeing[]>(res)).then((result) =>
+    result.ok ? { ok: true, data: Array.isArray(result.data) ? result.data : result.data.data } : result
+  );
+}
+
+export function saveWellbeing(fetcher: Fetcher, { date, ...entry }: Wellbeing): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/wellbeing/${date}`, "PUT", entry);
+}
+
+/** A JSON body to one of the patient's endpoints. */
+export function sendJson<T = unknown>(fetcher: Fetcher, path: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body: unknown): Promise<ApiResult<T>> {
+  return fetcher(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((res) => parseJson<T>(res));
 }
