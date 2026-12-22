@@ -113,8 +113,9 @@ export function MealDetail({ mealId }: { mealId: number }) {
                   )}
                   <span className="flex flex-1 flex-col">
                     <span className="font-semibold text-ink">
-                      {foodName(option.food, locale)}
-                      {o > 0 && <span className="ms-2 text-xs font-normal text-ink-muted">{t("swap")}</span>}
+                      {/* A real space: with a margin alone, Arabic letters join across the span. */}
+                      {foodName(option.food, locale)}{" "}
+                      {o > 0 && <span className="ms-1 text-xs font-normal text-ink-muted">{t("swap")}</span>}
                     </span>
                     <span className="text-xs text-ink-muted">
                       {t("amount", {

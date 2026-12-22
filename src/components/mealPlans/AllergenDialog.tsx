@@ -100,8 +100,9 @@ export function AllergenConfirmDialog({
                     <Icon size={16} className={`mt-0.5 shrink-0 ${red ? "text-status-late" : "text-status-attention"}`} aria-hidden="true" />
                     <div className="min-w-0 text-sm">
                       <p className="font-semibold text-ink">
-                        {c.foodName}
-                        <span className="ms-2 text-xs font-normal text-ink-muted">
+                        {/* A real space: with a margin alone, Arabic letters join across the span. */}
+                        {c.foodName}{" "}
+                        <span className="ms-1 text-xs font-normal text-ink-muted">
                           {c.mealLabel}
                           {c.isAlternative ? ` · ${t("alternative")}` : ""}
                         </span>
