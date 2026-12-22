@@ -63,7 +63,7 @@ verified end to end below, not just asserted.
 **Why no CORS change was needed on the backend**: the browser calls Laravel
 directly for data endpoints (clients, health profiles, foods, dashboard,
 meal plans) using the in-memory access token via `Authorization: Bearer` —
-a genuine cross-origin request, `*.vercel.app` → `*.taqat.academy`. Laravel's
+a genuine cross-origin request, `healthylifecoach.app` → `*.taqat.academy`. Laravel's
 `HandleCors` middleware is on by default with no `config/cors.php` published,
 which resolves to `allowed_origins: ['*']` (checked via `php artisan
 config:show cors` on the backend) — already permissive enough for any Vercel
