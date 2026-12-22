@@ -11,7 +11,9 @@ import { AddPatientDialog } from "@/components/clients/AddPatientDialog";
 import { DashboardStatTiles } from "@/components/clients/DashboardStatTiles";
 import { FirstRunChecklist } from "@/components/clients/FirstRunChecklist";
 import { getDashboardOverview, listClients } from "@/lib/clients/api";
+import { useUnreadAlerts } from "@/components/alerts/UnreadAlertsProvider";
 import { listAlerts } from "@/lib/alerts/api";
+import { homeSummary } from "@/lib/alerts/homeSummary";
 import { checklistState } from "@/lib/firstRun/checklist";
 import { wasCredentialsShared } from "@/lib/firstRun/shared";
 import { listMealPlans } from "@/lib/mealPlans/api";
@@ -54,6 +56,7 @@ export default function DashboardHomePage() {
   const tGoalType = useTranslations("healthRecords.goal");
   const goalText = (c: Client) => (c.goal_type ? tGoalType(c.goal_type) : tGoals(c.goal));
   const { authorizedFetch, user } = useAuth();
+  const { count: unreadAlerts } = useUnreadAlerts();
 
   const [overview, setOverview] = useState<DashboardOverview | null>(null);
   const [needsAttention, setNeedsAttention] = useState<Client[] | null>(null);
@@ -119,6 +122,7 @@ export default function DashboardHomePage() {
     if (firstRunPossible && overview.total > 0) loadFirstRun();
   }, [firstRunPossible, overview?.total, loadFirstRun]);
 
+  const summary = homeSummary({ unreadAlerts, overview });
   const isNew = overview !== null && overview.total === 0 && overview.archived === 0;
   const checklist = overview
     ? checklistState({
@@ -134,8 +138,9 @@ export default function DashboardHomePage() {
       {/*
         Welcome banner in the landing page's hero language: deep-teal
         gradient, soft mint glow, the headline counts in plain words, and
-        the two actions this screen leads to. Numbers come from the same
-        requests the panels below use — nothing new is fetched for it.
+        the two actions this screen leads to. Numbers are the server's totals
+        (the bell's count and the overview), never the length of the short
+        lists below.
       */}
       <section className="relative overflow-hidden rounded-panel bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-6 text-white shadow-brand sm:p-8">
         <div className="pointer-events-none absolute -top-24 end-[-4rem] h-72 w-72 rounded-full bg-mkt-mint/25 blur-3xl" aria-hidden="true" />
@@ -152,9 +157,14 @@ export default function DashboardHomePage() {
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">
               {isNew
                 ? t("heroNew")
-                : needsAttention && alerts && needsAttention.length + alerts.length === 0
+                : summary.allClear
                   ? t("heroAllClear")
-                  : t("heroSummary", { attention: needsAttention?.length ?? "…", alerts: alerts?.length ?? "…" })}
+                  : t("heroSummary", {
+                      attentionCount: summary.attention ?? 100,
+                      alertsCount: summary.alerts ?? 100,
+                      attention: summary.attention ?? "…",
+                      alerts: summary.alerts ?? "…",
+                    })}
             </p>
           </div>
 

@@ -4,15 +4,15 @@
  * contract; keep this in sync with it, never the other way around.
  */
 
-import type { AdherenceStatus, MeasurementSource } from "@/lib/clients/types";
+import type { LiveAdherenceStatus, MeasurementSource } from "@/lib/clients/types";
 
 /**
- * The summary's own `status` is always one of the three — the backend
- * classifies every client on every call. `AdherenceStatus` includes null
- * because `subscribers.adherence_status` is null until the first
+ * The summary's own `status` is never null: one of the three directions,
+ * or `insufficient_data` when too few days were logged to claim one.
+ * `LiveAdherenceStatus` includes null because `subscribers.adherence_status` is null until the first
  * recompute; that's a stored column, not this response.
  */
-export type AdherenceDirection = NonNullable<AdherenceStatus>;
+export type AdherenceDirection = NonNullable<LiveAdherenceStatus>;
 
 export type AdherenceSummary = {
   from: string;
@@ -20,7 +20,11 @@ export type AdherenceSummary = {
   total_logs: number;
   on_plan_logs: number;
   off_plan_logs: number;
-  /** Null — not 0 — when nothing was logged at all (FR-18). */
+  /** Days with at least one log, of the days the patient could have logged. Absent on an older API. */
+  logged_days?: number;
+  window_days?: number;
+  required_days?: number;
+  /** Null — not 0 — when nothing, or too few days, were logged (FR-18). */
   adherence_percent: number | null;
   previous: { from: string; to: string; adherence_percent: number | null };
   /** Percentage POINTS versus the preceding window; null with nothing to compare. */

@@ -22,6 +22,9 @@ export type ClientStatus = "pending" | "active";
  */
 export type AdherenceStatus = "stable" | "declining" | "stopped_logging" | null;
 
+/** What the live summary can also say: logging, but on too few days to judge. Never stored on a client (null there). */
+export type LiveAdherenceStatus = AdherenceStatus | "insufficient_data";
+
 /**
  * BR-17: what the patient last accepted of the privacy policy, as the
  * nutritionist sees it (no IP or user agent). Only on the single-patient

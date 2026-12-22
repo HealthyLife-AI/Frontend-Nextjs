@@ -18,12 +18,15 @@ import type { AdherenceSummary } from "@/lib/progress/types";
  * `adherence_percent: null` renders as "not enough data", never as 0% —
  * the backend distinguishes the two on purpose (FR-18) and collapsing
  * them would tell a nutritionist a client ate nothing on plan when the
- * truth is they logged nothing at all.
+ * truth is they logged nothing at all. Too few logged days is the same
+ * state, with the count beside it: one breakfast in a week is not "100%".
  */
 export function AdherenceHeadline({ adherence }: { adherence: AdherenceSummary }) {
   const t = useTranslations("progress.adherence");
   const hasRate = adherence.adherence_percent !== null;
   const changePp = adherence.change_pp;
+  const { logged_days: loggedDays, window_days: windowDays, required_days: requiredDays } = adherence;
+  const hasCoverage = loggedDays !== undefined && windowDays !== undefined && requiredDays !== undefined;
 
   const ChangeIcon = changePp === null || changePp === 0 ? Minus : changePp > 0 ? TrendingUp : TrendingDown;
 
@@ -52,6 +55,12 @@ export function AdherenceHeadline({ adherence }: { adherence: AdherenceSummary }
             </span>
           )}
           <p className="text-xs text-ink-muted">{hasRate ? t("rateLabel") : t("noData")}</p>
+          {hasCoverage && (
+            <p className="mt-1 text-sm font-semibold text-ink">
+              {t("loggedDays", { logged: loggedDays, window: windowDays })}
+              {!hasRate && <span className="font-normal text-ink-muted"> {t("requiredDays", { required: requiredDays })}</span>}
+            </p>
+          )}
         </div>
 
         {hasRate && (

@@ -152,8 +152,8 @@
     "stable": "مستقر",
     "declining": "متراجع",
     "stopped_logging": "توقّف عن التسجيل",
-    "none": "لم يُتابع بعد",
-    "awaiting_first_login": "بانتظار أول دخول"
+    "awaiting_first_login": "بانتظار أول دخول",
+    "insufficient_data": "بيانات غير كافية"
   },
   "clients": {
     "list": {
@@ -326,8 +326,8 @@
     "alertsEmpty": "لا توجد تنبيهات غير مقروءة.",
     "viewAll": "عرض الكل",
     "heroEyebrow": "لوحة متابعة العيادة",
-    "heroSummary": "{attention} مرضى يحتاجون متابعتك و{alerts} تنبيهات غير مقروءة بانتظارك.",
-    "heroAllClear": "كل مرضاك على المسار الصحيح اليوم.",
+    "heroSummary": "{attentionCount, plural, zero {لا مرضى يحتاجون متابعتك} one {مريض واحد يحتاج متابعتك} two {مريضان يحتاجان متابعتك} few {{attention} مرضى يحتاجون متابعتك} many {{attention} مريضًا يحتاجون متابعتك} other {{attention} مريض يحتاجون متابعتك}}، و{alertsCount, plural, zero {لا تنبيهات غير مقروءة} one {تنبيه واحد غير مقروء} two {تنبيهان غير مقروءين} few {{alerts} تنبيهات غير مقروءة} many {{alerts} تنبيهًا غير مقروء} other {{alerts} تنبيه غير مقروء}}.",
+    "heroAllClear": "لا تنبيهات غير مقروءة، ولا مريض متراجع أو متوقف عن التسجيل اليوم.",
     "actionAddPatient": "إضافة مريض",
     "actionAlerts": "مراجعة التنبيهات",
     "activeLabel": "مرضى نشطون",
@@ -387,7 +387,9 @@
       "totalLogs": "وجبات مسجّلة",
       "onPlanLogs": "ضمن الخطة",
       "offPlanLogs": "خارج الخطة",
-      "reference": "المرجع"
+      "reference": "المرجع",
+      "loggedDays": "سُجّلت وجبات في {logged} من {window, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}.",
+      "requiredDays": "تظهر النسبة عند تسجيل {required, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} على الأقل."
     },
     "composition": {
       "title": "تركيب الجسم",

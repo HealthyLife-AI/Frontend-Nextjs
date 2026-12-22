@@ -1,4 +1,4 @@
-import type { AdherenceStatus, ClientStatus } from "@/lib/clients/types";
+import type { ClientStatus, LiveAdherenceStatus } from "@/lib/clients/types";
 
 /**
  * A patient who has not signed in yet has logged nothing because they could
@@ -7,8 +7,8 @@ import type { AdherenceStatus, ClientStatus } from "@/lib/clients/types";
  */
 export function adherenceDisplay(
   clientStatus: ClientStatus,
-  adherence: AdherenceStatus,
-): AdherenceStatus | "awaiting_first_login" {
+  adherence: LiveAdherenceStatus,
+): LiveAdherenceStatus | "awaiting_first_login" {
   return clientStatus === "pending" ? "awaiting_first_login" : adherence;
 }
 
