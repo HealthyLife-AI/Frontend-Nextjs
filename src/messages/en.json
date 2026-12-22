@@ -1080,6 +1080,15 @@
     "confirmDiscardForDraft": "Generating a new AI draft replaces what you see here with a fresh suggestion. Any unsaved edits on screen will be lost (nothing already saved is deleted). Continue?",
     "quantityGrams": "({value} g)",
     "caloriesValue": "{value} kcal",
+    "jump": {
+      "decision": "Decision",
+      "instructions": "Notes",
+      "activity": "Activity",
+      "meals": "Meals",
+      "summary": "Summary",
+      "label": "Plan sections"
+    },
+    "totalOfTarget": "{total} of {target} kcal",
     "addAlternative": "+ Alternative",
     "removeItem": "Remove",
     "alternativeNumber": "Alt {number}",
@@ -1103,6 +1112,10 @@
       "snack": "Snack"
     },
     "foodPicker": {
+      "title": "Add a food",
+      "hint": "Type at least two letters of the food’s name.",
+      "failed": "The search didn’t go through. Check your connection and try again.",
+      "back": "Back to the results",
       "placeholder": "Search the food database…",
       "searching": "Searching…",
       "noResults": "No matching foods.",

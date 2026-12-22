@@ -37,8 +37,8 @@ export function MealCard({ meal, onChange }: { meal: EditableMeal; onChange: (ne
 
   return (
     <article className="rounded-panel border border-border/70 bg-card shadow-panel transition-shadow hover:shadow-panel-hover">
-      <div className="flex items-center justify-between rounded-t-card bg-canvas/60 px-5 py-4">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between gap-3 rounded-t-card bg-canvas/60 px-4 py-3 sm:px-5 sm:py-4">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-field bg-primary/10 text-primary">
             <Icon size={20} strokeWidth={1.75} />
           </div>
@@ -47,12 +47,12 @@ export function MealCard({ meal, onChange }: { meal: EditableMeal; onChange: (ne
             <p className="text-xs text-ink-muted">{tMeals(`${meal.slotKey}Time`)}</p>
           </div>
         </div>
-        <span className="text-lg font-bold text-primary">
+        <span className="shrink-0 whitespace-nowrap text-lg font-bold text-primary">
           {totalCalories} <span className="text-sm font-normal text-ink-muted">{t("kcal")}</span>
         </span>
       </div>
 
-      <div className="flex flex-col gap-2 p-4">
+      <div className="flex flex-col gap-2 p-2.5 sm:p-4">
         {meal.items.map((item, index) => (
           <MealItemRow
             key={item.id ?? `new-${index}`}
@@ -72,7 +72,7 @@ export function MealCard({ meal, onChange }: { meal: EditableMeal; onChange: (ne
           <button
             type="button"
             onClick={() => setAddingItem(true)}
-            className="mt-1 flex w-full items-center justify-center gap-2 rounded-field bg-canvas py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-canvas/70"
+            className="mt-1 flex w-full items-center justify-center gap-2 min-h-11 rounded-field bg-canvas py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-canvas/70"
           >
             <Plus size={18} strokeWidth={1.75} />
             {tMeals(`${meal.slotKey}Add`)}

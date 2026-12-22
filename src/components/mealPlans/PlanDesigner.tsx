@@ -34,7 +34,7 @@ import { AllergenChecksProvider, useAllergenChecks } from "./AllergenChecks";
 import { AllergenConfirmDialog, MedicationNotice, type DialogConflict } from "./AllergenDialog";
 import { DailySummaryPanel } from "./DailySummaryPanel";
 import { MealCard } from "./MealCard";
-import { emptySlots, foodName, planToSlots, slotsToInput, type EditableMeal } from "./mealSlots";
+import { displayCalories, emptySlots, foodName, planMacros, planToSlots, slotsToInput, type EditableMeal } from "./mealSlots";
 
 /**
  * S3-09/S3-11: the plan designer — orchestrates loading the client's
@@ -527,6 +527,20 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
 
   const isActive = currentPlan?.status === "active";
   const hasSavedPlan = Boolean(currentPlan);
+  const target = approvedCalories ? Number(approvedCalories) : calorieTarget;
+  const total = displayCalories(planMacros(slots).calories);
+
+  const saveButtons = (
+    <>
+      <Button variant="secondary" isLoading={saving} onClick={() => void handleSave()} className="max-lg:flex-1 max-lg:px-3">
+        {t("savePlan")}
+      </Button>
+      <Button isLoading={activating} disabled={isActive} onClick={handleActivateClick} className="max-lg:flex-1 max-lg:px-3">
+        <Verified size={16} strokeWidth={1.75} />
+        {isActive ? t("statusActive") : t("approveAndActivate")}
+      </Button>
+    </>
+  );
 
   return (
     <div className="flex flex-col gap-5">
@@ -612,7 +626,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-col gap-0.5 text-xs text-ink-muted">
+          <div className="flex flex-col gap-0.5 text-xs text-ink-muted max-sm:w-full max-sm:text-sm [&>label]:max-sm:min-h-9 [&>label]:max-sm:gap-2.5 [&_input]:max-sm:size-[18px]">
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={preferEconomical} onChange={(e) => setPreferEconomical(e.target.checked)} className="accent-[var(--color-primary)]" />
               {tTags("preferEconomical")}
@@ -626,7 +640,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
               {tTags("preferEasyPrep")}
             </label>
           </div>
-          <Button variant="secondary" isLoading={generatingDraft} onClick={handleGenerateDraft} title={t("aiDraftHint")}>
+          <Button variant="secondary" isLoading={generatingDraft} onClick={handleGenerateDraft} title={t("aiDraftHint")} className="max-sm:w-full">
             <Sparkles size={16} strokeWidth={1.75} />
             {t("suggestPlan")}
           </Button>
@@ -634,23 +648,18 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
             <Link
               href={`/dashboard/patients/${subscriberId}/plan/print?planId=${currentPlan.id}`}
               onClick={rememberForPrint}
-              className="inline-flex h-11 items-center gap-2 rounded-field px-5 text-sm font-semibold text-ink-muted transition-colors hover:bg-ink-muted/[0.08] hover:text-ink"
+              className="inline-flex h-11 items-center gap-2 rounded-field px-5 text-sm max-sm:px-3 font-semibold text-ink-muted transition-colors hover:bg-ink-muted/[0.08] hover:text-ink"
             >
               <Printer size={16} strokeWidth={1.75} />
               {tPrint("print")}
             </Link>
           )}
-          <Button variant="ghost" isLoading={savingTemplate} disabled={!hasSavedPlan} onClick={handleSaveAsTemplate}>
+          <Button variant="ghost" isLoading={savingTemplate} disabled={!hasSavedPlan} onClick={handleSaveAsTemplate} className="max-sm:px-3">
             <Bookmark size={16} strokeWidth={1.75} />
             {t("saveAsTemplate")}
           </Button>
-          <Button variant="secondary" isLoading={saving} onClick={() => void handleSave()}>
-            {t("savePlan")}
-          </Button>
-          <Button isLoading={activating} disabled={isActive} onClick={handleActivateClick}>
-            <Verified size={16} strokeWidth={1.75} />
-            {isActive ? t("statusActive") : t("approveAndActivate")}
-          </Button>
+          {/* Below `lg` these are in the bar at the foot of the screen. */}
+          <div className="hidden gap-2 lg:flex">{saveButtons}</div>
         </div>
       </div>
 
@@ -664,18 +673,32 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
         </div>
       )}
 
+      <nav aria-label={t("jump.label")} className="sticky top-[72px] z-10 -mx-4 flex gap-0.5 border-b border-border/60 bg-canvas/95 px-2 backdrop-blur lg:hidden">
+        {(["decision", "instructions", "activity", "meals", "summary"] as const).map((key) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => document.getElementById(`plan-${key}`)?.scrollIntoView()}
+            className="min-h-11 min-w-0 flex-1 truncate rounded-chip px-1 text-[13px] font-semibold text-mkt-teal-deep active:bg-primary/10"
+          >
+            {t(`jump.${key}`)}
+          </button>
+        ))}
+      </nav>
+
       {error && (
-        <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+        <p role="alert" className="max-lg:hidden rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className="rounded-field bg-status-on-track-bg px-3.5 py-2.5 text-sm text-status-on-track">
+        <p role="status" className="max-lg:hidden rounded-field bg-status-on-track-bg px-3.5 py-2.5 text-sm text-status-on-track">
           {notice}
           {noticeReason && <span className="mt-0.5 block text-xs opacity-80">{noticeReason}</span>}
         </p>
       )}
 
+      <div id="plan-decision" className="scroll-mt-7">
       <PlanDecisionCard
         approvedCalories={approvedCalories}
         onApprovedCaloriesChange={(v) => {
@@ -704,7 +727,9 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
           )}
         </div>
       </PlanDecisionCard>
+      </div>
 
+      <div id="plan-instructions" className="scroll-mt-7">
       <PatientInstructionsCard
         value={patientInstructions}
         onChange={(v) => {
@@ -715,7 +740,9 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
         onSave={isActive ? handleSaveDecision : undefined}
         saving={savingDecision}
       />
+      </div>
 
+      <div id="plan-activity" className="scroll-mt-7">
       <ActivitiesCard
         rows={activities}
         onChange={(rows) => {
@@ -725,6 +752,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
         onSave={isActive ? handleSaveDecision : undefined}
         saving={savingDecision}
       />
+      </div>
 
       {/* Clinical batch 1, E4: glycemic load / sodium of the SAVED plan, reviewed foods only. */}
       {(currentPlan?.nutrition_warnings ?? []).length > 0 && (
@@ -743,15 +771,31 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
       )}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-4 lg:col-span-8">
+        <div id="plan-meals" className="flex scroll-mt-7 flex-col gap-4 lg:col-span-8">
           {slots.map((slot, index) => (
             <MealCard key={slot.slotKey} meal={slot} onChange={(next) => updateSlot(index, next)} />
           ))}
         </div>
 
-        <div className="lg:col-span-4">
-          <DailySummaryPanel meals={slots} calorieTarget={approvedCalories ? Number(approvedCalories) : calorieTarget} />
+        <div id="plan-summary" className="scroll-mt-7 lg:col-span-4">
+          <DailySummaryPanel meals={slots} calorieTarget={target} />
         </div>
+      </div>
+
+      {/* The plan is several screens tall on a phone: its total, its save button and what saving answered stay in reach. */}
+      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-col gap-2 border-t border-border/70 bg-card/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-float backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden">
+        {error ? (
+          <p role="alert" className="max-h-24 overflow-y-auto text-sm font-medium text-status-late-ink">
+            {error}
+          </p>
+        ) : notice && !mealsDirty ? (
+          <p role="status" className="text-sm font-medium text-status-on-track-ink">
+            {notice}
+            {noticeReason && <span className="mt-0.5 block text-xs">{noticeReason}</span>}
+          </p>
+        ) : null}
+        <p className="text-sm font-bold tabular-nums text-ink">{target ? t("totalOfTarget", { total, target }) : t("caloriesValue", { value: total })}</p>
+        <div className="flex gap-2">{saveButtons}</div>
       </div>
 
       {allergenDialog && (
