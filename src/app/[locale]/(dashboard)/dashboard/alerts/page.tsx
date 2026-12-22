@@ -22,6 +22,9 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { remembered } from "@/lib/remembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useUnreadAlerts } from "@/components/alerts/UnreadAlertsProvider";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -98,11 +101,12 @@ export default function AlertsPage() {
   const subscriberParam = Number(searchParams.get("subscriber_id") ?? "");
   const subscriberId = Number.isInteger(subscriberParam) && subscriberParam > 0 ? subscriberParam : undefined;
 
-  const [alerts, setAlerts] = useState<Alert[] | null>(null);
-  const [meta, setMeta] = useState<{ current_page: number; last_page: number; total: number } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [importantUnread, setImportantUnread] = useState<number | null>(null);
-  const [roster, setRoster] = useState<Client[]>([]);
+  const listKey = `alerts:${JSON.stringify([isRead, severity, subscriberId, page])}`;
+  const [alerts, setAlerts] = useRemembered<Alert[] | null>(listKey, null);
+  const [meta, setMeta] = useRemembered<{ current_page: number; last_page: number; total: number } | null>(`${listKey}:meta`, null);
+  const [loading, setLoading] = useState(() => !remembered.has(listKey));
+  const [importantUnread, setImportantUnread] = useRemembered<number | null>("alerts:important", null);
+  const [roster, setRoster] = useRemembered<Client[]>("alerts:roster", []);
   const [markingAll, setMarkingAll] = useState(false);
   const [markAllFailed, setMarkAllFailed] = useState(false);
   // Bumped to refetch the list in place (after "mark all").
@@ -111,7 +115,7 @@ export default function AlertsPage() {
   useEffect(() => {
     let cancelled = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLoading(true);
+    setLoading(!remembered.has(listKey));
 
     listAlerts(authorizedFetch, { is_read: isRead, severity, subscriber_id: subscriberId, page }).then((result) => {
       if (cancelled) return;
@@ -125,14 +129,14 @@ export default function AlertsPage() {
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, isRead, severity, subscriberId, page, reload]);
+  }, [authorizedFetch, isRead, severity, subscriberId, page, reload, listKey, setAlerts, setMeta]);
 
   const refreshCounts = useCallback(() => {
     refreshUnread();
     listAlerts(authorizedFetch, { is_read: false, severity: "important" }).then((r) => {
       if (r.ok) setImportantUnread(r.data.meta.total);
     });
-  }, [authorizedFetch, refreshUnread]);
+  }, [authorizedFetch, refreshUnread, setImportantUnread]);
 
   useEffect(() => {
     refreshCounts();
@@ -140,7 +144,7 @@ export default function AlertsPage() {
     listClients(authorizedFetch, {}).then((r) => {
       if (r.ok) setRoster(r.data.data);
     });
-  }, [authorizedFetch, refreshCounts]);
+  }, [authorizedFetch, refreshCounts, setRoster]);
 
   function navigate(next: Filters) {
     const query: Record<string, string> = {};
@@ -268,7 +272,7 @@ export default function AlertsPage() {
       </div>
 
       <div className="flex flex-col gap-4">
-        {loading && <div className="py-10 text-center text-sm text-ink-muted">…</div>}
+        {loading && <Skeleton rows={5} rowClass="h-20" />}
 
         {!loading && alerts?.length === 0 && (
           <div className="rounded-panel border border-border/70 bg-card py-16 shadow-panel">

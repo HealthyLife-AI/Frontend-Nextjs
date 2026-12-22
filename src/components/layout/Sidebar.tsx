@@ -1,6 +1,7 @@
 "use client";
 
 import { Apple, Bell, BrainCircuit, ChefHat, CalendarClock, CircleHelp, LayoutGrid, Lightbulb, LogOut, MessageSquareMore, Settings, Stethoscope, Users, UtensilsCrossed, X } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { ComponentType } from "react";
@@ -44,7 +45,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
  * edge via logical `start-0` (right in Arabic, left in English).
  *
  * Visual language follows the marketing page: the real HealthyLife logo
- * (`/home/logo.png`, the Figma frame's own asset) instead of an icon +
+ * (`/home/logo.webp`, the Figma frame's own asset) instead of an icon +
  * text wordmark, the landing CTA's teal gradient for the active item, and
  * mint-tint hovers.
  *
@@ -110,8 +111,7 @@ export function Sidebar({
 
         <div className="relative flex items-center justify-between px-5 pt-5 pb-4">
           <Link href={user?.role === "admin" ? "/dashboard/admin" : "/dashboard"} onClick={onClose} className="flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element -- brand logo, fixed-aspect wordmark */}
-            <img src="/home/logo.png" alt={tCommon("brandFull")} className="h-14 w-auto" />
+            <Image src="/home/logo.webp" alt={tCommon("brandFull")} width={112} height={56} priority className="h-14 w-auto" />
           </Link>
 
           <button

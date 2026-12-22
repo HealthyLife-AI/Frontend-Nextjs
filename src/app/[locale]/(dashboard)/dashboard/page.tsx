@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AlertTriangle, ArrowLeft, Bell, CalendarClock, CheckCircle2, ClipboardCheck, Plus } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { AdherenceBadge } from "@/components/clients/AdherenceBadge";
 import { Badge } from "@/components/ui/Badge";
@@ -58,11 +60,11 @@ export default function DashboardHomePage() {
   const { authorizedFetch, user } = useAuth();
   const { count: unreadAlerts } = useUnreadAlerts();
 
-  const [overview, setOverview] = useState<DashboardOverview | null>(null);
-  const [needsAttention, setNeedsAttention] = useState<Client[] | null>(null);
-  const [alerts, setAlerts] = useState<Alert[] | null>(null);
+  const [overview, setOverview] = useRemembered<DashboardOverview | null>("overview", null);
+  const [needsAttention, setNeedsAttention] = useRemembered<Client[] | null>("home:attention", null);
+  const [alerts, setAlerts] = useRemembered<Alert[] | null>("home:alerts", null);
   // Phase 1, C3: patients with an open important alert, so they lead the list below.
-  const [importantIds, setImportantIds] = useState<Set<number>>(new Set());
+  const [importantIds, setImportantIds] = useRemembered<Set<number>>("home:important", new Set());
   const [adding, setAdding] = useState(false);
   // First-run: the first patients (only fetched while nobody has signed in) and whether any has a plan.
   const [firstPatients, setFirstPatients] = useState<Client[]>([]);
@@ -104,7 +106,7 @@ export default function DashboardHomePage() {
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch]);
+  }, [authorizedFetch, setAlerts, setImportantIds, setNeedsAttention, setOverview]);
 
   const loadFirstRun = useCallback(async () => {
     const list = await listClients(authorizedFetch, {});
@@ -192,21 +194,21 @@ export default function DashboardHomePage() {
 
       {checklist?.visible && <FirstRunChecklist state={checklist} firstPatientId={firstPatients[0]?.id ?? null} onAddPatient={() => setAdding(true)} />}
 
-      {overview && !isNew && <DashboardStatTiles overview={overview} />}
+      {!isNew && <DashboardStatTiles overview={overview} />}
 
-      {overview && !isNew && (
+      {!isNew && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link href="/dashboard/appointments" className="flex items-center gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-colors hover:border-primary/40">
             <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-mkt-mint-bg text-mkt-teal-deep"><CalendarClock size={20} strokeWidth={1.9} /></span>
             <span className="flex flex-col">
-              <span className="text-2xl font-extrabold text-ink">{overview.appointments_today}</span>
+              {overview ? <span className="text-2xl font-extrabold text-ink">{overview.appointments_today}</span> : <span className="my-1 h-6 w-8 animate-pulse rounded-chip bg-ink-muted/10" aria-hidden="true" />}
               <span className="text-sm text-ink-muted">{t("appointmentsToday")}</span>
             </span>
           </Link>
           <Link href="/dashboard/alerts#proposals" className="flex items-center gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-colors hover:border-primary/40">
             <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-status-attention-bg text-status-attention"><ClipboardCheck size={20} strokeWidth={1.9} /></span>
             <span className="flex flex-col">
-              <span className="text-2xl font-extrabold text-ink">{overview.pending_proposals}</span>
+              {overview ? <span className="text-2xl font-extrabold text-ink">{overview.pending_proposals}</span> : <span className="my-1 h-6 w-8 animate-pulse rounded-chip bg-ink-muted/10" aria-hidden="true" />}
               <span className="text-sm text-ink-muted">{t("pendingProposals")}</span>
             </span>
           </Link>
@@ -226,7 +228,7 @@ export default function DashboardHomePage() {
             </Link>
           </div>
 
-          {needsAttention === null && <p className="py-6 text-center text-sm text-ink-muted">…</p>}
+          {needsAttention === null && <Skeleton rows={4} />}
 
           {needsAttention?.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-8 text-center">
@@ -269,7 +271,7 @@ export default function DashboardHomePage() {
             </Link>
           </div>
 
-          {alerts === null && <p className="py-6 text-center text-sm text-ink-muted">…</p>}
+          {alerts === null && <Skeleton rows={4} />}
 
           {alerts?.length === 0 && (
             <div className="flex flex-col items-center gap-2 py-8 text-center">

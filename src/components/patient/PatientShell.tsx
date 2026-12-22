@@ -36,13 +36,39 @@ export function PatientShell({ children }: { children: ReactNode }) {
   );
 }
 
+const ACCEPTED_KEY = "hl-consent-accepted";
+
+/** Only that this account accepted, never health data. Storage may be blocked: then the page just waits. */
+function hasAccepted(userId: number): boolean {
+  try {
+    return localStorage.getItem(ACCEPTED_KEY) === String(userId);
+  } catch {
+    return false;
+  }
+}
+
+function rememberAccepted(userId: number): void {
+  try {
+    localStorage.setItem(ACCEPTED_KEY, String(userId));
+  } catch {
+    // Private browsing: nothing to do.
+  }
+}
+
 function ConsentedPages({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { user } = usePatientAuth();
   const consent = usePatientQuery("consent", getConsent);
+  const accepted = consent.data?.required === false;
 
-  if (consent.loading) return <PatientSkeleton hero />;
-  if (!consent.data) return <PatientError error={consent.error ?? "error"} onRetry={consent.reload} />;
-  if (consent.data.required) {
+  useEffect(() => {
+    if (accepted && user) rememberAccepted(user.id);
+  }, [accepted, user]);
+
+  // Someone who accepted before on this phone does not wait for the answer; it is still checked behind.
+  if (consent.loading && !(user && hasAccepted(user.id))) return <PatientSkeleton hero />;
+  if (!consent.data && consent.error) return <PatientError error={consent.error ?? "error"} onRetry={consent.reload} />;
+  if (consent.data?.required) {
     return (
       <ConsentCard
         consent={consent.data}

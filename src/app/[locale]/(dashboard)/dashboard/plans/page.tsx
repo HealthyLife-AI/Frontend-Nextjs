@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ArrowRight, ChevronDown, Info, Plus, Search, UtensilsCrossed } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { PlanBreakdown } from "@/components/mealPlans/PlanBreakdown";
@@ -55,8 +56,8 @@ export default function PlansPage() {
   const { authorizedFetch } = useAuth();
   const router = useRouter();
 
-  const [templates, setTemplates] = useState<MealPlan[] | null>(null);
-  const [clients, setClients] = useState<Client[]>([]);
+  const [templates, setTemplates] = useRemembered<MealPlan[] | null>("plans", null);
+  const [clients, setClients] = useRemembered<Client[]>("plans:clients", []);
   const [loadFailed, setLoadFailed] = useState(false);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<Sort>("newest");
@@ -83,7 +84,7 @@ export default function PlansPage() {
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch]);
+  }, [authorizedFetch, setClients, setTemplates]);
 
   const visible = useMemo(() => {
     const needle = search.trim().toLocaleLowerCase();

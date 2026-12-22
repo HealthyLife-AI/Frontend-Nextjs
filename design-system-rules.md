@@ -51,6 +51,22 @@ secondary row is never faded with `opacity-*`: use `text-ink-soft` or
 `text-ink-muted`. The §1 catalog values for `ink-muted` are superseded by
 this.
 
+**Speed addendum, 2026-12-22.** Rules that keep the pages fast:
+
+1. **Messages are sent per part.** A layout wraps its pages in
+   `<ClientMessages part="…">` (`src/i18n/clientMessages.ts`); a client
+   component that uses a new namespace needs it in its part's list, and
+   `clientMessages.test.ts` fails until it is there.
+2. **A page's first list uses `useRemembered(key, initial)`** instead of
+   `useState`, so coming back shows the last answer at once while it is
+   refreshed. The key carries the filters and page. Memory only, cleared on
+   sign-out and on any write.
+3. **Loading holds the place** of what is coming (`Skeleton`, or the tile
+   with a pulse), never a "…" that the content then pushes away.
+4. **Homepage motion is CSS**, with an observer to start it. Anything that
+   draws on every frame (canvas, WebGL, smooth scrolling) loads after the
+   page is idle and only for a mouse.
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,

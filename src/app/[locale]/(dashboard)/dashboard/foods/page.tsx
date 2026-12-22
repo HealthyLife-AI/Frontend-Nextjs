@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Plus, Search } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -25,7 +26,7 @@ export default function FoodsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [results, setResults] = useState<FoodPage | null>(null);
-  const [mine, setMine] = useState<FoodPage | null>(null);
+  const [mine, setMine] = useRemembered<FoodPage | null>("foods:mine", null);
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState<"private" | "review" | null>(null);
   const [visibility, setVisibility] = useState<"private" | "public">("private");
@@ -51,7 +52,7 @@ export default function FoodsPage() {
     listMyFoods(authorizedFetch).then((r) => {
       if (r.ok) setMine(r.data);
     });
-  }, [authorizedFetch]);
+  }, [authorizedFetch, setMine]);
 
   useEffect(() => {
     loadMine();

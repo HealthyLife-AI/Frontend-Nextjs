@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarClock, MessageSquareText, Phone, Video } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -29,7 +30,7 @@ export default function AppointmentsPage() {
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
   const zone = useClinicZone() ?? undefined;
-  const [items, setItems] = useState<Appointment[] | null>(null);
+  const [items, setItems] = useRemembered<Appointment[] | null>("appointments", null);
   const [failed, setFailed] = useState(false);
   const [cancelling, setCancelling] = useState<Appointment | null>(null);
   const [reason, setReason] = useState("");

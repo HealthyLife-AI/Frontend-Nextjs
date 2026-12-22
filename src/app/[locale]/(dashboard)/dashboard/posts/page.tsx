@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Lightbulb, Pin, Plus, Sparkles } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -27,7 +28,7 @@ export default function PostsPage() {
   const { authorizedFetch } = useAuth();
 
   const [page, setPage] = useState(1);
-  const [posts, setPosts] = useState<PostPage | null>(null);
+  const [posts, setPosts] = useRemembered<PostPage | null>(`posts:${page}`, null);
   const [failed, setFailed] = useState(false);
 
   const [templatesOpen, setTemplatesOpen] = useState(false);
@@ -39,7 +40,7 @@ export default function PostsPage() {
     const r = await listPosts(authorizedFetch, page);
     if (r.ok) setPosts(r.data);
     else setFailed(true);
-  }, [authorizedFetch, page]);
+  }, [authorizedFetch, page, setPosts]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
