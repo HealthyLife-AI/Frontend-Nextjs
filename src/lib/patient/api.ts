@@ -48,6 +48,13 @@ export function logMealItem(fetcher: Fetcher, payload: MealLogPayload): Promise<
   }).then((res) => parseJson<PatientMealLog>(res));
 }
 
+/** Removes one of the patient's own logs; true also when it is already gone. */
+export async function deleteMealLog(fetcher: Fetcher, id: number): Promise<boolean> {
+  const res = await fetcher(`/me/meal-logs/${id}`, { method: "DELETE" });
+
+  return res.ok || res.status === 404;
+}
+
 /** A recipe's photo, read with the patient token (the server only serves it behind auth). Null when there is none. */
 export async function getRecipePhoto(fetcher: Fetcher, foodId: number): Promise<Blob | null> {
   const res = await fetcher(`/foods/${foodId}/recipe-photo`, { headers: { Accept: "image/*" } });

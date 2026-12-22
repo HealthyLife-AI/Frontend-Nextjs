@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import type { AuthUser } from "@/lib/auth/types";
+import { patientCache } from "@/lib/patient/cache";
 import { withRateLimitRetry } from "@/lib/rateLimit";
 
 type Status = "loading" | "authenticated" | "unauthenticated";
@@ -79,6 +80,7 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
 
       const fresh = await refresh();
       if (!fresh) {
+        patientCache.clear();
         setUser(null);
         setStatus("unauthenticated");
         return first ?? new Response(JSON.stringify({ message: "Unauthenticated." }), { status: 401 });
@@ -104,6 +106,7 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
     const data = await res.json().catch(() => null);
     if (!res.ok || !data?.access_token) return { ok: false, status: res.ok ? 502 : res.status, code: data?.code ?? null };
 
+    patientCache.clear();
     tokenRef.current = data.access_token;
     setUser(data.user);
     setStatus("authenticated");
@@ -113,6 +116,7 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
 
   const logout = useCallback(async () => {
     await fetch("/api/patient/auth/logout", { method: "POST" }).catch(() => null);
+    patientCache.clear();
     tokenRef.current = null;
     setUser(null);
     setStatus("unauthenticated");

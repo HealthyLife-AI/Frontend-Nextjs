@@ -2311,15 +2311,20 @@
     },
     "today": {
       "title": "Today's meals",
-      "loading": "Loading your plan…",
       "progress": "{done} of {total} logged",
       "kcal": "{value} kcal",
       "logged": "Logged",
-      "noPlan": "Your nutritionist hasn't sent a plan yet. It will show here when it's ready.",
+      "noPlanTitle": "Your plan is on its way",
+      "noPlan": "Your meals will appear here as soon as your nutritionist sends your plan.",
       "noMealsToday": "No meals in your plan for today.",
-      "error": "Your plan could not be loaded.",
-      "offline": "No internet connection. This page needs a connection to show your plan.",
-      "retry": "Try again"
+      "eaten": "<b>{eaten}</b> of {planned} kcal",
+      "next": "Your meal now",
+      "ate": "I ate this",
+      "change": "Changed something?",
+      "restOfDay": "Rest of the day",
+      "logMeal": "Log {meal}",
+      "allDoneTitle": "All of today's meals are logged",
+      "allDone": "See you at breakfast."
     },
     "consent": {
       "title": "Before we start",
@@ -2329,17 +2334,13 @@
       "failed": "Your agreement could not be saved. Try again."
     },
     "meal": {
-      "loading": "Loading…",
       "missing": "This meal is no longer in your plan.",
-      "error": "The meal could not be loaded.",
-      "back": "← Today's meals",
       "choose": "Choose what you ate",
       "swap": "Swap",
       "amount": "{grams} g · {kcal} kcal",
       "log": "I ate this meal ({kcal} kcal)",
       "alreadyLogged": "Logged today ✓",
-      "failed": "Not saved. Try again.",
-      "offline": "No internet connection. Not saved; try again when you're back online."
+      "otherDay": "This meal is for another day. You can log it on that day."
     },
     "recipe": {
       "servings": "{count, plural, one {# serving} other {# servings}}",
@@ -2348,8 +2349,11 @@
       "grams": "g"
     },
     "nav": {
+      "label": "App sections",
       "today": "Today",
-      "progress": "Weight & progress"
+      "plan": "My plan",
+      "progress": "Progress",
+      "account": "Account"
     },
     "progress": {
       "title": "Log today's weight",
@@ -2368,7 +2372,52 @@
       "empty": "No readings yet. Log your weight above."
     },
     "appName": "HealthyLife",
-    "offlineBanner": "No internet connection. Nothing you log now is saved until you're back online."
+    "offlineBanner": "No internet connection. Nothing you log now is saved until you're back online.",
+    "back": "Back",
+    "grams": "{value} g",
+    "errors": {
+      "offline": "You're offline. Check your connection and try again.",
+      "error": "This didn't load. Try again.",
+      "ended": "Your follow-up with your nutritionist has ended. Contact them if you want to come back.",
+      "retry": "Try again"
+    },
+    "logging": {
+      "logged": "{meal} logged. Enjoy!",
+      "undo": "Undo",
+      "undone": "Removed.",
+      "undoFailed": "Couldn't undo. Try again.",
+      "failed": "Not saved. Try again.",
+      "offline": "You're offline. This wasn't saved."
+    },
+    "plan": {
+      "title": "My plan",
+      "pickDay": "Pick a day",
+      "today": "Today",
+      "instructions": "From your nutritionist",
+      "emptyDay": "No meals on this day.",
+      "or": "or: {names}"
+    },
+    "shopping": {
+      "title": "Shopping list",
+      "subtitle": "Everything your plan needs, by aisle",
+      "range": "List period",
+      "week": "Whole week",
+      "day": "Today",
+      "empty": "Nothing to buy for this period.",
+      "kg": "{value} kg",
+      "sections": {
+        "produce": "Fruit & vegetables",
+        "meat_poultry_fish": "Meat, poultry & fish",
+        "dairy_eggs": "Dairy & eggs",
+        "grains_starches": "Grains & starches",
+        "legumes_nuts": "Legumes & nuts",
+        "oils_spices": "Oils & spices",
+        "other": "Other"
+      }
+    },
+    "account": {
+      "language": "Language"
+    }
   },
   "firstRun": {
     "title": "Get started in three steps",

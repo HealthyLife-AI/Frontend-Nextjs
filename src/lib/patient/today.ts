@@ -31,3 +31,22 @@ export function isoDate(day: Date): string {
 
   return `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;
 }
+
+/** The hour each meal's time ends; a snack takes the time of the meal before it. */
+const ENDS_AT: Record<string, number> = { breakfast: 11, lunch: 17, dinner: 24 };
+
+/** The meal to put first: the first unlogged one whose time has not passed, else any unlogged one. */
+export function nextMeal<M extends MealLike & { name: string }>(meals: M[], loggedIds: Set<number>, now: Date): M | null {
+  let end = 13;
+  const open = meals.flatMap((meal) => {
+    end = ENDS_AT[meal.name] ?? end;
+    return mealIsLogged(meal, loggedIds) ? [] : [{ meal, end: meal.name === "snack" ? Math.max(end, 13) : end }];
+  });
+
+  return (open.find((o) => o.end > now.getHours()) ?? open[0])?.meal ?? null;
+}
+
+/** The next `count` calendar days, today first. */
+export function daysFrom(today: Date, count: number): Date[] {
+  return Array.from({ length: count }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i, 12));
+}
