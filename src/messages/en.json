@@ -2357,7 +2357,8 @@
       "today": "Today",
       "plan": "My plan",
       "progress": "Progress",
-      "account": "Account"
+      "account": "Account",
+      "care": "My care"
     },
     "progress": {
       "title": "What do you weigh today?",
@@ -2497,6 +2498,114 @@
       "already": "You already answered this check-in.",
       "none": "No check-in right now",
       "noneBody": "It will appear here when your nutritionist sends one."
+    },
+    "care": {
+      "replyHours": "Reply hours: {hours}",
+      "whatsapp": "Message on WhatsApp",
+      "happened": "Something came up? Tell your nutritionist"
+    },
+    "requests": {
+      "title": "Quick request",
+      "mine": "My requests",
+      "subtitle": "Your past requests and their answers",
+      "waiting": "One is waiting for an answer",
+      "question": "What happened?",
+      "reasons": {
+        "special_occasion": "Special occasion",
+        "food_unavailable": "Food not available",
+        "craving": "Sudden craving",
+        "cannot_continue": "The plan is hard",
+        "other": "Something else"
+      },
+      "hints": {
+        "special_occasion": "For example: a wedding on Friday, with a late dinner.",
+        "food_unavailable": "For example: no bulgur, but I have rice and pasta.",
+        "craving": "For example: I want something sweet every night.",
+        "cannot_continue": "For example: I have no time to cook this week.",
+        "other": "A few words are enough."
+      },
+      "date": "Date of the occasion (optional)",
+      "note": "A few details (optional)",
+      "send": "Send",
+      "sent": "Your nutritionist has your request.",
+      "limit": "You've reached today's limit. Try tomorrow or use WhatsApp.",
+      "urgent": "For an emergency or worrying symptoms, see a doctor right away.",
+      "empty": "No requests yet",
+      "answer": "Your nutritionist's answer",
+      "status": {
+        "open": "Waiting",
+        "answered": "Answered",
+        "closed": "Closed"
+      }
+    },
+    "appointments": {
+      "none": "No upcoming appointment.",
+      "book": "Book",
+      "next": "Your next appointment",
+      "at": "At {time}",
+      "types": {
+        "follow_up": "Follow-up",
+        "results_review": "Results review",
+        "quick_consult": "Quick consult"
+      },
+      "channels": {
+        "whatsapp": "WhatsApp",
+        "phone": "Phone call",
+        "video": "Video call"
+      },
+      "join": "Join the call",
+      "change": "Change time",
+      "cancel": "Cancel appointment",
+      "cancelTitle": "Cancel this appointment?",
+      "cancelBody": "It's on {day} at {time}. Your nutritionist's schedule will show it as cancelled.",
+      "keep": "Keep it",
+      "cancelConfirm": "Yes, cancel it",
+      "cancelled": "Appointment cancelled.",
+      "locked": "It starts in less than 12 hours. Message your nutritionist to change it.",
+      "bookTitle": "Book an appointment",
+      "changeTitle": "Change the time",
+      "clinicTime": "Times are in the clinic's time zone",
+      "typeLabel": "Type",
+      "dayLabel": "Pick a day",
+      "timeLabel": "Free times",
+      "channelLabel": "How should we talk?",
+      "note": "Anything to discuss? (optional)",
+      "pickTime": "Pick a time that suits you",
+      "summary": "{day}, {time}",
+      "confirm": "Confirm booking",
+      "confirmMove": "Confirm new time",
+      "booked": "Your appointment is booked.",
+      "moved": "Your appointment has moved.",
+      "taken": "That time is no longer free. Pick another.",
+      "exists": "You already have an appointment. Change or cancel it first.",
+      "noSlots": "No free times right now",
+      "noSlotsBody": "Message your nutritionist to arrange one."
+    },
+    "posts": {
+      "title": "Tips",
+      "subtitle": "Written by your nutritionist",
+      "unread": "Unread",
+      "new": "New",
+      "newOne": "A new tip",
+      "pinned": "Pinned",
+      "empty": "No tips yet",
+      "emptyBody": "They will appear here when your nutritionist posts one."
+    },
+    "reviews": {
+      "title": "Notes and tasks",
+      "subtitle": "Read the notes and tick off tasks",
+      "openTasks": "Open tasks",
+      "new": "A new note from your nutritionist",
+      "ratings": {
+        "on_track": "On track",
+        "small_adjustment": "Small adjustment",
+        "review_together": "Let's review together"
+      },
+      "tasks": "Tasks",
+      "acknowledge": "I've read this",
+      "thanks": "Thanks, marked as read.",
+      "empty": "No notes yet",
+      "emptyBody": "Your nutritionist's notes and your tasks will appear here."
     }
   },
   "firstRun": {

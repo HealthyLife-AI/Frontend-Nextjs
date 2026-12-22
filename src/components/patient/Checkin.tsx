@@ -9,7 +9,7 @@ import { getCheckin, sendCheckin } from "@/lib/patient/api";
 import { patientCache } from "@/lib/patient/cache";
 import { toggleOption, type CheckinAnswers, type CheckinQuestion, type PendingCheckin } from "@/lib/patient/checkin";
 import { usePatientAuth } from "./PatientAuthProvider";
-import { CARD, PatientEmpty, PatientError, PatientSkeleton, PatientTitle } from "./PatientUi";
+import { CARD, PatientEmpty, PatientError, PatientSkeleton, PatientTitle, TEXTAREA } from "./PatientUi";
 import { usePatientQuery } from "./usePatientQuery";
 import { useSaver } from "./useSaver";
 
@@ -92,7 +92,7 @@ function Answer({ question, value, onAnswer }: { question: CheckinQuestion; valu
         aria-label={question.label}
         value={(value as string | undefined) ?? ""}
         onChange={(e) => onAnswer(e.target.value, false)}
-        className="rounded-field border border-border bg-canvas/60 p-3 text-base text-ink outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10"
+        className={TEXTAREA}
       />
     );
   }

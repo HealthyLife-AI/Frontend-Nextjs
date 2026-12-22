@@ -26,3 +26,8 @@ export function formatWeekday(day: Date, locale: string): string {
 export function formatShortDate(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(dateLocale(locale), { day: "numeric", month: "short" }).format(new Date(iso.length === 10 ? `${iso}T12:00:00` : iso));
 }
+
+/** "2:30 pm" from a clinic wall clock (see clinicTime). */
+export function formatClock({ hour, minute }: { hour: number; minute: number }, locale: string): string {
+  return new Intl.DateTimeFormat(dateLocale(locale), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(new Date(Date.UTC(2026, 0, 1, hour, minute)));
+}

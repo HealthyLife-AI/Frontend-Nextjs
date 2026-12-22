@@ -8,7 +8,7 @@ import { getWellbeing, saveWellbeing, type Wellbeing as Entry } from "@/lib/pati
 import { formatNumber, formatWeekday } from "@/lib/patient/names";
 import { daysFrom, isoDate } from "@/lib/patient/today";
 import { usePatientAuth } from "./PatientAuthProvider";
-import { CARD, Chip, PatientError, PatientSkeleton, PatientTitle } from "./PatientUi";
+import { CARD, Chip, PatientError, PatientSkeleton, PatientTitle, TEXTAREA } from "./PatientUi";
 import { usePatientQuery } from "./usePatientQuery";
 import { useSaver } from "./useSaver";
 import { useToday } from "./useToday";
@@ -99,7 +99,7 @@ function DayForm({ day, entry, onSaved }: { day: string; entry?: Entry; onSaved:
             maxLength={280}
             value={form.note ?? ""}
             onChange={(e) => set({ note: e.target.value })}
-            className="rounded-field border border-border bg-canvas/60 p-3 text-base font-normal text-ink outline-none focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10"
+            className={TEXTAREA}
           />
         </label>
       </section>
