@@ -1080,6 +1080,15 @@
     "confirmDiscardForDraft": "توليد مسودة ذكية جديدة يستبدل ما تراه الآن باقتراح جديد. أي تعديلات غير محفوظة على الشاشة ستُفقد (لا شيء محفوظ فعليًا سيُحذف). هل تريد الاستمرار؟",
     "quantityGrams": "({value} جم)",
     "caloriesValue": "{value} سعرة",
+    "jump": {
+      "decision": "القرار",
+      "instructions": "التعليمات",
+      "activity": "النشاط",
+      "meals": "الوجبات",
+      "summary": "الملخص",
+      "label": "أقسام الخطة"
+    },
+    "totalOfTarget": "{total} من {target} سعرة",
     "addAlternative": "+ بديل",
     "removeItem": "حذف",
     "alternativeNumber": "بديل {number}",
@@ -1103,6 +1112,10 @@
       "snack": "وجبة خفيفة"
     },
     "foodPicker": {
+      "title": "أضف طعامًا",
+      "hint": "اكتب حرفين على الأقل من اسم الطعام.",
+      "failed": "تعذّر البحث. تحقّق من الاتصال وحاول مرة أخرى.",
+      "back": "رجوع إلى النتائج",
       "placeholder": "البحث في قاعدة بيانات الأطعمة…",
       "searching": "جارِ البحث…",
       "noResults": "لا توجد أطعمة مطابقة.",

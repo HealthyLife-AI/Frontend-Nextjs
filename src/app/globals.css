@@ -221,6 +221,30 @@ html[data-locale="en"] body {
 }
 
 /*
+ * iPhones zoom the page in when a field with text under 16px is focused, and
+ * leave it zoomed: the rest of the screen ends up outside the view. Outside
+ * any layer, so it wins over the `text-sm` the fields carry on desktop.
+ */
+@media (pointer: coarse) {
+  :is(input, select, textarea):is(.text-xs, .text-sm) {
+    font-size: 1rem;
+  }
+}
+
+/* A finger-sized hit area around a small icon button; the layout does not move. */
+@utility tap {
+  position: relative;
+
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.75rem;
+    }
+  }
+}
+
+/*
  * Anchor navigation on the marketing page: smooth scrolling, offset for
  * the fixed header. `motion-reduce` users get instant jumps.
  */
