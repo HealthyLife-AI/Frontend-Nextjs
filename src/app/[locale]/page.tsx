@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { routing } from "@/i18n/routing";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { HomeHeader } from "@/components/home/HomeHeader";
@@ -61,30 +62,32 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <noscript>
-        <style
-          dangerouslySetInnerHTML={{
-            __html:
-              "[data-reveal],[data-blur-word]{opacity:1!important;transform:none!important;filter:none!important}",
-          }}
-        />
-      </noscript>
-      <SmoothScroll />
-      <HomeHeader />
-      <main>
-        <Hero />
-        <FoodLibraryMarquee />
-        <HowItWorksSection />
-        <WhyHealthyLifeSection />
-        <ClinicalChecksSection />
-        <PatientAppSection />
-        <BetweenVisitsSection />
-        <PrinciplesSection />
-        <FaqSection />
-        <CtaSection />
-      </main>
-      <HomeFooter />
-    </div>
+    <ClientMessages part="home">
+      <div className="flex min-h-screen flex-col bg-canvas">
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                "[data-reveal],[data-blur-word]{opacity:1!important;transform:none!important;filter:none!important}",
+            }}
+          />
+        </noscript>
+        <SmoothScroll />
+        <HomeHeader />
+        <main>
+          <Hero />
+          <FoodLibraryMarquee />
+          <HowItWorksSection />
+          <WhyHealthyLifeSection />
+          <ClinicalChecksSection />
+          <PatientAppSection />
+          <BetweenVisitsSection />
+          <PrinciplesSection />
+          <FaqSection />
+          <CtaSection />
+        </main>
+        <HomeFooter />
+      </div>
+    </ClientMessages>
   );
 }

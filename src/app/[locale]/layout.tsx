@@ -4,7 +4,6 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, localeDirections, type Locale } from "@/i18n/routing";
-import { AuthProvider } from "@/components/auth/AuthProvider";
 import "../globals.css";
 
 const cairo = Cairo({
@@ -18,6 +17,8 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  // The default language is Arabic, whose pages never use Inter: the English pages fetch it on their own.
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -66,9 +67,8 @@ export default async function LocaleLayout({
       className={`${cairo.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <NextIntlClientProvider>
-          <AuthProvider>{children}</AuthProvider>
-        </NextIntlClientProvider>
+        {/* Only the locale here; each part of the site adds its own messages (ClientMessages). */}
+        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

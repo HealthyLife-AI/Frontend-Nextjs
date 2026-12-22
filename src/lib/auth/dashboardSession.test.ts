@@ -64,11 +64,14 @@ test("dashboard login still accepts a nutritionist (no patient-only rule leaked 
   }
 });
 
-test("dashboard refresh rotates hl_refresh, and clears it when the token is refused", async () => {
-  let stub = stubLaravel({ "/auth/refresh": { status: 200, body: { access_token: "a2", refresh_token: "r2", expires_in: 900 } } });
+test("dashboard refresh rotates hl_refresh and says whose session it is, and clears it when the token is refused", async () => {
+  let stub = stubLaravel({
+    "/auth/refresh": { status: 200, body: { access_token: "a2", refresh_token: "r2", expires_in: 900 } },
+    "/auth/me": { status: 200, body: session.user },
+  });
   try {
     const ok = await refresh(req("/api/auth/refresh", undefined, "hl_refresh=r1"));
-    assert.deepEqual(await ok.json(), { access_token: "a2", expires_in: 900 });
+    assert.deepEqual(await ok.json(), { access_token: "a2", expires_in: 900, user: session.user });
     assert.equal(ok.cookies.get("hl_refresh")?.value, "r2");
     assert.deepEqual(stub.calls[0].body, { refresh_token: "r1" });
   } finally {
@@ -80,6 +83,20 @@ test("dashboard refresh rotates hl_refresh, and clears it when the token is refu
     const bad = await refresh(req("/api/auth/refresh", undefined, "hl_refresh=r1"));
     assert.equal(bad.status, 401);
     assert.equal(bad.cookies.get("hl_refresh")?.maxAge, 0);
+  } finally {
+    stub.restore();
+  }
+});
+
+test("the new refresh token is kept even when asking who it is fails", async () => {
+  const stub = stubLaravel({
+    "/auth/refresh": { status: 200, body: { access_token: "a2", refresh_token: "r2", expires_in: 900 } },
+    "/auth/me": { status: 500, body: null },
+  });
+  try {
+    const res = await refresh(req("/api/auth/refresh", undefined, "hl_refresh=r1"));
+    assert.equal((await res.json()).user, null);
+    assert.equal(res.cookies.get("hl_refresh")?.value, "r2");
   } finally {
     stub.restore();
   }

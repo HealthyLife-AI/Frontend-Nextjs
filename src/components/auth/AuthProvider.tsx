@@ -10,13 +10,14 @@ import {
 } from "react";
 import { useLocale } from "next-intl";
 import type { AuthUser } from "@/lib/auth/types";
+import { singleFlight } from "@/lib/auth/singleFlight";
 import { withRateLimitRetry } from "@/lib/rateLimit";
+import { remembered } from "@/lib/remembered";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 
 type AuthState = {
   user: AuthUser | null;
-  accessToken: string | null;
   status: AuthStatus;
 };
 
@@ -65,6 +66,26 @@ const LARAVEL_API_URL = process.env.NEXT_PUBLIC_LARAVEL_API_URL ?? "";
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/**
+ * The signed-in session of this tab. It outlives the component, so signing in
+ * (one layout) and landing on the dashboard (another), or changing language,
+ * continues at once instead of asking the server who this is again. Memory
+ * only, like everything about the session.
+ */
+let session: { user: AuthUser; accessToken: string } | null = null;
+
+const refreshSession = singleFlight(async (): Promise<{ accessToken: string; user: AuthUser | null } | null> => {
+  try {
+    const res = await withRateLimitRetry(() => fetch("/api/auth/refresh", { method: "POST" }));
+    if (!res.ok) return null;
+    const { access_token: accessToken, user } = await res.json();
+    if (session) session = { ...session, accessToken };
+    return { accessToken, user: user ?? null };
+  } catch {
+    return null;
+  }
+});
+
 async function parseError(res: Response): Promise<AuthActionError> {
   const data = await res.json().catch(() => null);
 
@@ -82,7 +103,7 @@ async function parseError(res: Response): Promise<AuthActionError> {
  * kept in memory only (never localStorage — see lib/auth/session.ts for
  * why), so this component's mount always starts from `status: "loading"`
  * and silently re-derives the session from the HttpOnly refresh cookie
- * via `/api/auth/refresh`.
+ * via `/api/auth/refresh`, unless this tab already holds one (`session`).
  *
  * "This component's mount" happens more often than a hard page reload:
  * `[locale]/layout.tsx` (where this lives) remounts whenever the
@@ -143,38 +164,22 @@ async function parseError(res: Response): Promise<AuthActionError> {
  */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
-  const [state, setState] = useState<AuthState>({
-    user: null,
-    accessToken: null,
-    status: "loading",
-  });
+  const [state, setState] = useState<AuthState>(() =>
+    session ? { user: session.user, status: "authenticated" } : { user: null, status: "loading" }
+  );
 
   const bootstrapStartedRef = useRef(false);
 
   const applySession = useCallback((accessToken: string, user: AuthUser) => {
-    setState({ user, accessToken, status: "authenticated" });
+    if (session?.user.id !== user.id) remembered.clear();
+    session = { accessToken, user };
+    setState({ user, status: "authenticated" });
   }, []);
 
   const clearSession = useCallback(() => {
-    setState({ user: null, accessToken: null, status: "unauthenticated" });
-  }, []);
-
-  /**
-   * Exchange the HttpOnly refresh cookie for a new access token, via the
-   * BFF proxy (the only place allowed to rotate that cookie — see the
-   * class-level note on why this can't happen from a Server Component).
-   * Returns null on any failure; never throws.
-   */
-  const refreshAccessToken = useCallback(async (): Promise<string | null> => {
-    try {
-      const res = await withRateLimitRetry(() => fetch("/api/auth/refresh", { method: "POST" }));
-      if (!res.ok) return null;
-
-      const { access_token: accessToken } = await res.json();
-      return accessToken as string;
-    } catch {
-      return null;
-    }
+    remembered.clear();
+    session = null;
+    setState({ user: null, status: "unauthenticated" });
   }, []);
 
   useEffect(() => {
@@ -182,38 +187,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // first one already owns the (only) real fetch chain below.
     if (bootstrapStartedRef.current) return;
     bootstrapStartedRef.current = true;
+    if (session) return;
 
-    (async () => {
-      const accessToken = await refreshAccessToken();
+    // The refresh answers with the user as well (see the route), so a
+    // reload costs the browser one round trip before its data, not two.
+    refreshSession().then((fresh) => {
+      if (fresh?.user) applySession(fresh.accessToken, fresh.user);
+      else clearSession();
+    });
+  }, [applySession, clearSession]);
 
-      if (!accessToken) {
-        clearSession();
-        return;
-      }
-
-      try {
-        const meRes = await withRateLimitRetry(() =>
-          fetch("/api/auth/me", {
-            headers: { Authorization: `Bearer ${accessToken}` },
-          })
-        );
-
-        if (!meRes.ok) {
-          clearSession();
-          return;
-        }
-
-        const user = (await meRes.json()) as AuthUser;
-
-        applySession(accessToken, user);
-      } catch {
-        clearSession();
-      }
-    })();
-  }, [applySession, clearSession, refreshAccessToken]);
-
+  // Never changes while the page is open (the token is read when a call is
+  // made), so a renewed token does not make every screen load again.
   const authorizedFetch = useCallback(
     async (path: string, init: RequestInit = {}): Promise<Response> => {
+      // A write can change any list: nothing shown before it is worth keeping.
+      if (init.method && init.method !== "GET") remembered.clear();
+
       // FE-16: a 429 is retried after Retry-After (lib/rateLimit), never handed
       // to the page as if the list were empty.
       const doRequest = (token: string) =>
@@ -227,14 +217,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       let response: Response | undefined;
 
-      if (state.accessToken) {
-        response = await doRequest(state.accessToken);
+      const used = session?.accessToken;
+      if (used) {
+        response = await doRequest(used);
         if (response.status !== 401) return response;
       }
 
       // No token yet, or the API just rejected it as expired (they're
-      // short-lived by design) — refresh once and retry.
-      const fresh = await refreshAccessToken();
+      // short-lived by design) — refresh once and retry. A call that was
+      // answered late finds the token another one already renewed.
+      const renewed = session?.accessToken;
+      const fresh = renewed && renewed !== used ? renewed : ((await refreshSession())?.accessToken ?? null);
 
       if (!fresh) {
         clearSession();
@@ -248,11 +241,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
-      setState((s) => ({ ...s, accessToken: fresh, status: "authenticated" }));
-
       return doRequest(fresh);
     },
-    [state.accessToken, refreshAccessToken, clearSession, locale]
+    [clearSession, locale]
   );
 
   const login = useCallback(

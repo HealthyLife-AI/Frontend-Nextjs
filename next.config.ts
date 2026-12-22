@@ -4,7 +4,14 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: { formats: ["image/avif", "image/webp"] },
+  // Files in public/ are otherwise asked for again on every visit. A day, then
+  // the stored copy is shown while a changed one is fetched for the next visit.
+  headers: async () =>
+    ["/home/:file*", "/patient/:file(.*\\.png)"].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    })),
 };
 
 export default withNextIntl(nextConfig);

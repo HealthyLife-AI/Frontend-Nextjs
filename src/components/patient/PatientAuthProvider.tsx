@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import { parseJson, type ApiResult } from "@/lib/api";
 import type { AuthSession, AuthUser } from "@/lib/auth/types";
 import { patientCache } from "@/lib/patient/cache";
+import { singleFlight } from "@/lib/auth/singleFlight";
 import { withRateLimitRetry } from "@/lib/rateLimit";
 
 type Status = "loading" | "authenticated" | "unauthenticated";
@@ -26,6 +27,18 @@ const LARAVEL_API_URL = process.env.NEXT_PUBLIC_LARAVEL_API_URL ?? "";
 
 const PatientAuthContext = createContext<PatientAuthValue | null>(null);
 
+/** Single-use token: requests that meet an expired session together share one refresh. */
+const refreshPatient = singleFlight(async (): Promise<{ token: string; user: AuthUser | null } | null> => {
+  try {
+    const res = await withRateLimitRetry(() => fetch("/api/patient/auth/refresh", { method: "POST" }));
+    if (!res.ok) return null;
+    const { access_token: token, user } = await res.json();
+    return { token, user: user ?? null };
+  } catch {
+    return null;
+  }
+});
+
 /**
  * The patient web session (mobile Safari first). Same model as AuthProvider,
  * on its own cookie: the refresh token stays HttpOnly behind
@@ -41,15 +54,9 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
   const bootstrapStartedRef = useRef(false);
 
   const refresh = useCallback(async (): Promise<string | null> => {
-    try {
-      const res = await withRateLimitRetry(() => fetch("/api/patient/auth/refresh", { method: "POST" }));
-      if (!res.ok) return null;
-      const { access_token: token } = await res.json();
-      tokenRef.current = token as string;
-      return tokenRef.current;
-    } catch {
-      return null;
-    }
+    const fresh = await refreshPatient();
+    if (fresh) tokenRef.current = fresh.token;
+    return fresh?.token ?? null;
   }, []);
 
   useEffect(() => {
@@ -57,15 +64,13 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
     if (bootstrapStartedRef.current) return;
     bootstrapStartedRef.current = true;
 
-    (async () => {
-      const token = await refresh();
-      const me = token ? await fetch("/api/auth/me", { headers: { Authorization: `Bearer ${token}` } }).catch(() => null) : null;
-      const found = me?.ok ? ((await me.json()) as AuthUser) : null;
-
-      setUser(found?.role === "client" ? found : null);
-      setStatus(found?.role === "client" ? "authenticated" : "unauthenticated");
-    })();
-  }, [refresh]);
+    refreshPatient().then((fresh) => {
+      const found = fresh?.user?.role === "client" ? fresh.user : null;
+      tokenRef.current = fresh?.token ?? null;
+      setUser(found);
+      setStatus(found ? "authenticated" : "unauthenticated");
+    });
+  }, []);
 
   const patientFetch = useCallback(
     async (path: string, init: RequestInit = {}): Promise<Response> => {
@@ -81,7 +86,8 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
       const first = current ? await send(current) : null;
       if (first && first.status !== 401) return first;
 
-      const fresh = await refresh();
+      // Another request may have renewed it while this one waited.
+      const fresh = tokenRef.current !== current ? tokenRef.current : await refresh();
       if (!fresh) {
         patientCache.clear();
         setUser(null);

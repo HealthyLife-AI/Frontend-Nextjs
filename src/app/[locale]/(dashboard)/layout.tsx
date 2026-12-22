@@ -1,5 +1,9 @@
 import { setRequestLocale } from "next-intl/server";
+import { preconnect } from "react-dom";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
+import { ClientMessages } from "@/i18n/ClientMessages";
+import { API_ORIGIN } from "@/lib/apiOrigin";
 
 export default async function DashboardLayout({
   children,
@@ -11,5 +15,13 @@ export default async function DashboardLayout({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <AppShell>{children}</AppShell>;
+  if (API_ORIGIN) preconnect(API_ORIGIN, { crossOrigin: "anonymous" });
+
+  return (
+    <ClientMessages part="dashboard">
+      <AuthProvider>
+        <AppShell>{children}</AppShell>
+      </AuthProvider>
+    </ClientMessages>
+  );
 }
