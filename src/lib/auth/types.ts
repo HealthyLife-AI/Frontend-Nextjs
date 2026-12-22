@@ -13,6 +13,10 @@ export type AuthUser = {
   email_verified?: boolean;
   /** Nutritionists only (BE-17): unconfirmed AND held to it, so adding patients and the AI are blocked. */
   email_verification_required?: boolean;
+  /** Patients only: their code, sign-in name, and whether they still use the generated password. */
+  patient_code?: string | null;
+  username?: string | null;
+  password_is_temporary?: boolean;
 };
 
 /** What the browser gets back — never includes the refresh token. */

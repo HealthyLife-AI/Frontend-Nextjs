@@ -2358,7 +2358,8 @@
       "plan": "My plan",
       "progress": "Progress",
       "account": "Account",
-      "care": "My care"
+      "care": "My care",
+      "unread": "{count} unread notifications"
     },
     "progress": {
       "title": "What do you weigh today?",
@@ -2425,7 +2426,9 @@
       }
     },
     "account": {
-      "language": "Language"
+      "language": "Language",
+      "temporary": "You're still using the temporary password. Change it to one only you know.",
+      "privacy": "Privacy policy"
     },
     "log": {
       "title": "What did you eat?",
@@ -2606,6 +2609,62 @@
       "thanks": "Thanks, marked as read.",
       "empty": "No notes yet",
       "emptyBody": "Your nutritionist's notes and your tasks will appear here."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "unread": "Unread",
+      "readAll": "Mark all read",
+      "empty": "No notifications yet"
+    },
+    "health": {
+      "title": "My health record",
+      "subtitle": "Goal, allergies and medications",
+      "goal": "Goal",
+      "target": "target {value} kg",
+      "allergies": "Allergies and intolerances",
+      "medications": "Medications",
+      "nothing": "Nothing recorded.",
+      "wrong": "Something missing or wrong?",
+      "tell": "Tell your nutritionist"
+    },
+    "food": {
+      "title": "Foods I like and don't",
+      "subtitle": "So your plan can suit your taste",
+      "likes": "I like",
+      "dislikes": "I don't like",
+      "noLikes": "Search for a food you like and add it.",
+      "noDislikes": "Search for a food you don't like and add it.",
+      "added": "Added to your list.",
+      "removed": "Removed from your list.",
+      "remove": "Remove {name}",
+      "byNutritionist": "Added by your nutritionist",
+      "allergyNote": "This list is about taste only. If you have an allergy, tell your nutritionist directly."
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "rules": {
+        "length": "At least 8 characters",
+        "upper": "A capital letter",
+        "lower": "A small letter",
+        "digit": "A number"
+      },
+      "save": "Save password",
+      "saved": "Your password has changed.",
+      "wrongCurrent": "The current password isn't right.",
+      "refused": "Choose a different password that meets the rules.",
+      "others": "You'll be signed out on your other devices."
+    },
+    "delete": {
+      "title": "Delete my account",
+      "warning": "This is permanent and can't be undone.",
+      "body": "Your plan, meals, readings, health record and everything you logged will be deleted. Your nutritionist won't see them any more.",
+      "password": "Password",
+      "sure": "I understand my data will be permanently deleted.",
+      "confirm": "Delete my account for good",
+      "done": "Your account has been deleted.",
+      "wrongPassword": "That password isn't right."
     }
   },
   "firstRun": {

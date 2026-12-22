@@ -3,6 +3,8 @@
 import { CalendarDays, CircleUserRound, House, MessageCircleHeart, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { getUnreadCount } from "@/lib/patient/api";
+import { usePatientQuery } from "./usePatientQuery";
 
 const TABS = [
   { href: "/patient", key: "today", icon: House },
@@ -16,6 +18,7 @@ const TABS = [
 export function PatientTabBar() {
   const t = useTranslations("patient.nav");
   const pathname = usePathname();
+  const unread = usePatientQuery("unread", getUnreadCount).data?.unread ?? 0;
 
   return (
     <nav aria-label={t("label")} className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
@@ -29,10 +32,12 @@ export function PatientTabBar() {
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs ${active ? "font-bold text-mkt-teal-deep" : "font-medium text-ink-muted"}`}
               >
-                <span className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors ${active ? "bg-primary/12" : ""}`}>
+                <span className={`relative flex h-7 w-14 items-center justify-center rounded-full transition-colors ${active ? "bg-primary/12" : ""}`}>
                   <Icon size={21} strokeWidth={active ? 2.1 : 1.75} aria-hidden="true" />
+                  {key === "account" && unread > 0 && <span className="absolute end-3 top-0.5 size-2.5 rounded-full border-2 border-card bg-danger" />}
                 </span>
                 {t(key)}
+                {key === "account" && unread > 0 && <span className="sr-only">{t("unread", { count: unread })}</span>}
               </Link>
             </li>
           );
