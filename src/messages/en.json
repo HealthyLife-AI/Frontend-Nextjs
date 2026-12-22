@@ -152,8 +152,8 @@
     "stable": "Stable",
     "declining": "Declining",
     "stopped_logging": "Stopped logging",
-    "none": "Not tracked yet",
-    "awaiting_first_login": "Awaiting first sign-in"
+    "awaiting_first_login": "Awaiting first sign-in",
+    "insufficient_data": "Not enough data"
   },
   "clients": {
     "list": {
@@ -326,8 +326,8 @@
     "alertsEmpty": "No unread alerts.",
     "viewAll": "View all",
     "heroEyebrow": "Clinic follow-up board",
-    "heroSummary": "{attention} clients need your follow-up and {alerts} unread alerts are waiting.",
-    "heroAllClear": "All your clients are on track today.",
+    "heroSummary": "{attentionCount, plural, one {{attention} client needs} other {{attention} clients need}} your follow-up and {alertsCount, plural, one {{alerts} unread alert is} other {{alerts} unread alerts are}} waiting.",
+    "heroAllClear": "No unread alerts, and no client is declining or has stopped logging today.",
     "actionAddPatient": "Add client",
     "actionAlerts": "Review alerts",
     "activeLabel": "Active clients",
@@ -387,7 +387,9 @@
       "totalLogs": "Meals logged",
       "onPlanLogs": "On plan",
       "offPlanLogs": "Off plan",
-      "reference": "Reference"
+      "reference": "Reference",
+      "loggedDays": "Meals logged on {logged} of {window, plural, one {# day} other {# days}}.",
+      "requiredDays": "A rate shows from {required, plural, one {# logged day} other {# logged days}}."
     },
     "composition": {
       "title": "Body composition",
