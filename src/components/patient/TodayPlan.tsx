@@ -10,6 +10,7 @@ import type { PatientMeal, PatientMealLog } from "@/lib/patient/types";
 import { MealIcon } from "./MealIcon";
 import { usePatientAuth } from "./PatientAuthProvider";
 import { CARD, PatientEmpty, PatientError, PatientSkeleton } from "./PatientUi";
+import { TodayNotices } from "./TodayNotices";
 import { useMealLogging, usePlan, useTodayLogs } from "./useMealLogging";
 
 /**
@@ -47,6 +48,8 @@ export function TodayPlan() {
   return (
     <main className="flex flex-col gap-4">
       <DayCard done={meals.filter((m) => mealIsLogged(m, logged)).length} total={meals.length} eaten={eaten} planned={meals.reduce((s, m) => s + m.macros.calories, 0)} />
+
+      <TodayNotices />
 
       {!plan.data && <PatientEmpty icon={ClipboardList} title={t("noPlanTitle")} body={t("noPlan")} />}
       {plan.data && meals.length === 0 && <PatientEmpty icon={ClipboardList} title={t("noMealsToday")} />}
