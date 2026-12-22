@@ -50,6 +50,8 @@ export default function HowItWorksPage() {
               {video.src ? (
                 <video
                   controls
+                  playsInline
+                  // Nothing but the cover is downloaded until she presses play.
                   preload="none"
                   poster={video.poster ?? undefined}
                   className="aspect-video w-full bg-ink"
@@ -63,7 +65,14 @@ export default function HowItWorksPage() {
                   <span className="text-xs">{t("soon")}</span>
                 </div>
               )}
-              <figcaption className="p-4 text-sm font-semibold text-ink">{t(`videos.${video.id}`)}</figcaption>
+              <figcaption className="flex items-start justify-between gap-3 p-4">
+                <span className="text-sm font-semibold text-ink">{t(`videos.${video.id}`)}</span>
+                {video.src && (
+                  <span className="shrink-0 text-xs leading-5 tabular-nums text-ink-muted" dir="ltr">
+                    {Math.floor(video.seconds / 60)}:{String(video.seconds % 60).padStart(2, "0")}
+                  </span>
+                )}
+              </figcaption>
             </figure>
           ))}
         </div>
