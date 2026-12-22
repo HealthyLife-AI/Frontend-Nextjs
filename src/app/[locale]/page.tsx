@@ -68,7 +68,7 @@ export default async function HomePage({
           <style
             dangerouslySetInnerHTML={{
               __html:
-                "[data-reveal],[data-blur-word]{opacity:1!important;transform:none!important;filter:none!important}",
+                "[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}",
             }}
           />
         </noscript>

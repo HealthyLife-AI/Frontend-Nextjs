@@ -311,6 +311,11 @@ html[dir="rtl"] {
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
+@keyframes word-rise {
+  from { transform: translateY(0.4em); }
+  to { transform: translateY(0); }
+}
+
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(14px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -329,29 +334,45 @@ html[dir="rtl"] {
 /*
  * Word-by-word headline reveal (SplitWords.tsx). Each word carries its
  * own `--i`; the whole line resolves in ~1s regardless of word count
- * because the stagger is short. `inline-block` per word is safe for
- * Arabic: letters only join inside a word, never across the space.
+ * because the stagger is short. No `display` here: SplitWords makes its
+ * words `inline-block`, and the rows that share the sequence stay flex.
+ *
+ * On a phone or tablet the words only rise: the headline can be read from
+ * the first paint, not after the last word has faded in.
  */
 .mkt-word {
-  display: inline-block;
   animation: word-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--i, 0) * 55ms + var(--offset, 0ms));
 }
 
 /*
- * Start states for the two GSAP-driven reveals: section blocks
- * (`Reveal.tsx`) and headline words (`BlurText.tsx` + `SplitWords`
- * with `blur`). They live here, not in an inline `style` prop, because
- * GSAP animates the inline style and React would re-assert its own on
- * the next render and snap the element back to hidden; each component
- * drops its attribute the moment GSAP has taken the element over.
- *
- * Both are reset under reduced motion and inside `<noscript>` (see the
- * homepage), so a visitor who never runs the animation still reads the
- * page.
+ * The drifting glows are large blurred layers: on a phone or tablet moving
+ * them costs battery and smooth scrolling for something barely visible, so
+ * there they stay still.
+ */
+@media (max-width: 1023px) {
+  .mkt-word {
+    animation-name: word-rise;
+  }
+
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c {
+    animation: none;
+  }
+}
+
+/*
+ * Section entrances (`Reveal.tsx`): the start state, and the transition
+ * `data-inview` plays. Reset under reduced motion and inside `<noscript>`
+ * (see the homepage), so a visitor who never runs it still reads the page.
  */
 [data-reveal] {
   opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 [data-reveal="up"] {
@@ -367,10 +388,10 @@ html[dir="rtl"] {
   filter: blur(6px);
 }
 
-[data-blur-word] {
-  opacity: 0;
-  transform: translateY(0.6em);
-  filter: blur(10px);
+[data-reveal][data-inview] {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 /*
@@ -633,16 +654,11 @@ html[dir="rtl"] .mkt-grow {
     opacity: 1;
   }
 
-  /*
-   * The JS in Reveal/BlurText also releases these on mount; doing it in
-   * CSS as well means the content is never hidden, not even for the
-   * frames before hydration.
-   */
-  [data-reveal],
-  [data-blur-word] {
+  [data-reveal] {
     opacity: 1;
     transform: none;
     filter: none;
+    transition: none;
   }
 
   .mkt-tilt,
@@ -698,7 +714,7 @@ html[dir="rtl"] .mkt-grow {
 }
 
 .animate-page-in {
-  animation: page-in 0.35s ease-out both;
+  animation: page-in 0.2s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

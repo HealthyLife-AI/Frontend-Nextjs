@@ -262,6 +262,9 @@ const StarBorder = <T extends React.ElementType = 'button'>({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!root || !canvas || !ctx) return undefined;
+    // Local change: on a phone or tablet the button keeps its still rim. Redrawing a canvas on every
+    // frame there took about a third of the main thread while the page was still loading.
+    if (!window.matchMedia?.('(pointer: fine)').matches) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const point: Point = { x: 0, y: 0, nx: 0, ny: -1 };

@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gsap } from "@/lib/motion/gsap";
 import { prefersReducedMotion } from "./useInView";
 
 /**
@@ -9,7 +8,7 @@ import { prefersReducedMotion } from "./useInView";
  *
  * The copy is not touched: the server renders the translated string as
  * it stands (so a crawler, a no-JS visitor and a reduced-motion visitor
- * all read the real number), and the tween only rewrites the digits on
+ * all read the real number), and the count only rewrites the digits on
  * the way up, landing on the original string character for character.
  *
  * The number is read out of the string rather than passed separately,
@@ -61,28 +60,34 @@ export function CountUp({
         ? n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
         : n.toFixed(decimals);
 
-    const counter = { n: 0 };
-    el.textContent = prefix + format(0) + suffix;
+    let frame = 0;
+    const run = () => {
+      const start = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / (durationSeconds * 1000));
+        const n = target * (1 - (1 - progress) ** 2);
+        // Lands on the message string itself, so the final text is the
+        // translation and not something this component formatted.
+        el.textContent = progress === 1 ? value : prefix + format(decimals === 0 ? Math.round(n) : n) + suffix;
+        if (progress < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
 
-    const tween = gsap.to(counter, {
-      n: target,
-      duration: durationSeconds,
-      ease: "power2.out",
-      snap: decimals === 0 ? { n: 1 } : undefined,
-      onUpdate: () => {
-        el.textContent = prefix + format(counter.n) + suffix;
+    el.textContent = prefix + format(0) + suffix;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        run();
       },
-      // Lands on the message string itself, so the final text is the
-      // translation and not something this component formatted.
-      onComplete: () => {
-        el.textContent = value;
-      },
-      scrollTrigger: { trigger: el, start: "top 90%", once: true },
-    });
+      { rootMargin: "0px 0px -10% 0px" }
+    );
+    observer.observe(el);
 
     return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
       el.textContent = value;
     };
   }, [value, durationSeconds]);
