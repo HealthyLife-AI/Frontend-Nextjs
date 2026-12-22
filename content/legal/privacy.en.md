@@ -127,12 +127,12 @@ When you delete your account, your personal and health data are erased from the 
 
 You control your data. You can:
 
-- **see it:** your plan, logs, measurements, requests and reports are in the app; ask us for a full copy at abedalmufti@gmail.com;
+- **see it:** your plan, logs, measurements, requests and reports are in the app; ask us for a full copy at info@healthylifecoach.app;
 - **correct it:** edit your logs and measurements, or ask your nutritionist to correct your health profile;
 - **delete it:** delete any meal log, wellbeing entry or report in the app, or delete your whole account from the app's settings;
 - **withdraw consent:** for medical reports or data processing in general, in the app or by writing to us. Withdrawing does not affect what was done before;
 - **limit notifications and optional features:** turn off notification types, and skip optional logs such as sleep and mood;
-- **complain:** contact us first at abedalmufti@gmail.com; we reply within 30 days. You may also contact the data-protection authority where you live, if there is one.
+- **complain:** contact us first at info@healthylifecoach.app; we reply within 30 days. You may also contact the data-protection authority where you live, if there is one.
 
 If you are a nutritionist, you can delete your own account from the dashboard's settings once you have no patients left on it.
 
@@ -146,4 +146,4 @@ Patients of any age can be followed on HealthyLife. For a patient under 18, the 
 
 If we change this policy in a way that affects how your data is used, we will tell you in the app before the change takes effect and, where the law or this policy requires it, ask for your consent again. The date at the top shows the current version.
 
-For any question or request about your data, contact AbdAlaziz Al-Mufti at abedalmufti@gmail.com.
+For any question or request about your data, contact AbdAlaziz Al-Mufti at info@healthylifecoach.app.
