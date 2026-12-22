@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { laravelFetch } from "@/lib/auth/api";
+import type { AuthUser } from "@/lib/auth/types";
 import {
   REFRESH_TOKEN_COOKIE,
   clearRefreshCookie,
@@ -44,9 +45,14 @@ export async function POST(request: NextRequest) {
     return response;
   }
 
+  // Who this is, asked from here so the browser waits for one answer instead
+  // of two. The new token is saved below whatever this says.
+  const me = await laravelFetch<AuthUser>("/auth/me", { headers: { Authorization: `Bearer ${data.access_token}` } }).catch(() => null);
+
   const response = NextResponse.json({
     access_token: data.access_token,
     expires_in: data.expires_in,
+    user: me?.ok ? me.data : null,
   });
 
   setRefreshCookie(response, data.refresh_token);

@@ -119,7 +119,7 @@ export function HomeHeader() {
         <div className={`flex items-center justify-between gap-4 px-3 transition-[height] duration-500 sm:px-5 ${condensed ? "h-16" : "h-20 lg:h-24"}`}>
           <Link href="/" className="flex shrink-0 items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
             <Image
-              src="/home/logo.png"
+              src="/home/logo.webp"
               alt={tCommon("brandFull")}
               width={144}
               height={72}

@@ -123,7 +123,7 @@ export default function PlanPrintPage({ params }: { params: Promise<{ id: string
       <article className="flex flex-col gap-5 rounded-panel border border-border/70 bg-card p-6 shadow-panel print:gap-4 print:rounded-none print:border-0 print:p-0 print:shadow-none">
         <header className="flex flex-col gap-3 border-b border-divider pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <Image src="/home/logo.png" alt="" width={144} height={72} className="h-auto w-28" />
+            <Image src="/home/logo.webp" alt="" width={144} height={72} className="h-auto w-28" />
             <div className="text-end text-xs text-ink-muted">
               <div className="font-semibold text-ink">{user?.name}</div>
               <div>{t("printedOn", { date: dateFmt.format(new Date()) })}</div>

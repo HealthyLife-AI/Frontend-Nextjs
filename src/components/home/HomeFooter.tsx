@@ -31,7 +31,7 @@ export async function HomeFooter() {
       <div className="relative mx-auto max-w-7xl pt-16 pb-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-14">
           <div className="flex flex-col gap-4">
-            <Image src="/home/logo.png" alt={tCommon("brandFull")} width={160} height={80} className="-ms-3 h-auto w-40 self-start" />
+            <Image src="/home/logo.webp" alt={tCommon("brandFull")} width={160} height={80} className="-ms-3 h-auto w-40 self-start" />
             <p className="max-w-xs text-pretty text-sm leading-6 text-ink-muted">{t("tagline")}</p>
           </div>
 

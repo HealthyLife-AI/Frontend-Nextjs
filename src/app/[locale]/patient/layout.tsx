@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { preconnect } from "react-dom";
 import { OfflineBanner } from "@/components/patient/OfflineBanner";
 import { PatientAuthProvider } from "@/components/patient/PatientAuthProvider";
+import { ClientMessages } from "@/i18n/ClientMessages";
+import { API_ORIGIN } from "@/lib/apiOrigin";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -27,15 +30,18 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default async function PatientLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if (API_ORIGIN) preconnect(API_ORIGIN, { crossOrigin: "anonymous" });
 
   return (
-    <PatientAuthProvider>
-      <div className="min-h-dvh bg-canvas">
-        <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
-          <OfflineBanner />
-          {children}
+    <ClientMessages part="patient">
+      <PatientAuthProvider>
+        <div className="min-h-dvh bg-canvas">
+          <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+            <OfflineBanner />
+            {children}
+          </div>
         </div>
-      </div>
-    </PatientAuthProvider>
+      </PatientAuthProvider>
+    </ClientMessages>
   );
 }

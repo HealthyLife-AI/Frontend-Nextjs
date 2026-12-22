@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { ClientMessages } from "@/i18n/ClientMessages";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 
 /**
@@ -26,40 +27,42 @@ export async function LegalPage({
   const year = new Date().getFullYear();
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      <header className="border-b border-border/70 bg-card/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
-            <Image src="/home/logo.png" alt={tCommon("brandFull")} width={112} height={56} priority className="h-auto w-24" />
-          </Link>
-          <LocaleSwitcher />
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="text-balance text-3xl font-extrabold leading-tight text-ink sm:text-4xl">{title}</h1>
-        {intro && <p className="mt-4 text-pretty text-lg leading-relaxed text-ink-muted">{intro}</p>}
-
-        <div className="mt-10 flex flex-col gap-8">{children}</div>
-      </main>
-
-      <footer className="border-t border-divider bg-card">
-        <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:px-6">
-          <span>{t("copyright", { year })}</span>
-          <div className="flex items-center gap-4">
-            <Link href="/privacy" className="font-semibold text-mkt-teal-deep hover:text-primary">
-              {t("privacyPolicy")}
+    <ClientMessages part="legal">
+      <div className="flex min-h-screen flex-col bg-canvas">
+        <header className="border-b border-border/70 bg-card/80 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
+            <Link href="/" className="flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+              <Image src="/home/logo.webp" alt={tCommon("brandFull")} width={112} height={56} priority className="h-auto w-24" />
             </Link>
-            <Link href="/terms" className="font-semibold text-mkt-teal-deep hover:text-primary">
-              {t("terms")}
-            </Link>
-            <Link href="/" className="font-semibold text-mkt-teal-deep hover:text-primary">
-              {t("backHome")}
-            </Link>
+            <LocaleSwitcher />
           </div>
-        </div>
-      </footer>
-    </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+          <h1 className="text-balance text-3xl font-extrabold leading-tight text-ink sm:text-4xl">{title}</h1>
+          {intro && <p className="mt-4 text-pretty text-lg leading-relaxed text-ink-muted">{intro}</p>}
+
+          <div className="mt-10 flex flex-col gap-8">{children}</div>
+        </main>
+
+        <footer className="border-t border-divider bg-card">
+          <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:px-6">
+            <span>{t("copyright", { year })}</span>
+            <div className="flex items-center gap-4">
+              <Link href="/privacy" className="font-semibold text-mkt-teal-deep hover:text-primary">
+                {t("privacyPolicy")}
+              </Link>
+              <Link href="/terms" className="font-semibold text-mkt-teal-deep hover:text-primary">
+                {t("terms")}
+              </Link>
+              <Link href="/" className="font-semibold text-mkt-teal-deep hover:text-primary">
+                {t("backHome")}
+              </Link>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </ClientMessages>
   );
 }
 
