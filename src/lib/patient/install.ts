@@ -4,7 +4,7 @@
  * runs it as is.
  */
 
-/** The patient sign-in page in `locale`, on this dashboard's own origin. */
+/** The patient sign-in page in `locale`, on the site's public address. */
 export function patientWebUrl(origin: string, locale: string): string {
   return `${origin.replace(/\/+$/, "")}/${locale}/patient/login`;
 }

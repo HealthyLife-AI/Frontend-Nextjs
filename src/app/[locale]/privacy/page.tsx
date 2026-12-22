@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { localeDirections, routing, type Locale } from "@/i18n/routing";
+import { publicPageMetadata } from "@/lib/siteUrl";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { PolicyMarkdown } from "@/components/legal/PolicyMarkdown";
 import { formatPrivacyDate, loadPrivacyPolicy } from "@/lib/legal/privacy";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal.privacy" });
 
-  return { title: t("title"), description: t("metaDescription") };
+  return publicPageMetadata(locale, "/privacy", t("title"), t("metaDescription"));
 }
 
 /**

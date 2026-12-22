@@ -55,6 +55,10 @@ verified end to end below, not just asserted.
    routes, the other is inlined into the browser bundle **at build time** —
    set it before the first build, not after; changing it later needs a
    redeploy, not just a dashboard edit taking effect live.
+   The site's own address needs no variable: it is `https://healthylifecoach.app`
+   unless `NEXT_PUBLIC_SITE_URL` says otherwise. The first address
+   (`frontend-nextjs-phi-ten.vercel.app`) redirects to it with the path kept
+   (`src/lib/siteUrl.ts`), so keep it attached to the Vercel project.
 4. Deploy. Vercel serves over HTTPS by default, so `secure: true` on the
    refresh-token cookie (`src/lib/auth/session.ts`, gated on
    `NODE_ENV === "production"`, which Vercel sets automatically) is

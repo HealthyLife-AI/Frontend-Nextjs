@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle, Check, Copy, MessageCircle } from "lucide-react";
 import { markCredentialsShared } from "@/lib/firstRun/shared";
 import { patientWebUrl } from "@/lib/patient/install";
+import { SITE_URL } from "@/lib/siteUrl";
 import { PATIENT_APP_URL, whatsappHref } from "@/lib/whatsapp";
 
 type Props = {
@@ -25,7 +26,7 @@ export function CredentialsCard({ name, phone, username, password, kind }: Props
   const t = useTranslations("credentials");
   const locale = useLocale();
   // Patients without the app (iPhone, no store build yet) sign in on the web.
-  const webLine = t("message.web", { url: patientWebUrl(typeof window === "undefined" ? "" : window.location.origin, locale) });
+  const webLine = t("message.web", { url: patientWebUrl(SITE_URL, locale) });
   const [copied, setCopied] = useState<"username" | "password" | null>(null);
 
   async function copy(which: "username" | "password") {

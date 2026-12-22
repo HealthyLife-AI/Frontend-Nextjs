@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { publicPageMetadata } from "@/lib/siteUrl";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 
 /**
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal.accountDeletion" });
 
-  return { title: t("title") };
+  return publicPageMetadata(locale, "/account-deletion", t("title"));
 }
 
 /**
