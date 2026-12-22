@@ -1,4 +1,5 @@
 import { parseJson, type ApiResult, type Fetcher } from "@/lib/api";
+import type { FoodPreferenceLists, HealthRecords, PatientNotice } from "./account";
 import type { Appointment, AppointmentChannel, AppointmentType, Nutritionist, Post, QuickRequest, RequestReason, Review, Slots } from "./care";
 import type { CheckinAnswers, PendingCheckin } from "./checkin";
 import type { FoodLogPayload } from "./logFood";
@@ -181,4 +182,33 @@ export function acknowledgeReview(fetcher: Fetcher, id: number): Promise<ApiResu
 
 export function setTaskDone(fetcher: Fetcher, id: number, done: boolean): Promise<ApiResult<unknown>> {
   return sendJson(fetcher, `/me/tasks/${id}/done`, done ? "POST" : "DELETE", {});
+}
+
+export const getNotices = (fetcher: Fetcher) => getList<PatientNotice>(fetcher, "/me/notifications");
+
+export function getUnreadCount(fetcher: Fetcher): Promise<ApiResult<{ unread: number }>> {
+  return fetcher("/me/notifications/unread-count").then((res) => parseJson<{ unread: number }>(res));
+}
+
+/** One notification, or all of them. */
+export function markNoticesRead(fetcher: Fetcher, id: number | "all"): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, id === "all" ? "/me/notifications/read-all" : `/me/notifications/${id}/read`, "POST", {});
+}
+
+export function getHealthRecords(fetcher: Fetcher): Promise<ApiResult<HealthRecords>> {
+  return fetcher("/me/health-profile").then((res) => parseJson<HealthRecords>(res));
+}
+
+export function getFoodPreferences(fetcher: Fetcher): Promise<ApiResult<FoodPreferenceLists>> {
+  return fetcher("/me/food-preferences").then((res) => parseJson<FoodPreferenceLists>(res));
+}
+
+/** Replaces the patient's own lists (food ids); what the nutritionist recorded is never touched. */
+export function saveFoodPreferences(fetcher: Fetcher, body: { likes: number[]; dislikes: number[] }): Promise<ApiResult<FoodPreferenceLists>> {
+  return sendJson<FoodPreferenceLists>(fetcher, "/me/food-preferences", "PUT", body);
+}
+
+/** Permanent. True when the account is gone. */
+export function deleteAccount(fetcher: Fetcher, password: string): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, "/me/account", "DELETE", { password });
 }

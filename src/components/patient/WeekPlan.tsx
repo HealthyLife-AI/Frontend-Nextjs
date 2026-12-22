@@ -34,7 +34,7 @@ export function WeekPlan() {
     <main className="flex flex-col gap-4">
       <PatientTitle title={t("plan.title")} />
 
-      <div role="group" aria-label={t("plan.pickDay")} className="grid grid-cols-7 gap-1.5">
+      <div role="group" aria-label={t("plan.pickDay")} className="-mx-4 grid auto-cols-[minmax(2.75rem,1fr)] grid-flow-col gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
         {days.map((day, i) => (
           <button
             key={isoDate(day)}

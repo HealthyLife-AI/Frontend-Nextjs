@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import type { AuthUser } from "@/lib/auth/types";
+import { parseJson, type ApiResult } from "@/lib/api";
+import type { AuthSession, AuthUser } from "@/lib/auth/types";
 import { patientCache } from "@/lib/patient/cache";
 import { withRateLimitRetry } from "@/lib/rateLimit";
 
@@ -15,6 +16,8 @@ type PatientAuthValue = {
   status: Status;
   login: (username: string, password: string) => Promise<PatientLoginResult>;
   logout: () => Promise<void>;
+  /** Saves a new password and keeps this device signed in with the new tokens. */
+  changePassword: (current: string, next: string) => Promise<ApiResult<unknown>>;
   /** Calls the patient's own `me/*` API with the patient token; refreshes once on a 401. */
   patientFetch: (path: string, init?: RequestInit) => Promise<Response>;
 };
@@ -114,6 +117,27 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
     return { ok: true };
   }, []);
 
+  const changePassword = useCallback(
+    async (current: string, next: string): Promise<ApiResult<unknown>> => {
+      const send = (token: string | null) =>
+        fetch("/api/patient/auth/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token ?? ""}` },
+          body: JSON.stringify({ current_password: current, password: next }),
+        });
+      let res = await send(tokenRef.current);
+      if (res.status === 401) res = await send(await refresh());
+      const result = await parseJson<AuthSession>(res);
+      if (result.ok) {
+        tokenRef.current = result.data.access_token;
+        setUser(result.data.user);
+      }
+
+      return result;
+    },
+    [refresh]
+  );
+
   const logout = useCallback(async () => {
     await fetch("/api/patient/auth/logout", { method: "POST" }).catch(() => null);
     patientCache.clear();
@@ -123,7 +147,7 @@ export function PatientAuthProvider({ children }: { children: React.ReactNode })
   }, []);
 
   return (
-    <PatientAuthContext.Provider value={{ user, status, login, logout, patientFetch }}>{children}</PatientAuthContext.Provider>
+    <PatientAuthContext.Provider value={{ user, status, login, logout, changePassword, patientFetch }}>{children}</PatientAuthContext.Provider>
   );
 }
 

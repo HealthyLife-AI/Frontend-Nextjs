@@ -43,7 +43,7 @@ export function PatientProgress() {
             <div className="flex items-end justify-between gap-3">
               <div>
                 <p className="text-sm text-ink-muted">{t("latest")}</p>
-                <p className="text-3xl font-bold text-ink">{kg(summary.latest)}</p>
+                <p className="whitespace-nowrap text-3xl font-bold text-ink">{kg(summary.latest)}</p>
               </div>
               {summary.change !== null && summary.change !== 0 && (
                 <p className="pb-1 text-end text-sm text-ink-soft">{summary.change < 0 ? t("down", { value: kg(-summary.change) }) : t("up", { value: kg(summary.change) })}</p>

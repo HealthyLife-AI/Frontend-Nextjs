@@ -37,7 +37,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           {label}
         </label>
 
-        <div className="relative">
+        {/* The box follows the input's own direction, so the show/hide button sits on the side the padding is. */}
+        <div className="relative" dir={props.dir}>
           <input
             ref={ref}
             id={fieldId}
