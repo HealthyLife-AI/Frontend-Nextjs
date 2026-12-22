@@ -62,7 +62,7 @@ export function PatientInstructionsCard({
                     onClick={() => append(tip)}
                     disabled={value.includes(tip)}
                     title={tip}
-                    className="inline-flex max-w-full items-start gap-1 rounded-field border border-primary/25 bg-primary/[0.05] px-2.5 py-1.5 text-start text-xs text-ink hover:bg-primary/10 disabled:opacity-50"
+                    className="inline-flex max-w-full items-start gap-1 rounded-field border border-primary/25 bg-primary/[0.05] px-2.5 py-2.5 text-start sm:py-1.5 text-xs text-ink hover:bg-primary/10 disabled:opacity-50"
                   >
                     <Plus size={12} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
                     <span className="line-clamp-2">{tip}</span>

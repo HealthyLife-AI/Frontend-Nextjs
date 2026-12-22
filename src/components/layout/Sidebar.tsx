@@ -117,8 +117,8 @@ export function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-field text-ink-muted hover:bg-canvas hover:text-ink lg:hidden"
-            aria-label="Close navigation"
+            className="flex h-11 w-11 items-center justify-center rounded-field text-ink-muted hover:bg-canvas hover:text-ink lg:hidden"
+            aria-label={t("closeMenu")}
           >
             <X size={18} />
           </button>
@@ -188,7 +188,7 @@ export function Sidebar({
         </div>
 
         {user && (
-          <div className="relative p-4">
+          <div className="relative p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <span className="mb-2 block px-3 text-[11px] font-bold uppercase tracking-wider text-ink-muted/70">
               {t("account")}
             </span>

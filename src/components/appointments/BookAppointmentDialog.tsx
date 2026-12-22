@@ -214,7 +214,7 @@ export function BookAppointmentDialog({
                     key={x}
                     type="button"
                     onClick={() => toggleTopic(x)}
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold ${topics.includes(x) ? "border-primary bg-primary/10 text-primary" : "border-border text-ink-muted hover:text-ink"}`}
+                    className={`min-h-9 rounded-full border px-3 py-1 text-xs font-semibold ${topics.includes(x) ? "border-primary bg-primary/10 text-primary" : "border-border text-ink-muted hover:text-ink"}`}
                   >
                     {tShared(`topic.${x}`)}
                   </button>
@@ -240,7 +240,7 @@ export function BookAppointmentDialog({
                         setDay(d.date);
                         setTime(null);
                       }}
-                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${d.date === day ? "border-primary bg-primary/10 text-primary" : "border-border text-ink-muted hover:text-ink"}`}
+                      className={`min-h-9 rounded-full border px-3 py-1 text-xs font-semibold ${d.date === day ? "border-primary bg-primary/10 text-primary" : "border-border text-ink-muted hover:text-ink"}`}
                     >
                       {dayFmt.format(new Date(`${d.date}T12:00:00`))}
                     </button>

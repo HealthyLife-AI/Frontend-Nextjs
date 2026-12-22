@@ -208,7 +208,7 @@ export default function AlertsPage() {
         </p>
       )}
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] sm:gap-4">
         <StatTile
           icon={Bell}
           tint="bg-primary/10 text-primary"
@@ -366,15 +366,15 @@ function StatTile({
   href?: string;
 }) {
   const frame =
-    "flex items-center gap-4 rounded-panel border bg-card p-5 text-start shadow-panel transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
+    "flex flex-col items-start gap-2 rounded-panel border bg-card p-3 text-start sm:flex-row sm:items-center sm:gap-4 sm:p-5 shadow-panel transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
   const body: ReactNode = (
     <>
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${tint}`}>
         <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-3xl font-extrabold leading-tight tabular-nums text-ink">{value ?? "–"}</span>
-        <span className="text-sm text-ink-muted">{label}</span>
+        <span className="text-2xl font-extrabold leading-tight sm:text-3xl tabular-nums text-ink">{value ?? "–"}</span>
+        <span className="text-[13px] leading-snug text-ink-muted sm:text-sm">{label}</span>
       </span>
     </>
   );
@@ -383,7 +383,7 @@ function StatTile({
     return (
       <Link href={href} className={`${frame} border-border/70`}>
         {body}
-        <ArrowRight size={18} strokeWidth={1.9} className="shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden="true" />
+        <ArrowRight size={18} strokeWidth={1.9} className="hidden shrink-0 text-ink-muted rtl:-scale-x-100 sm:block" aria-hidden="true" />
       </Link>
     );
   }
@@ -417,7 +417,7 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
       : { label: t("openPatient"), href: `/dashboard/patients/${alert.subscriber_id}` };
 
   return (
-    <li className={`flex flex-wrap items-center gap-4 px-5 py-3.5 ${unread ? "bg-primary/[0.03]" : ""}`}>
+    <li className={`flex flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-3.5 sm:gap-4 sm:px-5 ${unread ? "bg-primary/[0.03]" : ""}`}>
       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONE_SQUARE[TYPE_TONE[alert.type]]}`}>
         <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
       </span>
@@ -434,18 +434,19 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
         <p className={`text-sm ${unread ? "text-ink" : "text-ink-soft"}`}>{localizedAlertMessage(alert, tAlertMessage)}</p>
       </div>
 
-      {/* Fixed widths so the columns line up down the list. */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="flex w-16 justify-center">
+      {/* Fixed widths so the columns line up down the list; on a phone, status and time on one line and the actions on the next. */}
+      <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 sm:w-auto sm:gap-x-4">
+        <span className="flex justify-center empty:hidden sm:w-16 sm:empty:flex">
           {showsResolution && <Badge tone={alert.is_resolved ? "neutral" : "warning"}>{alert.is_resolved ? t("resolvedTag") : t("open")}</Badge>}
         </span>
-        <time dateTime={alert.created_at} className="w-[116px] text-[13px] tabular-nums text-ink-muted">
+        <time dateTime={alert.created_at} className="text-[13px] tabular-nums text-ink-muted sm:w-[116px]">
           {formatListDateTime(alert.created_at, locale, { today: tCommon("today"), yesterday: tCommon("yesterday") })}
         </time>
+        <span className="basis-full sm:hidden" aria-hidden="true" />
         <Link
           href={action.href}
-          className={`inline-flex min-h-10 w-[132px] items-center justify-center rounded-[10px] px-2 text-center text-sm font-bold text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-            unread ? "bg-primary/10" : ""
+          className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-[10px] px-2 text-center sm:min-h-10 sm:w-[132px] sm:flex-none text-sm font-bold text-primary transition-colors hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+            unread ? "bg-primary/10" : "max-sm:bg-primary/[0.06]"
           }`}
         >
           {action.label}

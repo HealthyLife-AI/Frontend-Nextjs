@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
   tone?: Tone;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-field border border-border bg-canvas p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full rounded-field border border-border bg-canvas p-1">
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -42,7 +42,7 @@ export function Segmented<T extends string>({
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
-            className={`min-h-10 rounded-[10px] px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+            className={`min-h-10 rounded-[10px] px-2.5 sm:px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
               selected ? SELECTED[tone] : `text-ink-muted hover:bg-card hover:text-ink ${option.idleClassName ?? ""}`
             }`}
           >

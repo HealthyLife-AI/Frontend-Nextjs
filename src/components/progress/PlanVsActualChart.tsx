@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { DailyCalories } from "@/lib/progress/types";
 import { EmptyPlot } from "./WeightTrendChart";
+import { scrollToEnd } from "@/lib/scrollToEnd";
 
 const VIEW_W = 640;
 const VIEW_H = 240;
@@ -73,7 +74,7 @@ export function PlanVsActualChart({ days }: { days: DailyCalories[] }) {
       )}
 
       {/* Scrolls instead of shrinking — see WeightTrendChart's note. */}
-      <div className="relative overflow-x-auto" dir="ltr">
+      <div ref={scrollToEnd} className="relative overflow-x-auto" dir="ltr">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="w-full min-w-[520px]"

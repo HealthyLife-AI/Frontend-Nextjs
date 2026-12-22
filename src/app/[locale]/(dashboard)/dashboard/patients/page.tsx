@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Plus, Search, Users } from "lucide-react";
+import { ChevronRight, Plus, Search, Users } from "lucide-react";
 import { useRemembered } from "@/components/ui/useRemembered";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { remembered } from "@/lib/remembered";
@@ -159,17 +159,17 @@ export default function PatientsPage() {
       */}
       <DashboardStatTiles overview={overview} />
 
-      <div className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-4 shadow-panel sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-3 rounded-panel border border-border/70 bg-card p-3 shadow-panel sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {STATUS_FILTERS.map((filter) => (
             <button
               key={filter.labelKey}
               type="button"
               onClick={() => navigate({ status: filter.status, adherence: filter.adherence, archived: filter.archived })}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+              className={`min-h-9 rounded-full px-3 text-[13px] font-semibold transition-all sm:min-h-0 sm:px-4 sm:py-2 sm:text-sm ${
                 isFilterActive(filter)
                   ? "bg-gradient-to-br from-primary to-mkt-teal-deep text-white shadow-brand"
-                  : "text-ink-muted hover:bg-mkt-mint-bg hover:text-mkt-teal-deep"
+                  : "text-ink-muted hover:bg-mkt-mint-bg hover:text-mkt-teal-deep max-sm:bg-canvas"
               }`}
             >
               {t(filter.labelKey)}
@@ -184,7 +184,7 @@ export default function PatientsPage() {
             const value = new FormData(e.currentTarget).get("search");
             navigate({ status, adherence, archived, search: typeof value === "string" ? value : "" });
           }}
-          className="relative flex items-center"
+          className="relative flex items-center max-sm:order-first"
         >
           <Search size={17} className="pointer-events-none absolute start-3.5 text-ink-muted" />
           <input
@@ -199,55 +199,60 @@ export default function PatientsPage() {
       </div>
 
       <div className="overflow-hidden rounded-panel border border-border/70 bg-card shadow-panel">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-start text-sm">
-            <thead>
-              <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
-                <th className="px-5 py-3.5 text-start">{t("columnName")}</th>
-                <th className="px-5 py-3.5 text-start">{t("columnGoal")}</th>
-                <th className="px-5 py-3.5 text-start">{t("columnStatus")}</th>
-                <th className="px-5 py-3.5 text-start">{t("columnAdherence")}</th>
-                <th className="px-5 py-3.5 text-end">{t("columnActions")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loading && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-4">
-                    <Skeleton rows={6} />
-                  </td>
-                </tr>
-              )}
+        {loading && (
+          <div className="p-4">
+            <Skeleton rows={6} />
+          </div>
+        )}
 
-              {!loading && clients?.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-16">
-                    {archived || search || status || adherence ? (
-                      <div className="flex flex-col items-center gap-3 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <Users size={22} strokeWidth={1.75} />
-                        </div>
-                        <p className="text-sm text-ink-muted">{archived ? t("emptyArchived") : t("noResults")}</p>
-                      </div>
-                    ) : (
-                      <NextStepEmpty
-                        icon={Users}
-                        title={t("firstRun.title")}
-                        body={t("firstRun.body")}
-                        action={{ label: t("firstRun.action"), href: "/dashboard/patients/new" }}
-                      />
-                    )}
-                  </td>
-                </tr>
-              )}
+        {!loading && clients?.length === 0 && (
+          <div className="px-4 py-16">
+            {archived || search || status || adherence ? (
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <Users size={22} strokeWidth={1.75} />
+                </div>
+                <p className="text-sm text-ink-muted">{archived ? t("emptyArchived") : t("noResults")}</p>
+              </div>
+            ) : (
+              <NextStepEmpty
+                icon={Users}
+                title={t("firstRun.title")}
+                body={t("firstRun.body")}
+                action={{ label: t("firstRun.action"), href: "/dashboard/patients/new" }}
+              />
+            )}
+          </div>
+        )}
 
-              {!loading &&
-                clients?.map((client) => (
-                  <ClientRow key={client.id} client={client} />
-                ))}
-            </tbody>
-          </table>
-        </div>
+        {/* A phone shows a card per patient: five columns do not fit, and a table that scrolls sideways hides who is off track. */}
+        {!loading && !!clients?.length && (
+          <>
+            <ul className="divide-y divide-divider md:hidden">
+              {clients.map((client) => (
+                <ClientCard key={client.id} client={client} />
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-[720px] text-start text-sm">
+                <thead>
+                  <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
+                    <th className="px-5 py-3.5 text-start">{t("columnName")}</th>
+                    <th className="px-5 py-3.5 text-start">{t("columnGoal")}</th>
+                    <th className="px-5 py-3.5 text-start">{t("columnStatus")}</th>
+                    <th className="px-5 py-3.5 text-start">{t("columnAdherence")}</th>
+                    <th className="px-5 py-3.5 text-end">{t("columnActions")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {clients.map((client) => (
+                    <ClientRow key={client.id} client={client} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
 
         {meta && meta.last_page > 1 && (
           <div className="flex items-center justify-between border-t border-border px-4 py-3">
@@ -263,7 +268,7 @@ export default function PatientsPage() {
                 type="button"
                 disabled={meta.current_page <= 1}
                 onClick={() => navigate({ status, adherence, archived, search, page: meta.current_page - 1 })}
-                className="rounded-field px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink disabled:opacity-40 disabled:hover:bg-transparent"
+                className="min-h-10 rounded-field px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink disabled:opacity-40 disabled:hover:bg-transparent"
               >
                 {t("previousPage")}
               </button>
@@ -271,7 +276,7 @@ export default function PatientsPage() {
                 type="button"
                 disabled={meta.current_page >= meta.last_page}
                 onClick={() => navigate({ status, adherence, archived, search, page: meta.current_page + 1 })}
-                className="rounded-field px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink disabled:opacity-40 disabled:hover:bg-transparent"
+                className="min-h-10 rounded-field px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-canvas hover:text-ink disabled:opacity-40 disabled:hover:bg-transparent"
               >
                 {t("nextPage")}
               </button>
@@ -280,6 +285,38 @@ export default function PatientsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/** The row's facts on a phone. The whole card opens the patient, which is also where a pending proposal is reviewed. */
+function ClientCard({ client }: { client: Client }) {
+  const t = useTranslations("clients.list");
+  const tGoals = useTranslations("goals");
+  const tGoalType = useTranslations("healthRecords.goal");
+
+  return (
+    <li>
+      <Link href={`/dashboard/patients/${client.id}`} className="flex items-center gap-3 px-4 py-3.5 active:bg-mkt-mint-bg/60">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-br from-mkt-mint-bg to-mkt-sky/40 text-sm font-bold text-mkt-teal-deep ring-1 ring-mkt-mint-border/60" aria-hidden="true">
+          {client.name.charAt(0)}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="break-words font-bold leading-snug text-ink">{client.name}</span>
+          <span className="text-xs text-ink-muted">
+            <bdi>{client.code}</bdi> · {client.goal_type ? tGoalType(client.goal_type) : tGoals(client.goal)}
+          </span>
+          <span className="mt-0.5 flex flex-wrap gap-1.5">
+            <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
+            <ClientStatusBadge status={client.status} />
+            {client.archived_at && <FollowUpEndedBadge />}
+            {!!client.pending_proposals_count && (
+              <span className="rounded-full bg-status-attention-bg px-2.5 py-0.5 text-xs font-bold text-status-attention-ink">{t("pendingProposals", { count: client.pending_proposals_count })}</span>
+            )}
+          </span>
+        </span>
+        <ChevronRight size={18} strokeWidth={1.75} className="shrink-0 text-ink-muted rtl:-scale-x-100" aria-hidden="true" />
+      </Link>
+    </li>
   );
 }
 

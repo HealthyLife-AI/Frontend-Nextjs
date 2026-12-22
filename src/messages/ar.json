@@ -7,6 +7,10 @@
     "yesterday": "أمس"
   },
   "nav": {
+    "more": "المزيد",
+    "quick": "التنقل السريع",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
     "dashboard": "الرئيسية",
     "patients": "المرضى",
     "plans": "الخطط",

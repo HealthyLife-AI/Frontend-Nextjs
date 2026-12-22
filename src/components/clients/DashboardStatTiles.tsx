@@ -19,7 +19,7 @@ export function DashboardStatTiles({ overview }: { overview: DashboardOverview |
   const t = useTranslations("clients.stats");
 
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-5 [&>:last-child]:max-lg:col-span-2">
       <StatTile icon={Users} value={overview?.total ?? null} label={t("total")} tone="primary" />
       <StatTile icon={ShieldCheck} value={overview?.stable ?? null} label={t("stable")} tone="success" />
       <StatTile icon={TrendingDown} value={overview?.declining ?? null} label={t("declining")} tone="warning" />

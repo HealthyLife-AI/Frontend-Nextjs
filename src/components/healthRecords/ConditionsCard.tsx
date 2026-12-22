@@ -132,7 +132,7 @@ export function ConditionsCard({ subscriberId }: { subscriberId: string }) {
           <div key={c.id} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink sm:w-44">
               {c.label}
-              <button type="button" disabled={busy} onClick={() => run(() => removeCondition(authorizedFetch, subscriberId, c.id))} aria-label={t("remove", { name: c.label })} className="text-ink-muted hover:text-danger">
+              <button type="button" disabled={busy} onClick={() => run(() => removeCondition(authorizedFetch, subscriberId, c.id))} aria-label={t("remove", { name: c.label })} className="tap text-ink-muted hover:text-danger">
                 <X size={14} />
               </button>
             </span>

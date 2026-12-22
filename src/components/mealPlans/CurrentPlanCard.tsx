@@ -105,14 +105,14 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
           {active.plan_summary && <p className="whitespace-pre-line text-sm leading-relaxed text-ink">{active.plan_summary}</p>}
 
           <div className="flex flex-wrap items-center gap-4">
-            <Link href={`/dashboard/patients/${subscriberId}/plan`} className="text-sm font-semibold text-primary hover:underline">
+            <Link href={`/dashboard/patients/${subscriberId}/plan`} className="tap text-sm font-semibold text-primary hover:underline">
               {t("openPlan")}
             </Link>
             <button
               type="button"
               onClick={() => startFrom(active.id)}
               disabled={duplicating !== null}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline disabled:opacity-60"
+              className="tap inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline disabled:opacity-60"
             >
               <CopyPlus size={15} strokeWidth={2} aria-hidden="true" />
               {duplicating === active.id ? t("starting") : t("startFrom")}
@@ -149,13 +149,13 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
                   <div className="flex shrink-0 items-center gap-3">
                     <Link
                       href={`/dashboard/patients/${subscriberId}/plan?planId=${plan.id}`}
-                      className="text-xs font-semibold text-primary hover:underline"
+                      className="tap text-xs font-semibold text-primary hover:underline"
                     >
                       {t("view")}
                     </Link>
                     <Link
                       href={`/dashboard/patients/${subscriberId}/plan/print?planId=${plan.id}`}
-                      className="text-xs font-semibold text-primary hover:underline"
+                      className="tap text-xs font-semibold text-primary hover:underline"
                     >
                       {tPrint("print")}
                     </Link>
@@ -163,7 +163,7 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
                       type="button"
                       onClick={() => startFrom(plan.id)}
                       disabled={duplicating !== null}
-                      className="text-xs font-semibold text-primary hover:underline disabled:opacity-60"
+                      className="tap text-xs font-semibold text-primary hover:underline disabled:opacity-60"
                     >
                       {duplicating === plan.id ? t("starting") : t("startFrom")}
                     </button>

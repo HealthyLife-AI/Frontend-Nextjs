@@ -7,6 +7,10 @@
     "yesterday": "Yesterday"
   },
   "nav": {
+    "more": "More",
+    "quick": "Quick navigation",
+    "openMenu": "Open the menu",
+    "closeMenu": "Close the menu",
     "dashboard": "Dashboard",
     "patients": "Patients",
     "plans": "Plans",

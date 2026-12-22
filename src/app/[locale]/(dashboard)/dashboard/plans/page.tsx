@@ -347,8 +347,8 @@ function EmptyState({ clients }: { clients: Client[] }) {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary" aria-hidden="true">
                     {client.name.charAt(0)}
                   </span>
-                  <span className="min-w-0 flex-1 truncate">
-                    <span className="text-sm font-bold text-ink">{client.name}</span> <span className="text-xs text-ink-muted">{client.code}</span>
+                  <span className="min-w-0 flex-1 break-words">
+                    <span className="text-sm font-bold text-ink">{client.name}</span> <span className="whitespace-nowrap text-xs text-ink-muted">{client.code}</span>
                   </span>
                   <Link
                     href={`/dashboard/patients/${client.id}/plan`}

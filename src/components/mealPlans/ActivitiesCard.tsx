@@ -102,7 +102,7 @@ export function ActivitiesCard({
               key={e.id}
               type="button"
               onClick={() => onChange([...rows, { key: nextKey(), title: t(`example.${e.id}`), description: "", duration: e.duration, times: e.times, days: e.days }])}
-              className="inline-flex items-center gap-1 rounded-field border border-primary/25 bg-primary/[0.05] px-2.5 py-1.5 text-xs text-ink hover:bg-primary/10"
+              className="inline-flex items-center gap-1 rounded-field border border-primary/25 bg-primary/[0.05] px-2.5 py-2.5 sm:py-1.5 text-xs text-ink hover:bg-primary/10"
             >
               <Plus size={12} className="text-primary" aria-hidden="true" />
               {t(`example.${e.id}`)}
@@ -129,7 +129,7 @@ export function ActivitiesCard({
                 type="button"
                 onClick={() => onChange(rows.filter((x) => x.key !== r.key))}
                 aria-label={t("remove", { number: i + 1 })}
-                className="shrink-0 text-ink-muted hover:text-danger"
+                className="tap shrink-0 text-ink-muted hover:text-danger"
               >
                 <Trash2 size={16} />
               </button>

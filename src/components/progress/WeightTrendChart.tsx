@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { LineChart } from "lucide-react";
 import type { WeightTrendPoint } from "@/lib/progress/types";
 import { EntryMarkers, isMarked } from "./EntryMarkers";
+import { scrollToEnd } from "@/lib/scrollToEnd";
 
 const VIEW_W = 640;
 const VIEW_H = 220;
@@ -102,7 +103,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
         not readable. Same treatment the client table already uses, and
         the one place the layout is allowed to exceed the viewport.
       */}
-      <div className="relative overflow-x-auto" dir="ltr">
+      <div ref={scrollToEnd} className="relative overflow-x-auto" dir="ltr">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="w-full min-w-[520px]"

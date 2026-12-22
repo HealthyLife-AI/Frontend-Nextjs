@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export type SettingsNavItem = { id: string; label: string; icon: LucideIcon };
@@ -49,9 +49,20 @@ export function SettingsNav({ label, items }: { label: string; items: SettingsNa
     };
   }, [items]);
 
+  // As a row (phone), the list scrolls sideways: keep the current section's pill in view.
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const pill = list?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!list || !pill || list.scrollWidth <= list.clientWidth) return;
+    const l = list.getBoundingClientRect();
+    const p = pill.getBoundingClientRect();
+    list.scrollBy({ left: p.left + p.width / 2 - (l.left + l.width / 2) });
+  }, [active]);
+
   return (
     <nav aria-label={label} className="rounded-panel border border-border/70 bg-card p-2 shadow-panel">
-      <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none] @min-[860px]:flex-col [&::-webkit-scrollbar]:hidden">
+      <ul ref={listRef} className="flex gap-1 overflow-x-auto [scrollbar-width:none] @min-[860px]:flex-col [&::-webkit-scrollbar]:hidden">
         {items.map(({ id, label: itemLabel, icon: Icon }) => {
           const current = active === id;
           return (

@@ -89,7 +89,7 @@ export function RecipeForm({
               value={l.note}
               maxLength={120}
               onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, note: e.target.value } : x)))}
-              className="hidden h-10 rounded-field border border-border bg-canvas/60 px-2 text-sm text-ink sm:block"
+              className="order-last col-span-full h-10 min-w-0 rounded-field border border-border bg-canvas/60 px-2 text-sm text-ink sm:order-none sm:col-span-1"
             />
             <button type="button" aria-label={t("removeIngredient")} onClick={() => setLines(lines.filter((_, j) => j !== i))} className="rounded-full p-2 text-ink-muted hover:bg-canvas hover:text-danger">
               <Trash2 size={18} strokeWidth={1.75} />
