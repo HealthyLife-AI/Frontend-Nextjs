@@ -9,3 +9,20 @@ export function foodName(food: Pick<Food, "name_ar" | "name_en">, locale: string
 export function formatNumber(value: number, locale: string): string {
   return new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { maximumFractionDigits: 1 }).format(value);
 }
+
+const dateLocale = (locale: string) => (locale === "ar" ? "ar-SA-u-nu-latn-ca-gregory" : "en-GB");
+
+/** "Tuesday 22 December" in the page language. */
+export function formatDay(day: Date, locale: string): string {
+  return new Intl.DateTimeFormat(dateLocale(locale), { weekday: "long", day: "numeric", month: "long" }).format(day);
+}
+
+/** The weekday alone, short enough for a day chip. */
+export function formatWeekday(day: Date, locale: string): string {
+  return new Intl.DateTimeFormat(dateLocale(locale), { weekday: locale === "ar" ? "long" : "short" }).format(day);
+}
+
+/** "22 Dec" for an ISO date or time. */
+export function formatShortDate(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(dateLocale(locale), { day: "numeric", month: "short" }).format(new Date(iso.length === 10 ? `${iso}T12:00:00` : iso));
+}

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { getAdherence, getProgress, logWeight, type PatientProgress as Progress } from "@/lib/patient/api";
-import { formatNumber } from "@/lib/patient/names";
+import { formatNumber, formatShortDate } from "@/lib/patient/names";
 import { isoDate } from "@/lib/patient/today";
 import { parseWeight, weightSummary } from "@/lib/patient/weight";
 import { usePatientAuth } from "./PatientAuthProvider";
@@ -68,7 +68,7 @@ export function PatientProgress() {
   const kg = (value: number) => t("kg", { value: formatNumber(value, locale) });
 
   return (
-    <main className="mt-3 flex flex-col gap-4">
+    <main className="flex flex-col gap-4">
       <form onSubmit={submit} noValidate className="flex flex-col gap-3 rounded-panel bg-card p-4 shadow-panel">
         <h1 className="text-lg font-bold text-ink">{t("title")}</h1>
         <TextField label={t("weight")} inputMode="decimal" dir="ltr" value={weight} onChange={(e) => setWeight(e.target.value)} />
@@ -96,7 +96,7 @@ export function PatientProgress() {
           <ul className="mt-2 divide-y divide-divider text-sm">
             {recent.map((r) => (
               <li key={r.recorded_at} className="flex justify-between py-2">
-                <span className="text-ink-soft">{new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn-ca-gregory" : "en-GB", { day: "numeric", month: "short" }).format(new Date(`${r.recorded_at}T12:00:00`))}</span>
+                <span className="text-ink-soft">{formatShortDate(r.recorded_at, locale)}</span>
                 <span className="font-semibold text-ink">{kg(r.weight_kg as number)}</span>
               </li>
             ))}

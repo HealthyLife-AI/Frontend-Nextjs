@@ -26,6 +26,17 @@ export type PatientMeal = { id: number; name: MealName; day_index: number | null
 /** `GET /me/meal-plan`: the patient's active plan. */
 export type PatientPlan = { id: number; patient_instructions?: string | null; meals: PatientMeal[] };
 
-export type PatientMealLog = { id: number; meal_item_id: number | null; quantity_grams: number; logged_at: string };
+export type PatientMealLog = {
+  id: number;
+  food: Food;
+  meal_item_id: number | null;
+  meal_type: MealName | null;
+  quantity_grams: number;
+  macros: Macros;
+  is_on_plan: boolean;
+  logged_at: string;
+  /** After this the server refuses a change or removal (BR-15). */
+  editable_until: string;
+};
 
 export type ConsentState = { required: boolean; current_version: string; policy_url: string | null };

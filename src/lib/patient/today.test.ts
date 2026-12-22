@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { dayIndexOf, isoDate, loggedItemIds, mealIsLogged, mealsForDay } from "./today.ts";
+import { dayIndexOf, isoDate, loggedItemIds, mealIsLogged, mealsForDay, nextMeal } from "./today.ts";
 
 const item = (id: number, alternatives: { id: number }[] = []) => ({ id, alternatives });
 const plan = {
@@ -33,4 +33,21 @@ test("a meal counts as logged when its item or one of its alternatives was logge
 
 test("the day is the device's local date, not UTC", () => {
   assert.equal(isoDate(new Date(2026, 0, 5, 23, 30)), "2026-01-05");
+});
+
+const named = (id: number, name: string) => ({ id, name, day_index: null, items: [item(id * 10)] });
+const at = (hour: number) => new Date(2026, 11, 22, hour);
+
+test("the next meal is the one that fits the hour, not a breakfast missed this morning", () => {
+  const meals = [named(1, "breakfast"), named(2, "snack"), named(3, "lunch"), named(4, "dinner")];
+  assert.equal(nextMeal(meals, new Set(), at(8))?.id, 1);
+  assert.equal(nextMeal(meals, new Set([10]), at(9))?.id, 2);
+  assert.equal(nextMeal(meals, new Set(), at(14))?.id, 3);
+  assert.equal(nextMeal(meals, new Set([30]), at(14))?.id, 4);
+});
+
+test("late in the day a missed meal is still offered, and nothing once all are logged", () => {
+  const meals = [named(1, "breakfast"), named(4, "dinner")];
+  assert.equal(nextMeal(meals, new Set([40]), at(22))?.id, 1);
+  assert.equal(nextMeal(meals, new Set([10, 40]), at(22)), null);
 });
