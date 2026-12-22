@@ -2324,7 +2324,10 @@
       "restOfDay": "باقي اليوم",
       "logMeal": "سجّل {meal}",
       "allDoneTitle": "سجّلت كل وجبات اليوم",
-      "allDone": "نراك غدًا على الفطور."
+      "allDone": "نراك غدًا على الفطور.",
+      "others": "أكلت أيضًا",
+      "ateOther": "أكلت شيئًا آخر",
+      "remove": "احذف {name}"
     },
     "consent": {
       "title": "قبل أن نبدأ",
@@ -2340,7 +2343,8 @@
       "amount": "{grams} غ · {kcal} سعرة",
       "log": "أكلت هذه الوجبة ({kcal} سعرة)",
       "alreadyLogged": "سجّلت هذه الوجبة اليوم ✓",
-      "otherDay": "هذه وجبة يوم آخر، ويمكنك تسجيلها في يومها."
+      "otherDay": "هذه وجبة يوم آخر، ويمكنك تسجيلها في يومها.",
+      "removeLog": "إلغاء التسجيل"
     },
     "recipe": {
       "servings": "{count, plural, one {حصة واحدة} two {حصتان} few {# حصص} many {# حصة} other {# حصة}}",
@@ -2417,6 +2421,25 @@
     },
     "account": {
       "language": "اللغة"
+    },
+    "log": {
+      "title": "ماذا أكلت؟",
+      "search": "ابحث عن طعام",
+      "placeholder": "خبز، تفاح، شاورما…",
+      "hint": "اكتب حرفين أو أكثر من اسم الطعام.",
+      "recent": "أكلته مؤخرًا",
+      "nothing": "لم نجد «{term}»",
+      "nothingHint": "جرّب اسمًا أبسط، مثل «رز» بدل «رز بالخضار».",
+      "per100": "{value} سعرة لكل 100 غ",
+      "otherFood": "اختر طعامًا آخر",
+      "howMuch": "كم أكلت؟",
+      "when": "مع أي وجبة؟",
+      "less": "أقل",
+      "more": "أكثر",
+      "gramsLong": "{value} غ",
+      "servings": "{value} حصة",
+      "about": "حوالي {value} سعرة",
+      "save": "سجّل"
     }
   },
   "firstRun": {

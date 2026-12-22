@@ -1,12 +1,12 @@
 "use client";
 
-import { Check, ClipboardList, PartyPopper } from "lucide-react";
+import { Check, ClipboardList, PartyPopper, Plus, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { foodName, formatDay, formatNumber } from "@/lib/patient/names";
 import { loggedItemIds, mealIsLogged, mealsForDay, nextMeal } from "@/lib/patient/today";
-import type { PatientMeal } from "@/lib/patient/types";
+import type { PatientMeal, PatientMealLog } from "@/lib/patient/types";
 import { MealIcon } from "./MealIcon";
 import { usePatientAuth } from "./PatientAuthProvider";
 import { CARD, PatientEmpty, PatientError, PatientSkeleton } from "./PatientUi";
@@ -21,7 +21,7 @@ export function TodayPlan() {
   const t = useTranslations("patient.today");
   const plan = usePlan();
   const logs = useTodayLogs();
-  const { log, busy } = useMealLogging();
+  const { log, remove, busy } = useMealLogging();
 
   if (plan.data === undefined || logs.data === undefined) {
     const error = plan.error ?? logs.error;
@@ -41,6 +41,7 @@ export function TodayPlan() {
   const meals = plan.data ? mealsForDay(plan.data, now) : [];
   const logged = loggedItemIds(logs.data);
   const next = nextMeal(meals, logged, now);
+  const others = logs.data.filter((entry) => entry.meal_item_id === null);
   const eaten = logs.data.reduce((sum, entry) => sum + entry.macros.calories, 0);
 
   return (
@@ -64,7 +65,46 @@ export function TodayPlan() {
           </ul>
         </section>
       )}
+
+      {others.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="px-1 text-sm font-bold text-ink-soft">{t("others")}</h2>
+          <ul className={`${CARD} divide-y divide-divider`}>
+            {others.map((entry) => (
+              <OtherRow key={entry.id} entry={entry} onRemove={() => remove([entry])} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Link
+        href="/patient/log"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-panel border border-dashed border-primary/50 text-sm font-semibold text-mkt-teal-deep active:bg-mkt-mint-bg"
+      >
+        <Plus size={20} strokeWidth={2} aria-hidden="true" />
+        {t("ateOther")}
+      </Link>
     </main>
+  );
+}
+
+function OtherRow({ entry, onRemove }: { entry: PatientMealLog; onRemove: () => void }) {
+  const t = useTranslations("patient");
+  const locale = useLocale();
+  const name = foodName(entry.food, locale);
+
+  return (
+    <li className="flex min-h-14 items-center gap-3 ps-4 pe-1">
+      <span className="flex min-w-0 flex-1 flex-col py-2">
+        <span className="truncate font-medium text-ink">{name}</span>
+        <span className="text-xs text-ink-muted">
+          {t("meal.amount", { grams: formatNumber(Math.round(entry.quantity_grams), locale), kcal: formatNumber(Math.round(entry.macros.calories), locale) })}
+        </span>
+      </span>
+      <button type="button" onClick={onRemove} aria-label={t("today.remove", { name })} className="flex size-12 items-center justify-center rounded-full text-ink-muted active:bg-canvas">
+        <X size={18} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+    </li>
   );
 }
 

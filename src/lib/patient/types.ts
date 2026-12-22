@@ -26,9 +26,12 @@ export type PatientMeal = { id: number; name: MealName; day_index: number | null
 /** `GET /me/meal-plan`: the patient's active plan. */
 export type PatientPlan = { id: number; patient_instructions?: string | null; meals: PatientMeal[] };
 
+/** A food as the patient's search returns it. */
+export type PatientFood = Food & { grams_loggable?: boolean | null; serving_g?: number | null };
+
 export type PatientMealLog = {
   id: number;
-  food: Food;
+  food: PatientFood;
   meal_item_id: number | null;
   meal_type: MealName | null;
   quantity_grams: number;

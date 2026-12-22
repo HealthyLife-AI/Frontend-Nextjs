@@ -22,7 +22,7 @@ export function MealDetail({ mealId }: { mealId: number }) {
   const router = useRouter();
   const plan = usePlan();
   const logs = useTodayLogs();
-  const { log, busy } = useMealLogging();
+  const { log, remove, busy } = useMealLogging();
   const [picks, setPicks] = useState<Picks>({});
 
   if (plan.data === undefined || logs.data === undefined) {
@@ -41,6 +41,8 @@ export function MealDetail({ mealId }: { mealId: number }) {
 
   const isToday = meal.day_index === null || meal.day_index === dayIndexOf(new Date());
   const logged = isToday && mealIsLogged(meal, loggedItemIds(logs.data));
+  const itemIds = new Set(meal.items.flatMap((item) => [item.id, ...item.alternatives.map((alt) => alt.id)]));
+  const mealLogs = logs.data.filter((entry) => entry.meal_item_id !== null && itemIds.has(entry.meal_item_id));
   const chosen = chosenItems(meal, picks);
   const total = chosen.reduce((sum, item) => sum + item.macros.calories, 0);
 
@@ -98,7 +100,12 @@ export function MealDetail({ mealId }: { mealId: number }) {
           {!isToday ? (
             <p className="py-3 text-center text-sm text-ink-soft">{t("otherDay")}</p>
           ) : logged ? (
-            <p className="py-3 text-center font-semibold text-status-on-track-ink">{t("alreadyLogged")}</p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="py-3 font-semibold text-status-on-track-ink">{t("alreadyLogged")}</p>
+              <button type="button" onClick={() => remove(mealLogs)} className="min-h-11 rounded-field px-3 text-sm font-semibold text-status-late-ink">
+                {t("removeLog")}
+              </button>
+            </div>
           ) : (
             <Button type="button" onClick={async () => (await log(meal, picks)) && router.push("/patient")} isLoading={busy === meal.id} className="h-13 w-full text-base">
               {t("log", { kcal: formatNumber(Math.round(total), locale) })}

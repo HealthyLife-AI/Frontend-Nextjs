@@ -12,7 +12,7 @@ import { PatientError, PatientSkeleton } from "./PatientUi";
 import { usePatientQuery } from "./usePatientQuery";
 
 /** Screens with one job and their own button at the bottom: no tab bar over it. */
-const FOCUSED = ["/patient/meals/"];
+const FOCUSED = ["/patient/meals/", "/patient/log"];
 
 /**
  * Around every signed-in page: the session check (the proxy already turns
@@ -46,7 +46,7 @@ function ConsentedPages({ children }: { children: ReactNode }) {
     return (
       <ConsentCard
         consent={consent.data}
-        onAccepted={() => patientCache.set<typeof consent.data>("consent", (current) => ({ ...current!, required: false }))}
+        onAccepted={() => patientCache.set<typeof consent.data>("consent", (current) => ({ ...current, required: false }))}
       />
     );
   }
