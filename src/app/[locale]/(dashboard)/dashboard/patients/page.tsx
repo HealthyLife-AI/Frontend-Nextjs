@@ -86,6 +86,10 @@ export default function PatientsPage() {
     if (clientsResult.ok) {
       setClients(clientsResult.data.data);
       setMeta(clientsResult.data.meta);
+      // The patient page starts from the row that was clicked, then loads the rest.
+      for (const client of clientsResult.data.data) {
+        if (!remembered.has(`client:${client.id}`)) remembered.set(`client:${client.id}`, client);
+      }
     }
   }, [authorizedFetch, status, adherence, search, page, archived, setOverview, setClients, setMeta]);
 

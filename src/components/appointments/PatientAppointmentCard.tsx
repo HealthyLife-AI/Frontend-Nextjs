@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarClock } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { BookAppointmentDialog } from "@/components/appointments/BookAppointmentDialog";
@@ -22,7 +24,8 @@ export function PatientAppointmentCard({ subscriberId, subscriberName, readOnly 
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
   const zone = useClinicZone();
-  const [next, setNext] = useState<Appointment | null>(null);
+  // undefined while it loads, so "no appointment" is never shown before the answer.
+  const [next, setNext] = useRemembered<Appointment | null | undefined>(`client:${subscriberId}:appointment`, undefined);
   const [moving, setMoving] = useState<Appointment | null>(null);
   const [booking, setBooking] = useState(false);
 
@@ -31,12 +34,15 @@ export function PatientAppointmentCard({ subscriberId, subscriberName, readOnly 
     const to = new Date(Date.now() + 31 * 86400000);
     const r = await listPatientAppointments(authorizedFetch, subscriberId, from.toISOString().slice(0, 10), to.toISOString().slice(0, 10));
     if (r.ok) setNext(r.data.find((a) => a.status === "booked" && new Date(a.starts_at).getTime() > Date.now()) ?? null);
-  }, [authorizedFetch, subscriberId]);
+    else setNext((current) => current ?? null);
+  }, [authorizedFetch, subscriberId, setNext]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     load();
   }, [load]);
+
+  if (next === undefined) return <Skeleton rows={1} rowClass="h-24 rounded-panel" />;
 
   if (!next) {
     if (readOnly) return null;

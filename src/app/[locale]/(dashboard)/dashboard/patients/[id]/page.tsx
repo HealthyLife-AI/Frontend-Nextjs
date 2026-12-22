@@ -1,19 +1,17 @@
 "use client";
 
 import { use, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { ArrowRight, FileText, LayoutDashboard, MessagesSquare, Settings2, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { ArrowRight, LayoutDashboard, MessagesSquare, Settings2, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useRemembered } from "@/components/ui/useRemembered";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { ClientStatusBadge } from "@/components/clients/ClientStatusBadge";
-import { AdherenceBadge } from "@/components/clients/AdherenceBadge";
-import { ConsentStatus } from "@/components/clients/ConsentStatus";
+import { PatientHeader } from "@/components/clients/PatientHeader";
 import { getClient } from "@/lib/clients/api";
 import type { Client } from "@/lib/clients/types";
 import { getHealthProfile } from "@/lib/clients/api";
-import { BmiSummary } from "@/components/clients/BmiSummary";
 import type { HealthProfile } from "@/lib/clients/types";
 import { getProgress } from "@/lib/progress/api";
 import type { ProgressResponse } from "@/lib/progress/types";
@@ -25,25 +23,44 @@ import { AiSummaryCard } from "@/components/aiSummaries/AiSummaryCard";
 import { DeleteClientButton } from "@/components/clients/DeleteClientButton";
 import { FollowUpBanner, FollowUpControls } from "@/components/clients/FollowUpControls";
 import { ResetPasswordButton } from "@/components/clients/ResetPasswordButton";
-import { MealLogSection } from "@/components/followUp/MealLogSection";
-import { ReviewsPanel } from "@/components/followUp/ReviewsPanel";
 import { PatientAppointmentCard } from "@/components/appointments/PatientAppointmentCard";
-import { AlertSettingsCard } from "@/components/alerts/AlertSettingsCard";
-import { PatientTimezoneCard } from "@/components/clients/PatientTimezoneCard";
-import { MeasurementScheduleCard } from "@/components/healthRecords/MeasurementScheduleCard";
-import { CheckinCard } from "@/components/checkins/CheckinCard";
-import { FoodPreferencesCard } from "@/components/healthRecords/FoodPreferencesCard";
 import { GoalProjectionCard } from "@/components/progress/GoalProjectionCard";
 import { WeightInsightCard } from "@/components/progress/WeightInsightCard";
-import { MorningPreviewCard } from "@/components/today/MorningPreviewCard";
-import { ReportsCard } from "@/components/reports/ReportsCard";
 import { WellbeingCard } from "@/components/progress/WellbeingCard";
-import { PatientRequestsCard } from "@/components/quickRequests/PatientRequestsCard";
-import { CurrentPlanCard } from "@/components/mealPlans/CurrentPlanCard";
 import { PendingProposals } from "@/components/healthRecords/PendingProposals";
 import { listAiSummaries } from "@/lib/aiSummaries/api";
 import type { AiSummary } from "@/lib/aiSummaries/types";
+import { onIdle } from "@/lib/onIdle";
 import { PageContainer } from "@/components/layout/PageContainer";
+
+// The closed tabs' cards: their code comes with their tab.
+const ReviewsPanel = dynamic(() => import("@/components/followUp/ReviewsPanel").then((m) => m.ReviewsPanel));
+const PatientRequestsCard = dynamic(() => import("@/components/quickRequests/PatientRequestsCard").then((m) => m.PatientRequestsCard));
+const CheckinCard = dynamic(() => import("@/components/checkins/CheckinCard").then((m) => m.CheckinCard));
+const MealLogSection = dynamic(() => import("@/components/followUp/MealLogSection").then((m) => m.MealLogSection));
+const CurrentPlanCard = dynamic(() => import("@/components/mealPlans/CurrentPlanCard").then((m) => m.CurrentPlanCard));
+const MorningPreviewCard = dynamic(() => import("@/components/today/MorningPreviewCard").then((m) => m.MorningPreviewCard));
+const FoodPreferencesCard = dynamic(() => import("@/components/healthRecords/FoodPreferencesCard").then((m) => m.FoodPreferencesCard));
+const ReportsCard = dynamic(() => import("@/components/reports/ReportsCard").then((m) => m.ReportsCard));
+const MeasurementScheduleCard = dynamic(() => import("@/components/healthRecords/MeasurementScheduleCard").then((m) => m.MeasurementScheduleCard));
+const AlertSettingsCard = dynamic(() => import("@/components/alerts/AlertSettingsCard").then((m) => m.AlertSettingsCard));
+const PatientTimezoneCard = dynamic(() => import("@/components/clients/PatientTimezoneCard").then((m) => m.PatientTimezoneCard));
+
+/** Fetches that code ahead of the first tap, once the page is idle. Only the code: the requests wait for the tab. */
+const warmClosedTabs = () =>
+  void Promise.allSettled([
+    import("@/components/followUp/ReviewsPanel"),
+    import("@/components/quickRequests/PatientRequestsCard"),
+    import("@/components/checkins/CheckinCard"),
+    import("@/components/followUp/MealLogSection"),
+    import("@/components/mealPlans/CurrentPlanCard"),
+    import("@/components/today/MorningPreviewCard"),
+    import("@/components/healthRecords/FoodPreferencesCard"),
+    import("@/components/reports/ReportsCard"),
+    import("@/components/healthRecords/MeasurementScheduleCard"),
+    import("@/components/alerts/AlertSettingsCard"),
+    import("@/components/clients/PatientTimezoneCard"),
+  ]);
 
 /**
  * S4-07 / US-08 / UC-08: the Client Profile & Progress screen — the
@@ -97,8 +114,8 @@ function tabFromHash(hash: string): TabKey | null {
  * - Plan & health: current plan, morning preview, food preferences, reports.
  * - Settings: measurement schedule, alert thresholds, account actions.
  *
- * Every panel is rendered and the inactive ones are `hidden`, so each card
- * still loads once on arrival exactly as before and keeps its state across
+ * A panel's cards load the first time its tab is opened and then stay
+ * mounted (`hidden`), so each card loads once and keeps its state across
  * tab switches. The tab is mirrored in the URL hash (replaceState, no
  * history entry), so a reload or a shared link reopens it.
  */
@@ -106,19 +123,13 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
   const { id } = use(params);
   const t = useTranslations("clients.detail");
   const tProgress = useTranslations("progress");
-  const tGoals = useTranslations("goals");
-  const tGoalType = useTranslations("healthRecords.goal");
-  const goalText = (c: Client) => (c.goal_type ? tGoalType(c.goal_type) : tGoals(c.goal));
-  const tCommon = useTranslations("common");
-  const tBmi = useTranslations("clients.bmi");
   const { authorizedFetch } = useAuth();
 
   const [client, setClient] = useRemembered<Client | null>(`client:${id}`, null);
   const [notFound, setNotFound] = useState(false);
-  const [progress, setProgress] = useState<ProgressResponse | null>(null);
+  const [progress, setProgress] = useRemembered<ProgressResponse | null>(`client:${id}:progress`, null);
   const [progressFailed, setProgressFailed] = useState(false);
   const [latestSummary, setLatestSummary] = useRemembered<AiSummary | null>(`client:${id}:summary`, null);
-  // Height and age only, for the BMI line's fallback and its band (Item B).
   const [profile, setProfile] = useRemembered<HealthProfile | null>(`client:${id}:profile`, null);
   const tTabs = useTranslations("clients.detail.tabs");
   // Read once on mount. The tabs only render after the client loads, so the
@@ -127,12 +138,14 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
   const tabsTopRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const deepLinkHandled = useRef(false);
-  // The open tab's cards load first; the others follow once the page has its main answers
-  // (or their tab is opened), then stay mounted, so each card still loads once.
-  const [opened, setOpened] = useState<TabKey[]>([]);
-  if (!opened.includes(tab)) setOpened([...opened, tab]);
-  const settled = client !== null && (progress !== null || progressFailed);
-  const shown = (key: TabKey) => settled || opened.includes(key);
+  // A tab's cards load when it is first opened, or when the pointer or focus reaches its button
+  // (a moment before the click). From then on they stay mounted, so each card loads once.
+  const [opened, setOpened] = useState<TabKey[]>([tab]);
+  const open = (key: TabKey) => setOpened((keys) => (keys.includes(key) ? keys : [...keys, key]));
+  if (!opened.includes(tab)) open(tab);
+
+  const settled = progress !== null || progressFailed;
+  useEffect(() => (settled ? onIdle(warmClosedTabs) : undefined), [settled]);
 
   // Back/forward or an in-page link changing the hash switches the tab too.
   useEffect(() => {
@@ -231,7 +244,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, id, setClient, setLatestSummary, setProfile]);
+  }, [authorizedFetch, id, setClient, setLatestSummary, setProfile, setProgress]);
 
   if (notFound) {
     return (
@@ -244,13 +257,8 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
     );
   }
 
-  if (!client) {
-    return (
-      <PageContainer variant="detail">
-        <Skeleton rows={4} rowClass="h-36 rounded-panel" />
-      </PageContainer>
-    );
-  }
+  // Until the patient is known the cards already load, without their edit buttons.
+  const readOnly = client === null || client.archived_at !== null;
 
   return (
     <PageContainer variant="detail">
@@ -262,123 +270,17 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
         {t("backToList")}
       </Link>
 
-      {/*
-        Patient header in the landing page's hero language: a deep-teal
-        banner carrying identity + the two next actions, over a white
-        facts strip. Same data and links as before, regrouped.
-      */}
-      <section className="overflow-hidden rounded-panel border border-border/70 bg-card shadow-panel">
-        <div className="relative overflow-hidden bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-6 text-white sm:p-7">
-          <div className="pointer-events-none absolute -top-24 end-[-3rem] h-64 w-64 rounded-full bg-mkt-mint/25 blur-3xl" aria-hidden="true" />
+      {client ? (
+        <PatientHeader client={client} progress={progress} progressFailed={progressFailed} profile={profile} />
+      ) : (
+        <Skeleton rows={1} rowClass="h-72 rounded-panel" />
+      )}
 
-          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/15 text-2xl font-extrabold ring-4 ring-white/15 backdrop-blur">
-                {client.name.charAt(0)}
-              </div>
-              <div className="flex flex-col gap-1">
-                <h1 className="text-2xl font-extrabold leading-tight">{client.name}</h1>
-                <span className="w-fit rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold tracking-wide" dir="ltr">
-                  {client.code}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              <Link
-                href={`/dashboard/patients/${client.id}/plan`}
-                className="inline-flex h-11 items-center gap-2 rounded-field bg-white px-5 text-sm font-bold text-mkt-teal-deep shadow-lg transition-transform hover:-translate-y-0.5"
-              >
-                <UtensilsCrossed size={18} strokeWidth={2} />
-                {t("planLink")}
-              </Link>
-              <Link
-                href={`/dashboard/patients/${client.id}/health-profile`}
-                className="inline-flex h-11 items-center gap-2 rounded-field border border-white/30 bg-white/10 px-5 text-sm font-bold backdrop-blur transition-colors hover:bg-white/20"
-              >
-                <FileText size={18} strokeWidth={2} />
-                {t("healthProfileLink")}
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Six facts: 2 / 3 / 6 columns (the old 5-column grid left "adherence" alone on a
-            second row). On one row the columns size to their content, so a long status pill
-            ("hasn't signed in yet") doesn't wrap inside a fixed sixth. Hairlines come from a
-            1px gap over the divider color, so they stay right at every column count. */}
-        <dl className="grid grid-cols-2 gap-px bg-divider text-sm sm:grid-cols-3 lg:grid-cols-[repeat(6,auto)] [&>div]:bg-card">
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{t("phoneLabel")}</dt>
-            <dd className="font-bold text-ink" dir="ltr">
-              {client.phone ?? "—"}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{t("usernameLabel")}</dt>
-            <dd>
-              {client.username ? (
-                <span className="font-bold text-ink" dir="ltr">
-                  {client.username}
-                </span>
-              ) : (
-                <span className="inline-flex w-fit rounded-full bg-status-attention-bg px-2.5 py-0.5 text-xs font-bold text-status-attention">{t("noUsername")}</span>
-              )}
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{t("goalLabel")}</dt>
-            <dd className="font-bold text-ink">{goalText(client)}</dd>
-          </div>
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{t("statusLabel")}</dt>
-            <dd>
-              <ClientStatusBadge status={client.status} />
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{tBmi("label")}</dt>
-            <dd>
-              <BmiSummary
-                enteredBmi={progress?.body_composition.latest?.bmi}
-                recordedAt={progress?.body_composition.latest?.recorded_at ?? null}
-                weightKg={progress?.body_composition.latest?.weight_kg ?? profile?.weight_kg ?? null}
-                heightCm={profile?.height_cm ?? null}
-                age={profile?.age ?? null}
-              />
-            </dd>
-          </div>
-          <div className="flex flex-col gap-1.5 p-5">
-            <dt className="text-xs font-semibold text-ink-muted">{t("adherenceLabel")}</dt>
-            {/*
-              The same live classification as the adherence box below
-              (progress.adherence.status), not the stored column: that one is
-              only refreshed when the patient logs and by the 06:00 job, so it
-              can disagree with the box for the rest of the day. The stored
-              value is the fallback only if the progress call failed; a
-              placeholder holds the place while it loads so a stale value is
-              never shown first.
-            */}
-            <dd>
-              {progress ? (
-                <AdherenceBadge status={progress.adherence.status} />
-              ) : progressFailed ? (
-                <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
-              ) : (
-                <span className="inline-block h-6 w-24 animate-pulse rounded-full bg-ink-muted/10" role="status" aria-label={tCommon("loading")} />
-              )}
-            </dd>
-          </div>
-        </dl>
-
-        {client.consent && <ConsentStatus consent={client.consent} />}
-      </section>
-
-      {client.archived_at && <FollowUpBanner client={client} onChange={setClient} />}
+      {client?.archived_at && <FollowUpBanner client={client} onChange={setClient} />}
 
       {/* Needs-action strip, shown whatever tab is open. Each renders nothing when empty. */}
-      <PendingProposals subscriberId={id} readOnly={client.archived_at !== null} />
-      <PatientAppointmentCard subscriberId={id} subscriberName={client.name} readOnly={client.archived_at !== null} />
+      <PendingProposals subscriberId={id} readOnly={readOnly} />
+      <PatientAppointmentCard subscriberId={id} subscriberName={client?.name ?? ""} readOnly={readOnly} />
 
       <div ref={tabsTopRef} className="-mb-6" aria-hidden="true" />
       <div className="sticky top-[84px] z-10">
@@ -402,6 +304,9 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
                 aria-selected={selected}
                 aria-controls={`patient-panel-${key}`}
                 tabIndex={selected ? 0 : -1}
+                onPointerEnter={() => open(key)}
+                onPointerDown={() => open(key)}
+                onFocus={() => open(key)}
                 onClick={() => selectTab(key)}
                 className={`inline-flex h-10 shrink-0 grow items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-[13px] font-semibold transition-[background-color,color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:grow-0 sm:px-4 sm:text-sm ${
                   selected ? "bg-gradient-to-br from-primary to-mkt-teal-deep text-white shadow-brand" : "text-ink-muted hover:bg-canvas hover:text-ink"
@@ -416,7 +321,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       </div>
 
       <div role="tabpanel" id="patient-panel-overview" aria-labelledby="patient-tab-overview" hidden={tab !== "overview"} className="flex flex-col gap-6">
-        {shown("overview") && (
+        {opened.includes("overview") && (
           <>
             {progressFailed && (
               <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
@@ -439,54 +344,58 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
               </div>
             )}
 
-            <GoalProjectionCard subscriberId={id} readOnly={client.archived_at !== null} />
-            <WeightInsightCard subscriberId={id} readOnly={client.archived_at !== null} />
+            <GoalProjectionCard subscriberId={id} readOnly={readOnly} />
+            <WeightInsightCard subscriberId={id} readOnly={readOnly} />
             <WellbeingCard subscriberId={id} />
           </>
         )}
       </div>
 
       <div role="tabpanel" id="patient-panel-followUp" aria-labelledby="patient-tab-followUp" hidden={tab !== "followUp"} className="flex flex-col gap-6">
-        {shown("followUp") && (
+        {opened.includes("followUp") && (
           <>
             {/* Lands just under the sticky tab bar: html's scroll-padding-top (6rem) plus this margin. */}
             <div id="reviews" className="scroll-mt-14">
-              <ReviewsPanel subscriberId={id} readOnly={client.archived_at !== null} />
+              <ReviewsPanel subscriberId={id} readOnly={readOnly} />
             </div>
-            <PatientRequestsCard subscriberId={id} readOnly={client.archived_at !== null} />
-            <CheckinCard subscriberId={id} readOnly={client.archived_at !== null} />
+            <PatientRequestsCard subscriberId={id} readOnly={readOnly} />
+            <CheckinCard subscriberId={id} readOnly={readOnly} />
             <MealLogSection subscriberId={id} />
           </>
         )}
       </div>
 
-      <div role="tabpanel" id="patient-panel-plan" aria-labelledby="patient-tab-plan" hidden={tab !== "plan"} className="flex flex-col gap-6">
-        {shown("plan") && (
+      <div role="tabpanel" id="patient-panel-plan" aria-labelledby="patient-tab-plan" hidden={tab !== "plan"} className="flex flex-col gap-6 empty:h-72 empty:animate-pulse empty:rounded-panel empty:bg-ink-muted/10">
+        {opened.includes("plan") && (
           <>
             <CurrentPlanCard subscriberId={id} />
             <MorningPreviewCard subscriberId={id} />
-            <FoodPreferencesCard subscriberId={id} readOnly={client.archived_at !== null} />
-            <ReportsCard subscriberId={id} readOnly={client.archived_at !== null} />
+            <FoodPreferencesCard subscriberId={id} readOnly={readOnly} />
+            <ReportsCard subscriberId={id} readOnly={readOnly} />
           </>
         )}
       </div>
 
       <div role="tabpanel" id="patient-panel-settings" aria-labelledby="patient-tab-settings" hidden={tab !== "settings"} className="flex flex-col gap-6">
-        {shown("settings") && (
+        {opened.includes("settings") && (
           <>
-            <MeasurementScheduleCard subscriberId={id} readOnly={client.archived_at !== null} />
-            <AlertSettingsCard subscriberId={id} readOnly={client.archived_at !== null} />
-            <PatientTimezoneCard subscriberId={id} readOnly={client.archived_at !== null} />
+            <div className="flex flex-col gap-6 empty:h-72 empty:animate-pulse empty:rounded-panel empty:bg-ink-muted/10">
+              <MeasurementScheduleCard subscriberId={id} readOnly={readOnly} />
+              <AlertSettingsCard subscriberId={id} readOnly={readOnly} />
+              <PatientTimezoneCard subscriberId={id} readOnly={readOnly} />
+            </div>
 
             {/* Account actions, away from the everyday actions in the header. */}
-            <section className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-base font-bold text-ink">{tTabs("accountActions")}</h2>
-              <div className="flex flex-wrap gap-2.5">
-                {!client.archived_at && <ResetPasswordButton client={client} onUsername={(username) => setClient({ ...client, username })} />}
-                {!client.archived_at && <FollowUpControls client={client} onChange={setClient} />}
-                <DeleteClientButton client={client} />
-              </div>
-            </section>
+            {client && (
+              <section className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel sm:flex-row sm:items-center sm:justify-between">
+                <h2 className="text-base font-bold text-ink">{tTabs("accountActions")}</h2>
+                <div className="flex flex-wrap gap-2.5">
+                  {!client.archived_at && <ResetPasswordButton client={client} onUsername={(username) => setClient({ ...client, username })} />}
+                  {!client.archived_at && <FollowUpControls client={client} onChange={setClient} />}
+                  <DeleteClientButton client={client} />
+                </div>
+              </section>
+            )}
           </>
         )}
       </div>
