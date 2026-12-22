@@ -2324,7 +2324,10 @@
       "restOfDay": "Rest of the day",
       "logMeal": "Log {meal}",
       "allDoneTitle": "All of today's meals are logged",
-      "allDone": "See you at breakfast."
+      "allDone": "See you at breakfast.",
+      "others": "You also had",
+      "ateOther": "I ate something else",
+      "remove": "Remove {name}"
     },
     "consent": {
       "title": "Before we start",
@@ -2340,7 +2343,8 @@
       "amount": "{grams} g · {kcal} kcal",
       "log": "I ate this meal ({kcal} kcal)",
       "alreadyLogged": "Logged today ✓",
-      "otherDay": "This meal is for another day. You can log it on that day."
+      "otherDay": "This meal is for another day. You can log it on that day.",
+      "removeLog": "Remove this log"
     },
     "recipe": {
       "servings": "{count, plural, one {# serving} other {# servings}}",
@@ -2417,6 +2421,25 @@
     },
     "account": {
       "language": "Language"
+    },
+    "log": {
+      "title": "What did you eat?",
+      "search": "Search for a food",
+      "placeholder": "Bread, apple, shawarma…",
+      "hint": "Type two or more letters of the food's name.",
+      "recent": "Recent",
+      "nothing": "No match for \"{term}\"",
+      "nothingHint": "Try a simpler name, like \"rice\" instead of \"vegetable rice\".",
+      "per100": "{value} kcal per 100 g",
+      "otherFood": "Choose another food",
+      "howMuch": "How much?",
+      "when": "With which meal?",
+      "less": "Less",
+      "more": "More",
+      "gramsLong": "{value} g",
+      "servings": "{value} servings",
+      "about": "About {value} kcal",
+      "save": "Log it"
     }
   },
   "firstRun": {

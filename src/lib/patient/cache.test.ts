@@ -51,10 +51,30 @@ test("a failed refresh keeps what was on screen and says why", async () => {
 
 test("a change made while a refresh is in flight is not overwritten by the older answer", async () => {
   const cache = new QueryCache();
+  await cache.load<number[]>("logs", async () => ok([0]), 0);
   let release: (value: number[]) => void = () => {};
   const slow = cache.load<number[]>("logs", () => new Promise((r) => (release = (v) => r(ok(v)))), 0);
   cache.set<number[]>("logs", () => [1]);
   release([]);
   await slow;
   assert.deepEqual(cache.get("logs").data, [1]);
+});
+
+test("a local change to something never loaded does not pose as the whole answer", async () => {
+  const cache = new QueryCache();
+  cache.set<string[]>("logs", (current) => ["bread", ...current]);
+  assert.equal(cache.get("logs").data, undefined);
+
+  await cache.load<string[]>("logs", async () => ok(["bread", "breakfast"]), 1000);
+  assert.deepEqual(cache.get("logs").data, ["bread", "breakfast"]);
+});
+
+test("a local change does not make an old answer count as fresh", async () => {
+  let now = 0;
+  const cache = new QueryCache(() => now);
+  await cache.load<number[]>("logs", async () => ok([1]), 1000);
+  now = 5000;
+  cache.set<number[]>("logs", (current) => [2, ...current]);
+  await cache.load<number[]>("logs", async () => ok([2, 1, 0]), 1000);
+  assert.deepEqual(cache.get("logs").data, [2, 1, 0]);
 });

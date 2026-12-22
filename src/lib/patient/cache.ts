@@ -57,10 +57,15 @@ export class QueryCache {
     return run;
   }
 
-  /** Applies a local change at once, e.g. the entry just saved. */
-  set<T>(key: string, change: (current: T | undefined) => T): void {
+  /**
+   * Applies a local change at once, e.g. the entry just saved. Nothing to
+   * change when the answer was never loaded (the screen that needs it will),
+   * and its age stays, so the next screen still refreshes it.
+   */
+  set<T>(key: string, change: (current: T) => T): void {
     this.inflight.delete(key);
-    this.put(key, { data: change(this.get<T>(key).data), error: null, at: this.now() });
+    const entry = this.get<T>(key);
+    if (entry.data !== undefined) this.put(key, { ...entry, data: change(entry.data) });
   }
 
   clear(): void {

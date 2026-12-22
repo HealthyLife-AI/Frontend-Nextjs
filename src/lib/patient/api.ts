@@ -1,6 +1,7 @@
 import { parseJson, type ApiResult, type Fetcher } from "@/lib/api";
+import type { FoodLogPayload } from "./logFood";
 import type { MealLogPayload } from "./logMeal";
-import type { ConsentState, PatientMealLog, PatientPlan } from "./types";
+import type { ConsentState, PatientFood, PatientMealLog, PatientPlan } from "./types";
 
 /** The patient's own API (`me/*`), called with the patient session's `patientFetch`. */
 
@@ -40,12 +41,26 @@ export async function getLogsForDay(fetcher: Fetcher, day: string): Promise<ApiR
   return { ok: true, data: logs };
 }
 
-export function logMealItem(fetcher: Fetcher, payload: MealLogPayload): Promise<ApiResult<PatientMealLog>> {
+export function logMealItem(fetcher: Fetcher, payload: MealLogPayload | FoodLogPayload): Promise<ApiResult<PatientMealLog>> {
   return fetcher("/me/meal-logs", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   }).then((res) => parseJson<PatientMealLog>(res));
+}
+
+/** Foods matching what the patient typed; their nutritionist's own foods come first. */
+export async function searchFoods(fetcher: Fetcher, query: string): Promise<ApiResult<PatientFood[]>> {
+  const result = await parseJson<{ data: PatientFood[] }>(await fetcher(`/foods/search?q=${encodeURIComponent(query)}`));
+
+  return result.ok ? { ok: true, data: result.data.data } : result;
+}
+
+/** The patient's latest logs of any day, newest first. */
+export async function getLatestLogs(fetcher: Fetcher): Promise<ApiResult<PatientMealLog[]>> {
+  const result = await parseJson<{ data: PatientMealLog[] }>(await fetcher("/me/meal-logs"));
+
+  return result.ok ? { ok: true, data: result.data.data } : result;
 }
 
 /** Removes one of the patient's own logs; true also when it is already gone. */

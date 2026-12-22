@@ -92,3 +92,19 @@ export function PatientRow({ href, icon: Icon, title, subtitle, badge }: { href:
     </Link>
   );
 }
+
+/** One choice among a few; at least 44px tall. */
+export function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex min-h-11 items-center justify-center gap-2 rounded-field border px-3.5 text-sm font-semibold transition-colors ${
+        active ? "border-primary bg-primary/10 text-mkt-teal-deep" : "border-border bg-card text-ink-soft active:bg-canvas"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
