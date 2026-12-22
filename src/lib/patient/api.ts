@@ -1,4 +1,5 @@
 import { parseJson, type ApiResult, type Fetcher } from "@/lib/api";
+import type { Appointment, AppointmentChannel, AppointmentType, Nutritionist, Post, QuickRequest, RequestReason, Review, Slots } from "./care";
 import type { CheckinAnswers, PendingCheckin } from "./checkin";
 import type { FoodLogPayload } from "./logFood";
 import type { MealLogPayload } from "./logMeal";
@@ -113,9 +114,7 @@ export type Wellbeing = {
 };
 
 export function getWellbeing(fetcher: Fetcher, from: string, to: string): Promise<ApiResult<Wellbeing[]>> {
-  return fetcher(`/me/wellbeing?from=${from}&to=${to}`).then((res) => parseJson<{ data: Wellbeing[] } | Wellbeing[]>(res)).then((result) =>
-    result.ok ? { ok: true, data: Array.isArray(result.data) ? result.data : result.data.data } : result
-  );
+  return getList<Wellbeing>(fetcher, `/me/wellbeing?from=${from}&to=${to}`);
 }
 
 export function saveWellbeing(fetcher: Fetcher, { date, ...entry }: Wellbeing): Promise<ApiResult<unknown>> {
@@ -125,4 +124,61 @@ export function saveWellbeing(fetcher: Fetcher, { date, ...entry }: Wellbeing): 
 /** A JSON body to one of the patient's endpoints. */
 export function sendJson<T = unknown>(fetcher: Fetcher, path: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body: unknown): Promise<ApiResult<T>> {
   return fetcher(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((res) => parseJson<T>(res));
+}
+
+/** A list the server may or may not wrap in `data` (resource collections do, plain arrays do not). */
+async function getList<T>(fetcher: Fetcher, path: string): Promise<ApiResult<T[]>> {
+  const result = await parseJson<{ data: T[] } | T[]>(await fetcher(path));
+  if (!result.ok) return result;
+
+  return { ok: true, data: Array.isArray(result.data) ? result.data : result.data.data };
+}
+
+export function getNutritionist(fetcher: Fetcher): Promise<ApiResult<Nutritionist>> {
+  return fetcher("/me/nutritionist").then((res) => parseJson<Nutritionist>(res));
+}
+
+/** Newest first. Reading the list also marks the answers as seen. */
+export const getRequests = (fetcher: Fetcher) => getList<QuickRequest>(fetcher, "/me/quick-requests");
+
+export function sendRequest(fetcher: Fetcher, body: { reason: RequestReason; note: string | null; occasion_date: string | null }): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, "/me/quick-requests", "POST", body);
+}
+
+/** The upcoming appointment(s), soonest first; the server allows one at a time. */
+export const getAppointments = (fetcher: Fetcher) => getList<Appointment>(fetcher, "/me/appointments");
+
+export function getSlots(fetcher: Fetcher, type: AppointmentType): Promise<ApiResult<Slots>> {
+  return fetcher(`/me/appointments/slots?type=${type}`).then((res) => parseJson<Slots>(res));
+}
+
+export function bookAppointment(
+  fetcher: Fetcher,
+  body: { type: AppointmentType; starts_at: string; channel: AppointmentChannel; note: string | null }
+): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, "/me/appointments", "POST", body);
+}
+
+export function moveAppointment(fetcher: Fetcher, id: number, startsAt: string): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/appointments/${id}`, "PATCH", { starts_at: startsAt });
+}
+
+export function cancelAppointment(fetcher: Fetcher, id: number): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/appointments/${id}`, "DELETE", {});
+}
+
+export const getPosts = (fetcher: Fetcher) => getList<Post>(fetcher, "/me/posts");
+
+export function markPostRead(fetcher: Fetcher, id: number): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/posts/${id}/read`, "POST", {});
+}
+
+export const getReviews = (fetcher: Fetcher) => getList<Review>(fetcher, "/me/reviews");
+
+export function acknowledgeReview(fetcher: Fetcher, id: number): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/reviews/${id}/acknowledge`, "POST", {});
+}
+
+export function setTaskDone(fetcher: Fetcher, id: number, done: boolean): Promise<ApiResult<unknown>> {
+  return sendJson(fetcher, `/me/tasks/${id}/done`, done ? "POST" : "DELETE", {});
 }

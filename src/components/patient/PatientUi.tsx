@@ -108,3 +108,18 @@ export function Chip({ active, onClick, children }: { active: boolean; onClick: 
     </button>
   );
 }
+
+/** How many are waiting; nothing for zero. */
+export function CountBadge({ count, label }: { count: number; label: string }) {
+  if (count === 0) return null;
+
+  return (
+    <span aria-label={`${label}: ${count}`} className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-white">
+      {count}
+    </span>
+  );
+}
+
+/** The multi-line input of the patient screens (16px text, so the iPhone does not zoom in). */
+export const TEXTAREA =
+  "w-full rounded-field border border-border bg-canvas/60 p-3 text-base font-normal text-ink outline-none placeholder:text-ink-muted focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10";

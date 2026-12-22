@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, CircleUserRound, House, TrendingUp } from "lucide-react";
+import { CalendarDays, CircleUserRound, House, MessageCircleHeart, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -8,6 +8,7 @@ const TABS = [
   { href: "/patient", key: "today", icon: House },
   { href: "/patient/plan", key: "plan", icon: CalendarDays },
   { href: "/patient/progress", key: "progress", icon: TrendingUp },
+  { href: "/patient/care", key: "care", icon: MessageCircleHeart },
   { href: "/patient/account", key: "account", icon: CircleUserRound },
 ] as const;
 

@@ -49,12 +49,11 @@ export function TodayPlan() {
     <main className="flex flex-col gap-4">
       <DayCard done={meals.filter((m) => mealIsLogged(m, logged)).length} total={meals.length} eaten={eaten} planned={meals.reduce((s, m) => s + m.macros.calories, 0)} />
 
-      <TodayNotices />
-
       {!plan.data && <PatientEmpty icon={ClipboardList} title={t("noPlanTitle")} body={t("noPlan")} />}
       {plan.data && meals.length === 0 && <PatientEmpty icon={ClipboardList} title={t("noMealsToday")} />}
       {next && <NextMeal meal={next} busy={busy === next.id} onLog={() => log(next)} />}
       {meals.length > 0 && !next && <PatientEmpty icon={PartyPopper} title={t("allDoneTitle")} body={t("allDone")} />}
+      <TodayNotices />
 
       {meals.length > (next ? 1 : 0) && (
         <section className="flex flex-col gap-2">

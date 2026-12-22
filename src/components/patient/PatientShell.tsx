@@ -12,7 +12,7 @@ import { PatientError, PatientSkeleton } from "./PatientUi";
 import { usePatientQuery } from "./usePatientQuery";
 
 /** Screens with one job and their own button at the bottom: no tab bar over it. */
-const FOCUSED = ["/patient/meals/", "/patient/log", "/patient/checkin"];
+const FOCUSED = ["/patient/meals/", "/patient/log", "/patient/checkin", "/patient/care/book"];
 
 /**
  * Around every signed-in page: the session check (the proxy already turns
