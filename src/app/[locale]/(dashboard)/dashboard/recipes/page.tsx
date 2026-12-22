@@ -4,6 +4,7 @@ import { NextStepEmpty } from "@/components/ui/NextStepEmpty";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Archive, CheckCircle2, ChefHat, Pencil, Plus, ShieldAlert } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -21,7 +22,7 @@ export default function RecipesPage() {
   const tGroup = useTranslations("healthRecords.group");
   const { authorizedFetch } = useAuth();
 
-  const [recipes, setRecipes] = useState<Recipe[] | null>(null);
+  const [recipes, setRecipes] = useRemembered<Recipe[] | null>("recipes", null);
   const [editing, setEditing] = useState<Recipe | "new" | null>(null);
   const [notice, setNotice] = useState<"saved" | "versioned" | "archived" | null>(null);
   const [planResult, setPlanResult] = useState<{ updated: number; review: number } | "failed" | null>(null);
@@ -31,7 +32,7 @@ export default function RecipesPage() {
     listRecipes(authorizedFetch).then((r) => {
       if (r.ok) setRecipes(r.data.data);
     });
-  }, [authorizedFetch]);
+  }, [authorizedFetch, setRecipes]);
 
   useEffect(() => {
     load();

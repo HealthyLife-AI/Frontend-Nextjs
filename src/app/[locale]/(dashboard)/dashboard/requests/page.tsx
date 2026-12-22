@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Calendar, FileText, MessageSquareMore, Send, User } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useOpenRequests } from "@/components/quickRequests/OpenRequestsProvider";
@@ -47,7 +48,7 @@ export default function RequestsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [requests, setRequests] = useState<QuickRequest[] | null>(null);
+  const [requests, setRequests] = useRemembered<QuickRequest[] | null>("requests", null);
   const [failed, setFailed] = useState(false);
   // Per patient, for the page's lifetime: reselecting a request does not refetch.
   const contextCache = useRef(new Map<number, Promise<PatientContext>>());
@@ -57,7 +58,7 @@ export default function RequestsPage() {
     const r = await listQuickRequests(authorizedFetch, "open");
     if (r.ok) setRequests(r.data.data);
     else setFailed(true);
-  }, [authorizedFetch]);
+  }, [authorizedFetch, setRequests]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

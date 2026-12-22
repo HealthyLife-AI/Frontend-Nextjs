@@ -25,13 +25,14 @@ export function StatTile({
   tone,
 }: {
   icon: ComponentType<{ size?: number; strokeWidth?: number }>;
-  value: number;
+  /** null while it loads. */
+  value: number | null;
   label: string;
   tone: Tone;
 }) {
   const classes = TONE_CLASSES[tone];
   const locale = useLocale();
-  const formatted = new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB").format(value);
+  const formatted = new Intl.NumberFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB").format(value ?? 0);
 
   return (
     <div className="group relative flex flex-col gap-4 overflow-hidden rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-all hover:-translate-y-0.5 hover:shadow-panel-hover">
@@ -43,7 +44,11 @@ export function StatTile({
         <Icon size={21} strokeWidth={1.9} />
       </div>
       <div className="relative flex flex-col gap-0.5">
-        <span className="text-[28px] font-extrabold leading-none tabular-nums text-ink">{formatted}</span>
+        {value === null ? (
+          <span className="h-7 w-12 animate-pulse rounded-chip bg-ink-muted/10" aria-hidden="true" />
+        ) : (
+          <span className="text-[28px] font-extrabold leading-none tabular-nums text-ink">{formatted}</span>
+        )}
         <span className="text-sm font-medium text-ink-muted">{label}</span>
       </div>
     </div>

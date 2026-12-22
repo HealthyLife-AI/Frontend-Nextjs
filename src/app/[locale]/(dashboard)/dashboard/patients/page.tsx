@@ -6,6 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Plus, Search, Users } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { remembered } from "@/lib/remembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { AddPatientDialog } from "@/components/clients/AddPatientDialog";
@@ -60,10 +63,11 @@ export default function PatientsPage() {
   const archived = searchParams.get("archived") === "1";
   const page = Number(searchParams.get("page") ?? "1");
 
-  const [overview, setOverview] = useState<DashboardOverview | null>(null);
-  const [clients, setClients] = useState<Client[] | null>(null);
-  const [meta, setMeta] = useState<{ current_page: number; last_page: number; total: number } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const listKey = `patients:${JSON.stringify([status, adherence, search, page, archived])}`;
+  const [overview, setOverview] = useRemembered<DashboardOverview | null>("overview", null);
+  const [clients, setClients] = useRemembered<Client[] | null>(listKey, null);
+  const [meta, setMeta] = useRemembered<{ current_page: number; last_page: number; total: number } | null>(`${listKey}:meta`, null);
+  const [loading, setLoading] = useState(() => !remembered.has(listKey));
   const [adding, setAdding] = useState(false);
   // Guards against a slower, superseded reload() overwriting a faster,
   // newer one's results (filter clicked twice in a row, or onCreated
@@ -83,19 +87,19 @@ export default function PatientsPage() {
       setClients(clientsResult.data.data);
       setMeta(clientsResult.data.meta);
     }
-  }, [authorizedFetch, status, adherence, search, page, archived]);
+  }, [authorizedFetch, status, adherence, search, page, archived, setOverview, setClients, setMeta]);
 
   useEffect(() => {
     let cancelled = false;
 
     // Necessary setState-in-effect: this IS the data fetch (dashboard
     // overview + client list for the current filters), there's no
-    // render-time computation that could replace it. `setLoading(true)`
-    // has to run as soon as the effect fires — not after the await — so
-    // the table shows its loading state immediately when filters change,
-    // not only once the request resolves.
+    // render-time computation that could replace it. It has to
+    // run as soon as the effect fires — not after the await — so the table
+    // shows its loading state immediately when filters change, unless these
+    // rows were already seen: then they stay up while they are refreshed.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLoading(true);
+    setLoading(!remembered.has(listKey));
 
     reload().then(() => {
       if (!cancelled) setLoading(false);
@@ -104,7 +108,7 @@ export default function PatientsPage() {
     return () => {
       cancelled = true;
     };
-  }, [reload]);
+  }, [reload, listKey]);
 
   function navigate(next: { status?: string; adherence?: string; search?: string; page?: number; archived?: boolean }) {
     const query: Record<string, string> = {};
@@ -149,7 +153,7 @@ export default function PatientsPage() {
         row — pending-vs-activated is onboarding, not adherence, and it
         is still a filter chip and a badge in the table below.
       */}
-      {overview && <DashboardStatTiles overview={overview} />}
+      <DashboardStatTiles overview={overview} />
 
       <div className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-4 shadow-panel sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
@@ -205,8 +209,8 @@ export default function PatientsPage() {
             <tbody>
               {loading && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-ink-muted">
-                    …
+                  <td colSpan={5} className="px-4 py-4">
+                    <Skeleton rows={6} />
                   </td>
                 </tr>
               )}

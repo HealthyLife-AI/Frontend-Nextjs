@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Sidebar } from "./Sidebar";
+import { AppShellSkeleton } from "./AppShellSkeleton";
 import { Header } from "./Header";
 import { PendingFoodsProvider } from "@/components/admin/PendingFoodsProvider";
 import { UnreadAlertsProvider } from "@/components/alerts/UnreadAlertsProvider";
@@ -37,7 +37,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, status } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const t = useTranslations("common");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
@@ -57,13 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [wrongArea, isAdmin, router]);
 
   if (status !== "authenticated" || wrongArea) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-5 bg-canvas">
-        {/* eslint-disable-next-line @next/next/no-img-element -- brand logo */}
-        <img src="/home/logo.png" alt="" className="h-20 w-auto animate-pulse" />
-        <span className="text-sm text-ink-muted">{t("loading")}</span>
-      </div>
-    );
+    return <AppShellSkeleton />;
   }
 
   const shell = (
