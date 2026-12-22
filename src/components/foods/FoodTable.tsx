@@ -41,7 +41,74 @@ export function FoodTable({
   const num = (n: number | null) => (n === null ? "—" : Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 }));
 
   return (
-    <div className="overflow-x-auto">
+    <>
+    {/* On a phone each food is a card: the table's columns do not fit, and scrolling sideways hides the values from the name. */}
+    <ul className="divide-y divide-divider md:hidden">
+      {foods.map((food) => {
+        const primary = (locale === "ar" ? food.name_ar : food.name_en) ?? food.name_en ?? food.name_ar;
+        const secondary = locale === "ar" ? food.name_en : food.name_ar;
+
+        return (
+          <li key={food.id} className="flex flex-col gap-2 px-4 py-3">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="break-words font-bold leading-snug text-ink">{primary}</p>
+                {secondary && secondary !== primary && (
+                  <p className="break-words text-xs text-ink-muted">
+                    <bdi>{secondary}</bdi>
+                  </p>
+                )}
+              </div>
+              {showKitchen && <KitchenStar foodId={food.id} initial={food.in_kitchen} />}
+            </div>
+            <dl className="grid grid-cols-4 gap-1.5 text-center">
+              {(
+                [
+                  ["colCalories", food.calories_per_100g],
+                  ["colProtein", food.protein_g_per_100g],
+                  ["colCarbs", food.carbs_g_per_100g],
+                  ["colFat", food.fat_g_per_100g],
+                ] as const
+              ).map(([key, value]) => (
+                <div key={key} className="flex flex-col-reverse justify-end rounded-chip bg-canvas px-1 py-1.5">
+                  <dt className="text-[11px] leading-tight text-ink-muted">{t(key)}</dt>
+                  <dd className="text-sm font-bold tabular-nums text-ink">{num(value)}</dd>
+                </div>
+              ))}
+            </dl>
+            {(showMissing || showSource || showStatus) && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+                {showStatus && <Badge tone={STATUS_TONE[food.status]}>{t(food.is_private ? "status.private" : `status.${food.status}`)}</Badge>}
+                {showSource && <span className="rounded-full bg-canvas px-2.5 py-1 font-bold">{t(`source.${food.source}`)}</span>}
+                {showMissing && (
+                  <span className="tabular-nums">
+                    {t("colGi")} {food.glycemic_index ?? "—"} · {t("colSodium")} {food.sodium_mg_per_100g ?? "—"}
+                  </span>
+                )}
+                {showMissing &&
+                  (food.missing ?? []).map((m) => (
+                    <span key={m} className="rounded-full bg-status-attention-bg px-2 py-0.5 font-semibold text-status-attention-ink">
+                      {t(`missing.${m}`)}
+                    </span>
+                  ))}
+              </div>
+            )}
+            {(onCostChange || actions) && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                {onCostChange && (
+                  <span className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
+                    {t("colCost")}
+                    <CostSelect food={food} onChange={onCostChange} />
+                  </span>
+                )}
+                {actions && <span className="ms-auto">{actions(food)}</span>}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    <div className="hidden overflow-x-auto md:block">
       <table className="w-full min-w-[720px] text-sm">
         <thead>
           <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
@@ -83,19 +150,7 @@ export function FoodTable({
                 <td className="px-3 py-3 text-end tabular-nums text-ink-muted">{num(food.fat_g_per_100g)}</td>
                 {onCostChange && (
                   <td className="px-3 py-3">
-                    <select
-                      value={food.cost_tier ?? ""}
-                      onChange={(e) => onCostChange(food, e.target.value === "" ? null : e.target.value)}
-                      aria-label={t("colCost")}
-                      className="h-9 rounded-field border border-border bg-canvas px-2 text-xs text-ink outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"
-                    >
-                      <option value="">{t("form.notSet")}</option>
-                      {COST_TIERS.map((c) => (
-                        <option key={c} value={c}>
-                          {t(`form.cost.${c}`)}
-                        </option>
-                      ))}
-                    </select>
+                    <CostSelect food={food} onChange={onCostChange} />
                   </td>
                 )}
                 {showMissing && <td className="px-3 py-3 text-end tabular-nums text-ink-muted">{food.glycemic_index ?? "—"}</td>}
@@ -135,6 +190,27 @@ export function FoodTable({
         </tbody>
       </table>
     </div>
+    </>
+  );
+}
+
+function CostSelect({ food, onChange }: { food: CatalogFood; onChange: (food: CatalogFood, tier: string | null) => void }) {
+  const t = useTranslations("foods");
+
+  return (
+    <select
+      value={food.cost_tier ?? ""}
+      onChange={(e) => onChange(food, e.target.value === "" ? null : e.target.value)}
+      aria-label={t("colCost")}
+      className="h-10 rounded-field border border-border bg-canvas px-2 text-xs md:h-9 text-ink outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"
+    >
+      <option value="">{t("form.notSet")}</option>
+      {COST_TIERS.map((c) => (
+        <option key={c} value={c}>
+          {t(`form.cost.${c}`)}
+        </option>
+      ))}
+    </select>
   );
 }
 
@@ -152,7 +228,7 @@ export function Pager({
 }) {
   const t = useTranslations("foods");
   const btn =
-    "rounded-full px-4 py-1.5 text-sm font-semibold text-ink-muted transition-colors hover:bg-mkt-mint-bg hover:text-mkt-teal-deep disabled:opacity-40 disabled:hover:bg-transparent";
+    "min-h-10 rounded-full px-4 py-1.5 text-sm font-semibold text-ink-muted transition-colors hover:bg-mkt-mint-bg hover:text-mkt-teal-deep disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
     <div className="flex items-center justify-between border-t border-divider px-5 py-3">

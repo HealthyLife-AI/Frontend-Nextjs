@@ -177,7 +177,7 @@ export function HealthRecordsEditor({ subscriberId }: { subscriberId: string }) 
                     {t("markReviewed")}
                   </button>
                 )}
-                <button type="button" aria-label={t("remove")} onClick={async () => report(await archiveMedication(authorizedFetch, subscriberId, m.id))} className="text-ink-muted hover:text-status-late">
+                <button type="button" aria-label={t("remove")} onClick={async () => report(await archiveMedication(authorizedFetch, subscriberId, m.id))} className="tap text-ink-muted hover:text-status-late">
                   <Trash2 size={16} />
                 </button>
               </div>
@@ -220,7 +220,7 @@ export function HealthRecordsEditor({ subscriberId }: { subscriberId: string }) 
                   if (a.class === "confirmed_allergy" && !window.confirm(t("confirmRemoveAllergy", { name: a.label }))) return;
                   report(await removeAllergy(authorizedFetch, subscriberId, a.id));
                 }}
-                className="text-ink-muted hover:text-status-late"
+                className="tap text-ink-muted hover:text-status-late"
               >
                 <Trash2 size={14} />
               </button>

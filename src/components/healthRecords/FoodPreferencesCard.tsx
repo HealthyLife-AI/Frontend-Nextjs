@@ -114,7 +114,7 @@ export function FoodPreferencesCard({ subscriberId, readOnly }: { subscriberId: 
           {label(p, locale)}
           <span className="rounded-full bg-card px-1.5 py-0.5 text-[11px] font-semibold text-ink-muted">{t(p.source === "patient" ? "byPatient" : "byNutritionist")}</span>
           {!readOnly && (
-            <button type="button" disabled={busy} onClick={() => remove(p.food_id)} aria-label={t("remove", { name: label(p, locale) })} className="text-ink-muted hover:text-danger">
+            <button type="button" disabled={busy} onClick={() => remove(p.food_id)} aria-label={t("remove", { name: label(p, locale) })} className="tap text-ink-muted hover:text-danger">
               <X size={14} />
             </button>
           )}
@@ -168,14 +168,14 @@ export function FoodPreferencesCard({ subscriberId, readOnly }: { subscriberId: 
               {!searching && results.length === 0 && <li className="p-3 text-center text-sm text-ink-muted">{t("noResults")}</li>}
               {!searching &&
                 results.map((food) => (
-                  <li key={food.id} className="flex items-center justify-between gap-2 border-b border-divider px-3 py-2 last:border-0">
-                    <span className="min-w-0 truncate text-sm text-ink">{label(food, locale)}</span>
+                  <li key={food.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-divider px-3 py-2 last:border-0">
+                    <span className="min-w-0 max-w-full break-words text-sm text-ink">{label(food, locale)}</span>
                     <span className="flex shrink-0 gap-1.5">
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => add(food, "like")}
-                        className="inline-flex items-center gap-1 rounded-full border border-status-on-track/30 px-2.5 py-1 text-xs font-semibold text-status-on-track hover:bg-status-on-track-bg"
+                        className="inline-flex items-center gap-1 rounded-full border border-status-on-track/30 min-h-9 px-2.5 py-1 text-xs font-semibold text-status-on-track hover:bg-status-on-track-bg"
                       >
                         <Heart size={12} aria-hidden="true" />
                         {t("addLike")}
@@ -184,7 +184,7 @@ export function FoodPreferencesCard({ subscriberId, readOnly }: { subscriberId: 
                         type="button"
                         disabled={busy}
                         onClick={() => add(food, "dislike")}
-                        className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-semibold text-ink-muted hover:bg-canvas"
+                        className="inline-flex items-center gap-1 rounded-full border border-border min-h-9 px-2.5 py-1 text-xs font-semibold text-ink-muted hover:bg-canvas"
                       >
                         <HeartOff size={12} aria-hidden="true" />
                         {t("addDislike")}

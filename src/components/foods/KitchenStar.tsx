@@ -37,7 +37,7 @@ export function KitchenStar({ foodId, initial = false, onChange }: { foodId: num
       aria-pressed={on}
       aria-label={on ? t("remove") : t("add")}
       title={on ? t("remove") : t("add")}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      className="inline-flex size-10 shrink-0 sm:size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
     >
       <Star size={16} strokeWidth={1.75} className={on ? "fill-primary text-primary" : ""} />
     </button>

@@ -144,7 +144,7 @@ export default function DashboardHomePage() {
         (the bell's count and the overview), never the length of the short
         lists below.
       */}
-      <section className="relative overflow-hidden rounded-panel bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-6 text-white shadow-brand sm:p-8">
+      <section className="relative overflow-hidden rounded-panel bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-5 text-white shadow-brand sm:p-8">
         <div className="pointer-events-none absolute -top-24 end-[-4rem] h-72 w-72 rounded-full bg-mkt-mint/25 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-28 start-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
 
@@ -197,19 +197,19 @@ export default function DashboardHomePage() {
       {!isNew && <DashboardStatTiles overview={overview} />}
 
       {!isNew && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Link href="/dashboard/appointments" className="flex items-center gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-colors hover:border-primary/40">
-            <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-mkt-mint-bg text-mkt-teal-deep"><CalendarClock size={20} strokeWidth={1.9} /></span>
+        <div className="-mt-3.5 grid grid-cols-2 gap-2.5 max-[359px]:grid-cols-1 sm:mt-0 sm:gap-4">
+          <Link href="/dashboard/appointments" className="flex items-center gap-3 rounded-panel border border-border/70 bg-card p-3 shadow-panel transition-colors hover:border-primary/40 sm:gap-4 sm:p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] sm:h-11 sm:w-11 bg-mkt-mint-bg text-mkt-teal-deep"><CalendarClock size={20} strokeWidth={1.9} /></span>
             <span className="flex flex-col">
               {overview ? <span className="text-2xl font-extrabold text-ink">{overview.appointments_today}</span> : <span className="my-1 h-6 w-8 animate-pulse rounded-chip bg-ink-muted/10" aria-hidden="true" />}
-              <span className="text-sm text-ink-muted">{t("appointmentsToday")}</span>
+              <span className="text-[13px] leading-snug text-ink-muted sm:text-sm">{t("appointmentsToday")}</span>
             </span>
           </Link>
-          <Link href="/dashboard/alerts#proposals" className="flex items-center gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel transition-colors hover:border-primary/40">
-            <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-status-attention-bg text-status-attention"><ClipboardCheck size={20} strokeWidth={1.9} /></span>
+          <Link href="/dashboard/alerts#proposals" className="flex items-center gap-3 rounded-panel border border-border/70 bg-card p-3 shadow-panel transition-colors hover:border-primary/40 sm:gap-4 sm:p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] sm:h-11 sm:w-11 bg-status-attention-bg text-status-attention"><ClipboardCheck size={20} strokeWidth={1.9} /></span>
             <span className="flex flex-col">
               {overview ? <span className="text-2xl font-extrabold text-ink">{overview.pending_proposals}</span> : <span className="my-1 h-6 w-8 animate-pulse rounded-chip bg-ink-muted/10" aria-hidden="true" />}
-              <span className="text-sm text-ink-muted">{t("pendingProposals")}</span>
+              <span className="text-[13px] leading-snug text-ink-muted sm:text-sm">{t("pendingProposals")}</span>
             </span>
           </Link>
         </div>
@@ -217,13 +217,13 @@ export default function DashboardHomePage() {
 
       {!isNew && (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-2 rounded-panel border border-border/70 bg-card p-5 shadow-panel">
+        <section className="flex flex-col gap-2 rounded-panel border border-border/70 bg-card p-4 shadow-panel sm:p-5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-2.5 text-base font-bold text-ink">
               <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-status-attention-bg text-status-attention"><AlertTriangle size={18} strokeWidth={1.9} /></span>
               {t("needsAttentionTitle")}
             </h2>
-            <Link href="/dashboard/patients" className="rounded-full bg-canvas px-3 py-1 text-xs font-bold text-mkt-teal-deep transition-colors hover:bg-mkt-mint-bg">
+            <Link href="/dashboard/patients" className="tap rounded-full bg-canvas px-3 py-1 text-xs font-bold text-mkt-teal-deep transition-colors hover:bg-mkt-mint-bg">
               {t("viewAll")}
             </Link>
           </div>
@@ -241,7 +241,7 @@ export default function DashboardHomePage() {
             <Link
               key={client.id}
               href={`/dashboard/patients/${client.id}`}
-              className="flex items-center justify-between gap-3 rounded-field p-3 transition-colors hover:bg-mkt-mint-bg/60"
+              className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-field p-3 transition-colors hover:bg-mkt-mint-bg/60"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mkt-mint-bg to-mkt-sky/40 text-sm font-bold text-mkt-teal-deep ring-1 ring-mkt-mint-border/60">
@@ -252,7 +252,7 @@ export default function DashboardHomePage() {
                   <span className="truncate text-xs text-ink-muted">{goalText(client)}</span>
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1.5 ms-auto">
                 {importantIds.has(client.id) && <Badge tone="danger">{tAlerts("severityImportant")}</Badge>}
                 <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
               </div>
@@ -260,13 +260,13 @@ export default function DashboardHomePage() {
           ))}
         </section>
 
-        <section className="flex flex-col gap-2 rounded-panel border border-border/70 bg-card p-5 shadow-panel">
+        <section className="flex flex-col gap-2 rounded-panel border border-border/70 bg-card p-4 shadow-panel sm:p-5">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="flex items-center gap-2.5 text-base font-bold text-ink">
               <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-mkt-mint-bg text-mkt-teal-deep"><Bell size={18} strokeWidth={1.9} /></span>
               {t("alertsTitle")}
             </h2>
-            <Link href="/dashboard/alerts" className="rounded-full bg-canvas px-3 py-1 text-xs font-bold text-mkt-teal-deep transition-colors hover:bg-mkt-mint-bg">
+            <Link href="/dashboard/alerts" className="tap rounded-full bg-canvas px-3 py-1 text-xs font-bold text-mkt-teal-deep transition-colors hover:bg-mkt-mint-bg">
               {t("viewAll")}
             </Link>
           </div>
@@ -293,7 +293,7 @@ export default function DashboardHomePage() {
                 </span>
                 <span className="shrink-0 rounded-full bg-card px-2 py-0.5 text-[11px] font-bold text-ink-muted">{tAlertType(alert.type)}</span>
               </div>
-              <span className="truncate text-xs text-ink-muted">{localizedAlertMessage(alert, tAlertMessage)}</span>
+              <span className="line-clamp-2 text-xs text-ink-muted sm:block sm:truncate">{localizedAlertMessage(alert, tAlertMessage)}</span>
             </Link>
           ))}
         </section>

@@ -6,6 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Sidebar } from "./Sidebar";
 import { AppShellSkeleton } from "./AppShellSkeleton";
 import { Header } from "./Header";
+import { BottomNav, hasOwnBottomBar } from "./BottomNav";
 import { PendingFoodsProvider } from "@/components/admin/PendingFoodsProvider";
 import { UnreadAlertsProvider } from "@/components/alerts/UnreadAlertsProvider";
 import { OpenRequestsProvider } from "@/components/quickRequests/OpenRequestsProvider";
@@ -24,7 +25,8 @@ import { RateLimitBanner } from "./RateLimitBanner";
  * Below `lg:`, the sidebar becomes an off-canvas drawer (dashboard-builder
  * Step 1: "persistent sidebar at desktop width, off-canvas drawer below
  * it") — `mobileNavOpen` is owned here since both Header (the toggle)
- * and Sidebar (the drawer + backdrop) need it.
+ * and Sidebar (the drawer + backdrop) need it. A nutritionist also gets the
+ * bar of main pages at the foot of the screen (`BottomNav`).
  *
  * `src/proxy.ts` already blocks a request with no refresh-token
  * cookie before it ever reaches this component. This effect is the
@@ -68,8 +70,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       />
       <Sidebar user={user} open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
       <Header onMenuClick={() => setMobileNavOpen(true)} />
-      <main className="relative min-h-screen pt-[72px] lg:ps-72">
-        <div key={pathname} className="animate-page-in mx-auto flex w-full max-w-7xl flex-col gap-7 p-4 sm:p-8">
+      {!isAdmin && <BottomNav onMore={() => setMobileNavOpen(true)} />}
+      <main className={`relative min-h-screen pt-[72px] lg:ps-72 ${isAdmin || hasOwnBottomBar(pathname) ? "" : "max-lg:pb-[calc(4rem+env(safe-area-inset-bottom))]"}`}>
+        <div key={pathname} className="animate-page-in mx-auto flex w-full max-w-7xl flex-col gap-5 p-4 sm:gap-7 sm:px-[max(2rem,env(safe-area-inset-left))] sm:py-8">
           <RateLimitBanner />
           {!isAdmin && <EmailVerificationBanner />}
           {!isAdmin && <ProfileCompletionBanner />}

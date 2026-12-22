@@ -13,6 +13,8 @@ const SECTIONS = [
   { href: "/dashboard/admin/ai-usage", key: "adminAiUsage" },
   { href: "/dashboard/admin", key: "adminOverview" },
   { href: "/dashboard/foods", key: "foods" },
+  { href: "/dashboard/recipes", key: "recipes" },
+  { href: "/dashboard/how-it-works", key: "howItWorks" },
   { href: "/dashboard/patients", key: "patients" },
   { href: "/dashboard/plans", key: "plans" },
   { href: "/dashboard/appointments", key: "appointments" },
@@ -54,13 +56,13 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
   }).format(new Date());
 
   return (
-    <header data-app-header className="fixed inset-x-0 top-0 z-20 flex h-[72px] items-center justify-between gap-3 border-b border-border/60 bg-white/80 px-4 backdrop-blur-xl sm:px-8 lg:start-72">
+    <header data-app-header className="fixed inset-x-0 top-0 z-20 flex h-[72px] items-center justify-between gap-3 border-b border-border/60 bg-white/80 px-4 backdrop-blur-xl sm:px-[max(2rem,env(safe-area-inset-left))] lg:start-72">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-field border border-border text-ink-muted hover:bg-canvas hover:text-ink lg:hidden"
-          aria-label="Open navigation"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-field border border-border text-ink-muted hover:bg-canvas hover:text-ink lg:hidden"
+          aria-label={t("openMenu")}
         >
           <Menu size={20} strokeWidth={1.75} />
         </button>

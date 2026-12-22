@@ -98,7 +98,7 @@ export default function AppointmentsPage() {
         </div>
       )}
       {[...groups.entries()].map(([label, list]) => (
-        <section key={label} className="rounded-panel border border-border/70 bg-card p-5 shadow-panel">
+        <section key={label} className="rounded-panel border border-border/70 bg-card p-3.5 shadow-panel sm:p-5">
           <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-ink">
             <CalendarClock size={18} className="text-primary" aria-hidden="true" />
             {label}
@@ -109,8 +109,9 @@ export default function AppointmentsPage() {
               return (
                 <li key={a.id} className="flex flex-col gap-3 rounded-field border border-border/70 p-3 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex min-w-0 items-start gap-3">
-                    <span className="w-24 shrink-0 text-sm font-bold tabular-nums text-ink" dir="ltr">
-                      {time.format(new Date(a.starts_at))}–{time.format(new Date(a.ends_at))}
+                    <span className="flex w-[4.75rem] shrink-0 flex-col whitespace-nowrap text-sm font-bold tabular-nums text-ink">
+                      <span>{time.format(new Date(a.starts_at))}</span>
+                      <span className="text-xs font-semibold text-ink-muted">– {time.format(new Date(a.ends_at))}</span>
                     </span>
                     <div className="min-w-0">
                       <Link href={`/dashboard/patients/${a.patient?.id}`} className="text-sm font-semibold text-ink hover:text-primary">

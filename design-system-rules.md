@@ -68,6 +68,23 @@ this.
    draws on every frame (canvas, WebGL, smooth scrolling) loads after the
    page is idle and only for a mouse.
 
+**Phone addendum, 2026-12-22.** The dashboard is used from a phone as much
+as from a desk. At the user's request, ahead of the Figma file:
+
+1. **Nothing is cut or dropped for width.** Below `md` a table becomes a list
+   of cards (`ClientCard`, `FoodTable`), and names wrap; `truncate` and a
+   sideways scroll are for wider screens. Two charts still scroll, and open on
+   their newest end (`scrollToEnd`).
+2. **A search with results opens in `PhoneSheet`**, and a dialog is a sheet
+   from the bottom edge. Both are sized with `useVisibleAreaStyle`: `vh` and
+   `dvh` do not shrink for the keyboard.
+3. **Field text is 16px on touch screens** (`globals.css`), or iPhones zoom the
+   page in. Keep `text-sm` on the field; the rule handles the rest.
+4. **Below `lg` the main pages are in `BottomNav`.** A page with its own bar at
+   the foot of the screen (the plan designer) replaces it, never stacks on it.
+5. **Touch targets are 40px or more**; a small icon button gets the `tap`
+   utility, which widens the hit area without moving the layout.
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,

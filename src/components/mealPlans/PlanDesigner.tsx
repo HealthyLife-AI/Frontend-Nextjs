@@ -679,7 +679,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
             key={key}
             type="button"
             onClick={() => document.getElementById(`plan-${key}`)?.scrollIntoView()}
-            className="min-h-11 min-w-0 flex-1 truncate rounded-chip px-1 text-[13px] font-semibold text-mkt-teal-deep active:bg-primary/10"
+            className="min-h-11 flex-auto whitespace-nowrap rounded-chip px-1 text-[13px] font-semibold text-mkt-teal-deep active:bg-primary/10"
           >
             {t(`jump.${key}`)}
           </button>
@@ -783,7 +783,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
       </div>
 
       {/* The plan is several screens tall on a phone: its total, its save button and what saving answered stay in reach. */}
-      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 flex flex-col gap-2 border-t border-border/70 bg-card/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-float backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden">
+      <div className="sticky -bottom-px z-10 -mx-4 -mb-4 flex flex-col gap-2 border-t border-border/70 bg-card/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-float backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8 lg:hidden">
         {error ? (
           <p role="alert" className="max-h-24 overflow-y-auto text-sm font-medium text-status-late-ink">
             {error}

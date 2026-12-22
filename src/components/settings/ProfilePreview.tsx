@@ -31,7 +31,7 @@ export function ProfilePreview({ name, values }: { name: string; values: Preview
             {bareName.trim().charAt(0)}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-extrabold text-ink">{/* Isolated: an Arabic name inside the English "Dr. …" would otherwise reorder. */}
+            <p className="break-words font-extrabold text-ink">{/* Isolated: an Arabic name inside the English "Dr. …" would otherwise reorder. */}
               {t("doctor", { name: `\u2068${bareName}\u2069` })}</p>
             <p className="text-sm text-ink-muted">{subtitle || notSet}</p>
           </div>

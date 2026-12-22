@@ -67,7 +67,7 @@ export function TagInput({
                 type="button"
                 onClick={() => remove(tag)}
                 aria-label={removeLabel(tag)}
-                className="rounded-full p-0.5 hover:bg-primary/15"
+                className="tap rounded-full p-0.5 hover:bg-primary/15"
               >
                 <X size={13} />
               </button>
@@ -83,7 +83,7 @@ export function TagInput({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="h-11 flex-1 rounded-field border border-border bg-canvas/60 px-3.5 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-all hover:border-primary/30 focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10"
+          className="h-11 min-w-0 flex-1 rounded-field border border-border bg-canvas/60 px-3.5 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-all hover:border-primary/30 focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/10"
         />
         <Button type="button" variant="secondary" onClick={commit} className="shrink-0">
           {addLabel}

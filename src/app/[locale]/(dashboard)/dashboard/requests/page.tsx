@@ -200,8 +200,8 @@ function RequestListItem({ request, selected, onSelect }: { request: QuickReques
         {request.subscriber_name?.charAt(0)}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="flex items-baseline justify-between gap-2">
-          <span className="min-w-0 truncate">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <span className="min-w-0 break-words">
             <span className="text-sm font-bold text-ink">{request.subscriber_name}</span> <span className="text-xs text-ink-muted">{request.subscriber_code}</span>
           </span>
           <time dateTime={request.created_at} className="shrink-0 text-xs tabular-nums text-ink-muted">
@@ -212,7 +212,7 @@ function RequestListItem({ request, selected, onSelect }: { request: QuickReques
           <ReasonBadge request={request} />
           {request.occasion_date && <Badge tone="warning">{formatShortDay(request.occasion_date, locale)}</Badge>}
         </span>
-        <span className={`truncate text-sm ${request.note ? "text-ink" : "text-ink-muted"}`}>{request.note ?? t("noNote")}</span>
+        <span className={`line-clamp-2 break-words text-sm ${request.note ? "text-ink" : "text-ink-muted"}`}>{request.note ?? t("noNote")}</span>
       </span>
     </button>
   );
@@ -234,7 +234,7 @@ function RequestDetail({
   const patientHref = `/dashboard/patients/${request.subscriber_id}`;
 
   return (
-    <article className="flex flex-col gap-5 p-5 sm:p-7">
+    <article className="flex flex-col gap-5 p-4 sm:p-7">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
           <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl font-extrabold text-primary" aria-hidden="true">

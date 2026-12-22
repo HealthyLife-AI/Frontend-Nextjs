@@ -22,7 +22,7 @@ export default function PlanDesignerPage({ params }: { params: Promise<{ id: str
     <PageContainer variant="detail">
       <Link
         href={`/dashboard/patients/${id}`}
-        className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-ink-muted shadow-panel transition-colors hover:border-primary/30 hover:text-mkt-teal-deep"
+        className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 sm:min-h-0 text-sm font-semibold text-ink-muted shadow-panel transition-colors hover:border-primary/30 hover:text-mkt-teal-deep"
       >
         <ArrowRight size={16} className="rtl:-scale-x-100" />
         {tDetail("backToPatient")}

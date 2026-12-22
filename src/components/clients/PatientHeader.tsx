@@ -34,7 +34,7 @@ export function PatientHeader({
 
   return (
     <section className="overflow-hidden rounded-panel border border-border/70 bg-card shadow-panel">
-      <div className="relative overflow-hidden bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-6 text-white sm:p-7">
+      <div className="relative overflow-hidden bg-gradient-to-br from-mkt-teal-deep via-mkt-teal-cta to-mkt-dark-bg p-5 text-white sm:p-7">
         <div className="pointer-events-none absolute -top-24 end-[-3rem] h-64 w-64 rounded-full bg-mkt-mint/25 blur-3xl" aria-hidden="true" />
 
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -50,17 +50,17 @@ export function PatientHeader({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
             <Link
               href={`/dashboard/patients/${client.id}/plan`}
-              className="inline-flex h-11 items-center gap-2 rounded-field bg-white px-5 text-sm font-bold text-mkt-teal-deep shadow-lg transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-field bg-white px-2 text-[13px] sm:gap-2 sm:px-5 sm:text-sm font-bold text-mkt-teal-deep shadow-lg transition-transform hover:-translate-y-0.5"
             >
               <UtensilsCrossed size={18} strokeWidth={2} />
               {t("planLink")}
             </Link>
             <Link
               href={`/dashboard/patients/${client.id}/health-profile`}
-              className="inline-flex h-11 items-center gap-2 rounded-field border border-white/30 bg-white/10 px-5 text-sm font-bold backdrop-blur transition-colors hover:bg-white/20"
+              className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-field border border-white/30 bg-white/10 px-2 text-[13px] sm:gap-2 sm:px-5 sm:text-sm font-bold backdrop-blur transition-colors hover:bg-white/20"
             >
               <FileText size={18} strokeWidth={2} />
               {t("healthProfileLink")}
@@ -74,13 +74,13 @@ export function PatientHeader({
           ("hasn't signed in yet") doesn't wrap inside a fixed sixth. Hairlines come from a
           1px gap over the divider color, so they stay right at every column count. */}
       <dl className="grid grid-cols-2 gap-px bg-divider text-sm sm:grid-cols-3 lg:grid-cols-[repeat(6,auto)] [&>div]:bg-card">
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{t("phoneLabel")}</dt>
-          <dd className="font-bold text-ink" dir="ltr">
-            {client.phone ?? "—"}
+          <dd className="font-bold text-ink">
+            <bdi dir="ltr">{client.phone ?? "—"}</bdi>
           </dd>
         </div>
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{t("usernameLabel")}</dt>
           <dd>
             {client.username ? (
@@ -92,17 +92,17 @@ export function PatientHeader({
             )}
           </dd>
         </div>
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{t("goalLabel")}</dt>
           <dd className="font-bold text-ink">{client.goal_type ? tGoalType(client.goal_type) : tGoals(client.goal)}</dd>
         </div>
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{t("statusLabel")}</dt>
           <dd>
             <ClientStatusBadge status={client.status} />
           </dd>
         </div>
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{tBmi("label")}</dt>
           <dd>
             <BmiSummary
@@ -114,7 +114,7 @@ export function PatientHeader({
             />
           </dd>
         </div>
-        <div className="flex flex-col gap-1.5 p-5">
+        <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
           <dt className="text-xs font-semibold text-ink-muted">{t("adherenceLabel")}</dt>
           {/*
             The same live classification as the adherence box below

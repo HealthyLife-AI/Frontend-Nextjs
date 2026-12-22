@@ -37,7 +37,7 @@ function Sheet({ title, closeLabel, onClose, children }: { title: string; closeL
           <X size={20} strokeWidth={1.75} />
         </button>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col p-4">{children}</div>
+      <div className="flex min-h-0 flex-1 flex-col px-[max(1rem,env(safe-area-inset-left))] py-4">{children}</div>
     </div>,
     document.body
   );
