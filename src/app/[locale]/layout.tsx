@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, localeDirections, type Locale } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/siteUrl";
 import "../globals.css";
 
 const cairo = Cairo({
@@ -33,7 +34,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "common" });
 
-  return { title: t("brandFull") };
+  return { metadataBase: new URL(SITE_URL), title: t("brandFull") };
 }
 
 export default async function LocaleLayout({

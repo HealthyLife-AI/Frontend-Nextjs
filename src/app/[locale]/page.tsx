@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { routing } from "@/i18n/routing";
+import { publicPageMetadata } from "@/lib/siteUrl";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { Hero } from "@/components/home/Hero";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home.meta" });
 
-  return { title: t("title"), description: t("description") };
+  return publicPageMetadata(locale, "", t("title"), t("description"));
 }
 
 export default async function HomePage({
