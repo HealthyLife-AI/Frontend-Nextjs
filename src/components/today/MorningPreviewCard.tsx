@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Sunrise } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { getTodaySummary, type TodaySummary } from "@/lib/today/api";
 
@@ -16,7 +17,7 @@ export function MorningPreviewCard({ subscriberId }: { subscriberId: string }) {
   const t = useTranslations("morningPreview");
   const { authorizedFetch } = useAuth();
 
-  const [summary, setSummary] = useState<TodaySummary | null>(null);
+  const [summary, setSummary] = useRemembered<TodaySummary | null>(`client:${subscriberId}:today`, null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export function MorningPreviewCard({ subscriberId }: { subscriberId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setSummary]);
 
   if (failed || !summary) return null;
 

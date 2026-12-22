@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Moon } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { getWellbeing, type WellbeingResponse } from "@/lib/wellbeing/api";
 
@@ -22,7 +23,7 @@ export function WellbeingCard({ subscriberId }: { subscriberId: string }) {
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
 
-  const [data, setData] = useState<WellbeingResponse | null>(null);
+  const [data, setData] = useRemembered<WellbeingResponse | null>(`client:${subscriberId}:wellbeing`, null);
 
   useEffect(() => {
     let cancelled = false;
@@ -32,7 +33,7 @@ export function WellbeingCard({ subscriberId }: { subscriberId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setData]);
 
   if (!data) return null;
 

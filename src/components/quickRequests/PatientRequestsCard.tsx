@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { MessageSquareMore } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { listClientQuickRequests, type QuickRequest } from "@/lib/quickRequests/api";
 import { useOpenRequests } from "./OpenRequestsProvider";
@@ -17,7 +18,7 @@ export function PatientRequestsCard({ subscriberId, readOnly }: { subscriberId: 
   const t = useTranslations("quickRequests");
   const { authorizedFetch } = useAuth();
   const { refresh } = useOpenRequests();
-  const [requests, setRequests] = useState<QuickRequest[] | null>(null);
+  const [requests, setRequests] = useRemembered<QuickRequest[] | null>(`client:${subscriberId}:requests`, null);
 
   useEffect(() => {
     let cancelled = false;
@@ -27,7 +28,7 @@ export function PatientRequestsCard({ subscriberId, readOnly }: { subscriberId: 
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setRequests]);
 
   if (!requests || requests.length === 0) return null;
 

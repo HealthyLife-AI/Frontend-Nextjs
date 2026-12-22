@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { RefreshCw, Scale } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -24,7 +25,7 @@ export function WeightInsightCard({ subscriberId, readOnly }: { subscriberId: st
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
 
-  const [data, setData] = useState<WeightInsightResponse | null>(null);
+  const [data, setData] = useRemembered<WeightInsightResponse | null>(`client:${subscriberId}:weight-insight`, null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +40,7 @@ export function WeightInsightCard({ subscriberId, readOnly }: { subscriberId: st
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setData]);
 
   if (failed || !data) return null;
 

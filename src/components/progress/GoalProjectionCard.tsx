@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Target } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
 import { formatLongDate } from "@/lib/format/date";
@@ -23,7 +24,7 @@ export function GoalProjectionCard({ subscriberId, readOnly }: { subscriberId: s
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
 
-  const [data, setData] = useState<GoalProjectionResponse | null>(null);
+  const [data, setData] = useRemembered<GoalProjectionResponse | null>(`client:${subscriberId}:goal-projection`, null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +39,7 @@ export function GoalProjectionCard({ subscriberId, readOnly }: { subscriberId: s
     return () => {
       cancelled = true;
     };
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setData]);
 
   if (failed) return null;
   if (!data) return null;

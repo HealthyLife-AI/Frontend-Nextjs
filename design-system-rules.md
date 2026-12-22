@@ -33,8 +33,9 @@ post-features design review, applied in code ahead of the Figma file
    New patient-page cards go into the tab they belong to; anything that
    needs the nutritionist's action now (pending proposals, the next
    appointment) goes in the strip above the tabs and renders nothing when
-   empty. Panels are all mounted and toggled with `hidden`, never
-   conditionally rendered, so cards load once and keep their state.
+   empty. A panel's cards mount the first time its tab is opened (or its
+   button is hovered or focused), then stay mounted and are toggled with
+   `hidden`, so cards load once and keep their state (2026-12-22).
 2. **Pages start-align, and their width comes from `PageContainer`**
    (`components/layout/PageContainer.tsx`, 2026-11-10): `list` and
    `detail` fill the content column, `form` caps at 720px. A page never

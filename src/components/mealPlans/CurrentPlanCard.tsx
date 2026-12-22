@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, ClipboardList, CopyPlus, ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { duplicateMealPlan, listMealPlans } from "@/lib/mealPlans/api";
 import { useRouter } from "@/i18n/navigation";
@@ -24,7 +25,7 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
   const locale = useLocale();
   const { authorizedFetch } = useAuth();
 
-  const [plans, setPlans] = useState<MealPlan[] | null>(null);
+  const [plans, setPlans] = useRemembered<MealPlan[] | null>(`client:${subscriberId}:plans`, null);
   const [showPrevious, setShowPrevious] = useState(false);
   const [duplicating, setDuplicating] = useState<number | null>(null);
   const router = useRouter();
@@ -32,10 +33,10 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
   const load = useCallback(async () => {
     const result = await listMealPlans(authorizedFetch, subscriberId);
     if (result.ok) setPlans(result.data);
-  }, [authorizedFetch, subscriberId]);
+  }, [authorizedFetch, subscriberId, setPlans]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     load();
   }, [load]);
 

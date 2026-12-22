@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ClipboardCheck } from "lucide-react";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
@@ -16,7 +17,7 @@ import { decideProposal, getHealthRecords, type HealthRecords, type Proposal } f
 export function PendingProposals({ subscriberId, readOnly }: { subscriberId: string; readOnly: boolean }) {
   const t = useTranslations("healthRecords");
   const { authorizedFetch } = useAuth();
-  const [records, setRecords] = useState<HealthRecords | null>(null);
+  const [records, setRecords] = useRemembered<HealthRecords | null>(`client:${subscriberId}:records`, null);
   const [error, setError] = useState<string | null>(null);
   const [deciding, setDeciding] = useState<{ proposal: Proposal; decision: "approve" | "reject" } | null>(null);
   const [note, setNote] = useState("");
@@ -28,7 +29,7 @@ export function PendingProposals({ subscriberId, readOnly }: { subscriberId: str
   }
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subscriberId]);

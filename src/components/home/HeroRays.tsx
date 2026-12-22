@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { onIdle } from "./SmoothScroll";
+import { onIdle } from "@/lib/onIdle";
 import { prefersReducedMotion } from "./useInView";
 
 const LightRays = dynamic(() => import("@/components/reactbits/LightRays"), { ssr: false });
