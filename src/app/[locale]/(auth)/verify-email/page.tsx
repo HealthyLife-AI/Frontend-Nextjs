@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MailCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthHeading } from "@/components/auth/AuthHeading";
 import { VerifyEmailStatus } from "@/components/auth/VerifyEmailStatus";
+import { PRIVATE_PAGE } from "@/lib/siteUrl";
+
+export const metadata: Metadata = PRIVATE_PAGE;
 
 /**
  * Opened from the verification e-mail (`?id=…&expires=…&token=…`). The status

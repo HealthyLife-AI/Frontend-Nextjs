@@ -17,17 +17,25 @@ export function languageUrls(path: string) {
   return { ar: `${SITE_URL}/ar${path}`, en: `${SITE_URL}/en${path}`, "x-default": `${SITE_URL}/ar${path}` };
 }
 
+const BRAND = "HealthyLife AI";
+
 /** Title, canonical address, language versions and link preview of one public page. */
-export function publicPageMetadata(locale: string, path: (typeof PUBLIC_PATHS)[number], title: string, description?: string) {
+export function publicPageMetadata(locale: string, path: `/${string}` | "", name: string, description?: string) {
   const url = `${SITE_URL}/${locale}${path}`;
+  const title = name.includes(BRAND) ? name : `${name} | ${BRAND}`;
+  const text = { title, ...(description ? { description } : {}) };
+  const image = { url: `${SITE_URL}/og/${locale}.jpg`, width: 1200, height: 630, alt: title };
 
   return {
-    title,
-    ...(description ? { description } : {}),
+    ...text,
     alternates: { canonical: url, languages: languageUrls(path) },
-    openGraph: { type: "website" as const, siteName: "HealthyLife AI", locale: locale === "ar" ? "ar_AR" : "en_US", url, title, ...(description ? { description } : {}) },
+    openGraph: { type: "website" as const, siteName: BRAND, locale: locale === "ar" ? "ar_AR" : "en_US", url, ...text, images: [image] },
+    twitter: { card: "summary_large_image" as const, ...text, images: [image.url] },
   };
 }
+
+/** Pages that open only with an account or a link from an email. */
+export const PRIVATE_PAGE = { robots: { index: false, follow: false } };
 
 /**
  * The first address, still in messages patients were sent. Only this exact host

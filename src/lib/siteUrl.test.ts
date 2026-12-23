@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, statSync } from "node:fs";
 
-import { OLD_DOMAIN_REDIRECT, publicPageMetadata, SITE_URL, siteUrl } from "./siteUrl.ts";
+import { OLD_DOMAIN_REDIRECT, PRIVATE_PAGE, publicPageMetadata, SITE_URL, siteUrl } from "./siteUrl.ts";
 import { patientWebUrl } from "./patient/install.ts";
 
 test("without a setting the site is the production domain, so a sent link never points elsewhere", () => {
@@ -29,4 +30,20 @@ test("the old address moves to the new one, except the calls of a tab that is st
   const path = new RegExp(`^${OLD_DOMAIN_REDIRECT.source.replace("/:path", "/")}$`);
   for (const moved of ["/", "/ar/patient/login", "/en/privacy", "/apiary"]) assert.ok(path.test(moved), moved);
   for (const kept of ["/api/auth/refresh", "/_next/static/a.js"]) assert.ok(!path.test(kept), kept);
+});
+
+test("a public page's title carries the brand once, and its shared link has a picture", () => {
+  const page = publicPageMetadata("ar", "/privacy", "الخصوصية", "عن البيانات");
+  assert.equal(page.title, "الخصوصية | HealthyLife AI");
+  assert.equal(publicPageMetadata("ar", "", "برنامج تغذية | HealthyLife AI").title, "برنامج تغذية | HealthyLife AI");
+  assert.deepEqual(page.openGraph.images, [{ url: "https://healthylifecoach.app/og/ar.jpg", width: 1200, height: 630, alt: "الخصوصية | HealthyLife AI" }]);
+  assert.equal(page.twitter.card, "summary_large_image");
+  for (const locale of ["ar", "en"]) assert.ok(statSync(new URL(`../../public/og/${locale}.jpg`, import.meta.url)).size < 300_000);
+});
+
+test("a private page stays out of search results", () => {
+  assert.deepEqual(PRIVATE_PAGE.robots, { index: false, follow: false });
+  for (const layout of ["(dashboard)/layout.tsx", "(auth)/forgot-password/page.tsx", "(auth)/reset-password/page.tsx", "(auth)/verify-email/page.tsx"]) {
+    assert.match(readFileSync(new URL(`../app/[locale]/${layout}`, import.meta.url), "utf8"), /metadata.*= PRIVATE_PAGE/, layout);
+  }
 });

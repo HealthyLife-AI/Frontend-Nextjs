@@ -9,6 +9,9 @@ export const routing = defineRouting({
   locales: ["ar", "en"],
   defaultLocale: "ar",
   localePrefix: "always",
+  // The pages name their language versions themselves (publicPageMetadata); the
+  // library's Link header names other addresses, and private pages too.
+  alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];
