@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { CountUp } from "./CountUp";
 import { FOOD_LIBRARY, type FoodEntry } from "./foodLibrary";
 import { Reveal } from "./Reveal";
@@ -63,6 +64,12 @@ export async function FoodLibraryMarquee() {
           </div>
         ))}
       </Reveal>
+
+      <p className="mt-6 text-center">
+        <Link href="/arabic-food-calories" prefetch={false} className="inline-flex min-h-11 items-center font-bold text-mkt-teal-deep underline-offset-4 hover:underline">
+          {t("allLink")}
+        </Link>
+      </p>
     </section>
   );
 }

@@ -46,7 +46,7 @@ function clientNamespaces(roots: string[]): Set<string> {
 
 const PARTS: Record<keyof typeof CLIENT_MESSAGES, string[]> = {
   home: [join(APP, "page.tsx")],
-  legal: ["privacy", "terms", "account-deletion"].map((name) => join(APP, name)),
+  legal: ["privacy", "terms", "account-deletion", "[guide]"].map((name) => join(APP, name)),
   auth: [join(APP, "(auth)")],
   patient: [join(APP, "patient")],
 };

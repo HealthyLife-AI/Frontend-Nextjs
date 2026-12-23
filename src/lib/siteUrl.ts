@@ -1,6 +1,8 @@
+import { GUIDES } from "./guides/guides.ts";
+
 /**
  * The site's public address: links sent to patients, canonical and Open Graph
- * URLs, the sitemap. No imports, so next.config.ts and `npm test` use it as is.
+ * URLs, the sitemap. Relative imports only, so next.config.ts and `npm test` use it as is.
  */
 const PRODUCTION = "https://healthylifecoach.app";
 
@@ -11,7 +13,7 @@ export function siteUrl(configured: string | undefined): string {
 export const SITE_URL = siteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 /** The pages search engines may list, in both languages. */
-export const PUBLIC_PATHS = ["", "/privacy", "/terms", "/account-deletion"] as const;
+export const PUBLIC_PATHS = ["", ...GUIDES.map(({ slug }) => `/${slug}`), "/privacy", "/terms", "/account-deletion"];
 
 export function languageUrls(path: string) {
   return { ar: `${SITE_URL}/ar${path}`, en: `${SITE_URL}/en${path}`, "x-default": `${SITE_URL}/ar${path}` };
