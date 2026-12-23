@@ -72,7 +72,8 @@
       "submit": "Sign in",
       "submitting": "Signing in...",
       "noAccount": "New to HealthyLife?",
-      "createAccount": "Create your account"
+      "createAccount": "Create your account",
+      "metaTitle": "Nutritionist sign in"
     },
     "register": {
       "title": "Create your nutritionist account",
@@ -85,7 +86,8 @@
       "submit": "Create account",
       "submitting": "Creating account...",
       "haveAccount": "Already have an account?",
-      "signIn": "Sign in"
+      "signIn": "Sign in",
+      "metaTitle": "Create a free nutritionist account"
     },
     "forgot": {
       "title": "Forgot your password?",
@@ -619,8 +621,8 @@
   },
   "home": {
     "meta": {
-      "title": "HealthyLife AI — Nutrition plans built faster, clients who stay on track",
-      "description": "The Arabic-first platform for clinical nutritionists: manage clients, design meal plans with local alternatives and warnings for recorded allergens and glycemic load, follow up between visits, and get an alert the moment someone needs you."
+      "title": "HealthyLife AI | Nutrition clinic & meal planning software in Arabic",
+      "description": "Arabic-first software for clinical nutritionists: manage clients and appointments, design meal plans with Arabic dishes, allergen and glycemic load warnings, and follow adherence between visits. Start free."
     },
     "nav": {
       "home": "Home",
@@ -1467,7 +1469,8 @@
       "endedTitle": "If your follow-up has ended",
       "endedBody": "When your nutritionist has ended your follow-up, the app no longer opens, so you can't delete your account from inside it. Ask your nutritionist to delete it, or contact support.",
       "supportTitle": "Contact support",
-      "supportBody": "If you can't use the app, write to us and we will help:"
+      "supportBody": "If you can't use the app, write to us and we will help:",
+      "metaDescription": "How to delete your HealthyLife account and data, and what is deleted."
     },
     "privacy": {
       "title": "Privacy policy",

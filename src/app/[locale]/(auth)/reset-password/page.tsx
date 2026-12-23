@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LockKeyhole } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthHeading } from "@/components/auth/AuthHeading";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
+import { PRIVATE_PAGE } from "@/lib/siteUrl";
+
+export const metadata: Metadata = PRIVATE_PAGE;
 
 /**
  * Opened from the reset e-mail (`?token=…&email=…`). The form reads the

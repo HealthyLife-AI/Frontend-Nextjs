@@ -4,7 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ClientMessages } from "@/i18n/ClientMessages";
 import { routing } from "@/i18n/routing";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { publicPageMetadata } from "@/lib/siteUrl";
+import { faqData, homeData } from "@/lib/structuredData";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { Hero } from "@/components/home/Hero";
@@ -16,6 +18,7 @@ import { PatientAppSection } from "@/components/home/PatientAppSection";
 import { BetweenVisitsSection } from "@/components/home/BetweenVisitsSection";
 import { PrinciplesSection } from "@/components/home/PrinciplesSection";
 import { FaqSection } from "@/components/home/FaqSection";
+import { QUESTIONS } from "@/components/home/faqQuestions";
 import { CtaSection } from "@/components/home/CtaSection";
 import { HomeFooter } from "@/components/home/HomeFooter";
 
@@ -61,9 +64,12 @@ export default async function HomePage({
   }
 
   setRequestLocale(locale);
+  const t = await getTranslations("home");
 
   return (
     <ClientMessages part="home">
+      <JsonLd data={homeData(locale, { description: t("meta.description"), tagline: t("footer.tagline"), email: t("footer.email") })} />
+      <JsonLd data={faqData(QUESTIONS.map(({ questionKey, answerKey }) => ({ question: t(`faq.${questionKey}`), answer: t(`faq.${answerKey}`) })))} />
       <div className="flex min-h-screen flex-col bg-canvas">
         <noscript>
           <style
