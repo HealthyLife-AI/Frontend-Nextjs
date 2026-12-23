@@ -693,7 +693,8 @@
       "stat3Value": "144",
       "stat3Label": "everyday ingredients named in Arabic",
       "stat4Value": "06:00",
-      "stat4Label": "daily adherence check for every client"
+      "stat4Label": "daily adherence check for every client",
+      "allLink": "All calories in Arabic food"
     },
     "howItWorks": {
       "eyebrow": "A clinical workflow that just flows",
@@ -1006,7 +1007,8 @@
       "linkClinical": "Clinical checks",
       "linkPatientApp": "Client follow-up app",
       "linkBetweenVisits": "Between visits",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "guides": "Guides"
     }
   },
   "planPrint": {
@@ -2725,6 +2727,189 @@
       "addPatient": "Add a patient and send sign-in details",
       "designPlan": "Design the meal plan",
       "followUp": "Follow up your patient"
+    }
+  },
+  "guides": {
+    "shell": {
+      "eyebrow": "For nutritionists",
+      "navLabel": "Guides",
+      "ctaTitle": "Try it with your first client today",
+      "ctaBody": "Create your account, add a client and design their plan in one sitting. Free for up to 5 active clients.",
+      "cta": "Start free",
+      "home": "See how it works",
+      "faqTitle": "Common questions",
+      "relatedTitle": "Read next",
+      "ctaTitleCalories": "Are you a nutritionist? Plan with these dishes"
+    },
+    "clinic": {
+      "link": "Nutrition clinic software",
+      "title": "Nutrition clinic software in Arabic and English",
+      "metaDescription": "Arabic-first software to run a nutrition clinic: client records, measurements, appointments, meal plans and follow-up between visits in one place. Free for up to 5 active clients.",
+      "intro": "HealthyLife brings what a nutritionist needs into one place: the client's record and measurements, appointments, meal plan, and follow-up between visits, instead of splitting them across Excel, paper and WhatsApp chats.",
+      "sections": [
+        {
+          "title": "One record per client",
+          "body": "Everything you need before a session on one page, kept apart from any other nutritionist's clients.",
+          "items": [
+            "Measurements, weight trend and body composition",
+            "Conditions, medications and allergies, none of which change until you approve it",
+            "The current plan and earlier ones",
+            "Session notes and agreed tasks"
+          ]
+        },
+        {
+          "title": "Appointments without the back-and-forth",
+          "body": "Set your availability, and clients choose a follow-up, a results review or a quick consult, by WhatsApp, phone or video. They can change it up to 12 hours before, and you can book one for them yourself."
+        },
+        {
+          "title": "Follow-up between visits",
+          "body": "What a nutrition clinic misses most happens between two appointments. HealthyLife checks your clients' logs every day and tells you who needs you.",
+          "items": [
+            "Who stopped logging meals",
+            "Who went over their calorie target for several days, with thresholds you set per client",
+            "Who is late with their measurements",
+            "A weekly summary written by AI from the client's own logs, to read before the session"
+          ]
+        },
+        {
+          "title": "What the client sees",
+          "body": "You send them a username and password on WhatsApp. They open their plan, log meals and measurements, and send you requests, such as a special occasion or a food they can't find, and see your reply in the same place."
+        },
+        {
+          "title": "How do you move from Excel?",
+          "body": "Don't move everything at once. Start with new clients, or those who need closer follow-up, and keep your old files as they are until you're sure the software fits the way you work."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How much does it cost?",
+          "a": "It's free for a nutritionist following up to 5 active clients, and always free for clients. Prices for more clients are shown before you choose a plan, and nothing is charged without your agreement."
+        },
+        {
+          "q": "Who can see my clients' data?",
+          "a": "Only you. Each nutritionist sees only their own clients. Clients agree to the privacy policy with a recorded consent and can delete their account at any time."
+        },
+        {
+          "q": "Is it really in Arabic?",
+          "a": "Yes. It was designed in Arabic, right to left, from the start, and you or your client can switch to English at any time."
+        }
+      ]
+    },
+    "mealPlans": {
+      "link": "Meal planning software",
+      "title": "Meal planning software for nutritionists",
+      "metaDescription": "Design client meal plans with Arabic dishes and flexible alternatives. Calories and macros are calculated, with allergen, glycemic load and sodium warnings. Print or save as PDF.",
+      "intro": "Design a complete meal plan, alternatives included, from dishes your client actually eats. Calories, protein, carbs and fat are calculated as you build, and you're warned about anything that conflicts with their record. The decision stays yours.",
+      "sections": [
+        {
+          "title": "Steps to design a meal plan",
+          "ordered": true,
+          "items": [
+            "Set the calorie target: it's suggested from the client's data, and you approve or change it.",
+            "Choose meals from a library with Arabic dishes and everyday ingredients.",
+            "Add alternatives to each meal, so a missing food doesn't stop the plan.",
+            "Review the warnings and adjust the amounts.",
+            "Write your instructions, then activate the plan for the client, print it or save it as a PDF."
+          ]
+        },
+        {
+          "title": "How are the calories calculated?",
+          "body": "The starting point is the Mifflin-St Jeor equation times an activity factor, then an adjustment for the goal. For example, a 35-year-old woman, 165 cm and 70 kg: energy at rest = (10 × 70) + (6.25 × 165) − (5 × 35) − 161 ≈ 1,395 kcal. With light activity (× 1.375) she needs about 1,918 kcal to keep her weight, and her target is set from there. You're warned if a plan drops below the guideline floor."
+        },
+        {
+          "title": "Warnings as you build",
+          "body": "Every food and alternative you add is checked against the client's record.",
+          "items": [
+            "Allergies and intolerances; a food whose allergens aren't verified yet is marked, so you check it yourself",
+            "Glycemic index and load for the amount you chose, for diabetes and insulin resistance",
+            "High-sodium foods for high blood pressure"
+          ]
+        },
+        {
+          "title": "An AI draft that you review",
+          "body": "You can ask for a draft plan based on the client's record and change it as you like. No draft reaches the client before you review and approve it."
+        },
+        {
+          "title": "Don't start from zero each time",
+          "body": "Save a plan that worked as a template and apply it to another client as a draft, or start a client's next plan from their last one. On the client's side, the plan becomes a weekly shopping list."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the library have Arabic dishes?",
+          "a": "Yes, such as kabsa, maqluba, mujaddara, musakhan and molokhia, next to everyday ingredients with Arabic names and foods from the USDA database. You can add your own foods."
+        },
+        {
+          "q": "Can I print the plan?",
+          "a": "Yes, print it or save it as a PDF with your instructions for the client."
+        },
+        {
+          "q": "Does the AI change a plan on its own?",
+          "a": "No. It only writes a draft, and no plan changes unless you decide so."
+        }
+      ]
+    },
+    "calories": {
+      "link": "Calories in Arabic food",
+      "title": "Calories in Arabic food: 58 dishes per 100 g",
+      "metaDescription": "How many calories are in kabsa, mansaf, maqluba, hummus or kunafa? Calories, protein, carbs and fat for 58 Arabic dishes per 100 g, and how to work out your portion.",
+      "intro": "Calories, protein, carbs, fat and fibre in 58 Arabic dishes, per 100 g of the prepared dish. The values are estimates from published composition, and the same ones used in the HealthyLife library for nutritionists.",
+      "table": {
+        "dish": "Dish",
+        "kcal": "Calories",
+        "protein": "Protein",
+        "carbs": "Carbs",
+        "fat": "Fat",
+        "fiber": "Fibre",
+        "unit": "g",
+        "caption": "{group}: values per 100 g",
+        "groups": {
+          "rice": "Calories in rice and grain dishes",
+          "meat": "Calories in meat, chicken and fish dishes",
+          "starters": "Calories in starters, salads and pulses",
+          "stews": "Calories in stews, cooked vegetables and soups",
+          "breakfast": "Calories in bread, breakfast and dairy",
+          "sweets": "Calories in Arabic sweets and dates"
+        }
+      },
+      "sections": [
+        {
+          "title": "How to work out your portion",
+          "body": "Weigh your portion, multiply the calories by its weight in grams, and divide by 100. For example, a 250 g plate of chicken kabsa = 165 × 250 ÷ 100 ≈ 413 kcal. Protein, carbs and fat work the same way."
+        },
+        {
+          "title": "Why do numbers differ from home to home?",
+          "body": "The recipe changes the result. What changes it most:",
+          "items": [
+            "The oil or ghee: each tablespoon of oil adds about 120 kcal",
+            "How much meat there is for the rice",
+            "Chicken skin and meat fat",
+            "How much syrup goes on sweets"
+          ]
+        },
+        {
+          "title": "Before you rely on the table",
+          "body": "This is general information to help you estimate. It doesn't replace a plan from a nutritionist, especially with diabetes, kidney disease, pregnancy or allergies."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How many calories are in mansaf?",
+          "a": "About 200 kcal per 100 g, so around 600 kcal in a 300 g plate."
+        },
+        {
+          "q": "How many calories are in kabsa?",
+          "a": "About 165 kcal per 100 g of chicken kabsa, so around 413 kcal in a 250 g plate."
+        },
+        {
+          "q": "How many calories are in maqluba?",
+          "a": "About 170 kcal per 100 g of chicken maqluba, so around 510 kcal in a 300 g plate."
+        },
+        {
+          "q": "How many calories are in kunafa?",
+          "a": "About 330 kcal per 100 g, and more with extra syrup."
+        }
+      ]
     }
   }
 }

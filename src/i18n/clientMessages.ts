@@ -14,7 +14,7 @@ export const CLIENT_MESSAGES = {
 } as const;
 
 /** The dashboard uses nearly everything, so it lists what it leaves out. */
-export const NOT_IN_DASHBOARD = ["home", "patient", "legal"] as const;
+export const NOT_IN_DASHBOARD = ["home", "patient", "legal", "guides"] as const;
 
 type Messages = Record<string, unknown>;
 
