@@ -1,0 +1,28 @@
+name: Tell search engines about changed pages
+
+# Vercel reports every deployment to GitHub. When production is updated, send the addresses
+# in the sitemap to IndexNow, which passes them to Bing, Yandex and others. Google does not
+# take part: it reads the sitemap itself.
+on:
+  deployment_status:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HOST: healthylifecoach.app
+      # Public by design: the same value is served at https://$HOST/$KEY.txt to prove ownership.
+      KEY: c5117bbc481aa87061b80c647575170a
+    steps:
+      - name: Send the sitemap's addresses
+        run: |
+          curl -fsS --retry 3 "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' > urls.txt
+          jq -Rn --arg host "$HOST" --arg key "$KEY" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: [inputs]}' urls.txt > body.json
+          cat body.json
+          curl -fsS --retry 3 -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json -w 'IndexNow answered %{http_code}\n'

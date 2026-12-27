@@ -54,3 +54,8 @@ export function formatShortDay(ymd: string, locale: string): string {
 
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-US", { day: "numeric", month: locale === "ar" ? "long" : "short" }).format(date);
 }
+
+/** A day with its year, from "2026-12-16": "16 ديسمبر 2026" / "16 December 2026". The same in every time zone. */
+export function formatDay(ymd: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-u-nu-latn-ca-gregory" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ymd}T00:00:00Z`));
+}

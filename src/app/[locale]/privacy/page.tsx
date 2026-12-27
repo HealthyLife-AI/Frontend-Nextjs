@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /**
  * The public privacy policy: the URL the patient app opens from its consent screen. The text is
  * the Markdown in content/legal/privacy.{ar,en}.md, rendered statically per locale; the "last
- * updated" date comes from PRIVACY_LAST_UPDATED (src/lib/legal/privacy.ts).
+ * updated" date comes from PRIVACY_LAST_UPDATED (src/lib/legal/versions.ts).
  */
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
