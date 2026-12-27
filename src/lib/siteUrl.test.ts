@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 
 import { OLD_DOMAIN_REDIRECT, PRIVATE_PAGE, publicPageMetadata, SITE_URL, siteUrl } from "./siteUrl.ts";
 import { patientWebUrl } from "./patient/install.ts";
@@ -30,6 +30,13 @@ test("the old address moves to the new one, except the calls of a tab that is st
   const path = new RegExp(`^${OLD_DOMAIN_REDIRECT.source.replace("/:path", "/")}$`);
   for (const moved of ["/", "/ar/patient/login", "/en/privacy", "/apiary"]) assert.ok(path.test(moved), moved);
   for (const kept of ["/api/auth/refresh", "/_next/static/a.js"]) assert.ok(!path.test(kept), kept);
+});
+
+test("Google's ownership file is served on the old address too, which its change of address needs", () => {
+  const proof = readdirSync(new URL("../../public/", import.meta.url)).filter((name) => /^google[0-9a-f]+\.html$/.test(name));
+  assert.equal(proof.length, 1);
+  const path = new RegExp(`^${OLD_DOMAIN_REDIRECT.source.replace("/:path", "/")}$`);
+  assert.ok(!path.test(`/${proof[0]}`), proof[0]);
 });
 
 test("a public page's title carries the brand once, and its shared link has a picture", () => {
