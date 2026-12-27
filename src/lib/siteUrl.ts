@@ -62,10 +62,11 @@ export const PRIVATE_PAGE = { robots: { index: false, follow: false } };
 /**
  * The first address, still in messages patients were sent. Only this exact host
  * moves, so preview deployments keep working. `/api` and `/_next` stay: a tab
- * left open on the old address would lose its session and its scripts.
+ * left open on the old address would lose its session and its scripts. Google's
+ * ownership file stays too: Search Console follows no redirect to another site.
  */
 export const OLD_DOMAIN_REDIRECT = {
-  source: "/:path((?!api/|_next/).*)",
+  source: "/:path((?!api/|_next/|google).*)",
   has: [{ type: "host" as const, value: "frontend-nextjs-phi-ten.vercel.app" }],
   destination: `${PRODUCTION}/:path`,
   permanent: true,

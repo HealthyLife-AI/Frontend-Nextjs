@@ -58,7 +58,9 @@ verified end to end below, not just asserted.
    The site's own address needs no variable: it is `https://healthylifecoach.app`
    unless `NEXT_PUBLIC_SITE_URL` says otherwise. The first address
    (`frontend-nextjs-phi-ten.vercel.app`) redirects to it with the path kept
-   (`src/lib/siteUrl.ts`), so keep it attached to the Vercel project.
+   (`src/lib/siteUrl.ts`), so keep it attached to the Vercel project: Google
+   moves its search results over through that redirect, and asks to keep it for
+   at least a year (until the end of 2027).
 4. Deploy. Vercel serves over HTTPS by default, so `secure: true` on the
    refresh-token cookie (`src/lib/auth/session.ts`, gated on
    `NODE_ENV === "production"`, which Vercel sets automatically) is
