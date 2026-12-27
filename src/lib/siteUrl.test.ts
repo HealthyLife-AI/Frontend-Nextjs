@@ -47,3 +47,14 @@ test("a private page stays out of search results", () => {
     assert.match(readFileSync(new URL(`../app/[locale]/${layout}`, import.meta.url), "utf8"), /metadata.*= PRIVATE_PAGE/, layout);
   }
 });
+
+test("a page can have a preview picture of its own", () => {
+  const page = publicPageMetadata("en", "/about", "About us", "Who we are", "about");
+  assert.equal(page.openGraph.images[0].url, "https://healthylifecoach.app/og/about-en.jpg");
+  for (const locale of ["ar", "en"]) assert.ok(statSync(new URL(`../../public/og/about-${locale}.jpg`, import.meta.url)).size < 300_000);
+});
+
+test("the key search engines ask for is served by the site, and is the one the workflow sends", () => {
+  const key = readFileSync(new URL("../../.github/workflows/indexnow.yml", import.meta.url), "utf8").match(/KEY: (\w+)/)?.[1];
+  assert.equal(readFileSync(new URL(`../../public/${key}.txt`, import.meta.url), "utf8"), key);
+});

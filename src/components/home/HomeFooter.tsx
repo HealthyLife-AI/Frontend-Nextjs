@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { GUIDES } from "@/lib/guides/guides";
+import { founderUrl, INSTAGRAM_URL } from "@/lib/structuredData";
 
 /**
  * Footer: five columns over an oversized, near-invisible wordmark
@@ -11,7 +12,6 @@ import { GUIDES } from "@/lib/guides/guides";
  * decoration), a gradient hairline on top, and the locale switcher in
  * the bottom bar.
  *
- * Not included on purpose: social icons (no accounts behind them yet).
  * The privacy policy links to /privacy and the terms to /terms. The year
  * is computed. Off the homepage, `home` is its address, for the section links.
  */
@@ -20,6 +20,7 @@ export async function HomeFooter({ home = "" }: { home?: string }) {
   const tCommon = await getTranslations("common");
   const tNav = await getTranslations("home.nav");
   const tGuides = await getTranslations("guides");
+  const locale = await getLocale();
   const year = new Date().getFullYear();
   const email = t("email");
 
@@ -61,6 +62,7 @@ export async function HomeFooter({ home = "" }: { home?: string }) {
           <div className="flex flex-col">
             <span className={heading}>{t("supportLinks")}</span>
             <div className="flex flex-col gap-2.5">
+              <Link href="/about" prefetch={false} className={link}>{t("about")}</Link>
               <Link href="/privacy" className={link}>{t("privacyPolicy")}</Link>
               <Link href="/terms" className={link}>{t("terms")}</Link>
               <Link href="/account-deletion" className={link}>{t("accountDeletion")}</Link>
@@ -79,13 +81,25 @@ export async function HomeFooter({ home = "" }: { home?: string }) {
                 <MapPin size={16} strokeWidth={1.75} className="text-mkt-teal-deep" />
                 <span>{t("location")}</span>
               </div>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className={link}>{t("instagram")}</a>
               <a href={`${home}#contact`} className={`${link} font-semibold text-mkt-teal-deep`}>{tNav("contact")}</a>
             </div>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-divider pt-6 text-center text-xs text-ink-muted md:flex-row md:text-start">
-          <span>{t("copyright", { year })}</span>
+          <span className="flex flex-col gap-x-4 gap-y-1 sm:flex-row">
+            <span>{t("copyright", { year })}</span>
+            <span>
+              {t.rich("founder", {
+                link: (name) => (
+                  <a href={founderUrl(locale)} target="_blank" rel="noopener" className="font-semibold transition-colors hover:text-mkt-teal-deep">
+                    {name}
+                  </a>
+                ),
+              })}
+            </span>
+          </span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="transition-colors hover:text-mkt-teal-deep">{t("privacyShort")}</Link>
             <span>{t("securityShort")}</span>

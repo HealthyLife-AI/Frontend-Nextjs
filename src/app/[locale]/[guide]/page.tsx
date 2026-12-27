@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) notFound();
   const t = await getTranslations({ locale, namespace: `guides.${guide.key}` });
 
-  return publicPageMetadata(locale, `/${slug}`, t("title"), t("metaDescription"));
+  return publicPageMetadata(locale, `/${slug}`, t(t.has("metaTitle") ? "metaTitle" : "title"), t("metaDescription"), slug);
 }
 
 /** The public guides: pages that answer what nutritionists and their clients search for. */

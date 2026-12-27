@@ -1,21 +1,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Locale } from "@/i18n/routing";
-import { TERMS_LAST_UPDATED } from "@/lib/legal/versions";
-
-/**
- * The date the published policy text was last changed. The one place to edit when the
- * policy is updated (together with the two files in content/legal/).
- */
-export const PRIVACY_LAST_UPDATED = "2026-12-16";
+import { formatDay } from "@/lib/format/date";
+import { PRIVACY_LAST_UPDATED, TERMS_LAST_UPDATED } from "@/lib/legal/versions";
 
 const FILES: Record<Locale, string> = { ar: "privacy.ar.md", en: "privacy.en.md" };
 
-const DATE_LOCALES: Record<Locale, string> = { ar: "ar-u-nu-latn-ca-gregory", en: "en-GB" };
-
 /** "29 أكتوبر 2026" / "29 October 2026". */
 export function formatPrivacyDate(locale: Locale): string {
-  return new Intl.DateTimeFormat(DATE_LOCALES[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${PRIVACY_LAST_UPDATED}T00:00:00Z`));
+  return formatDay(PRIVACY_LAST_UPDATED, locale);
 }
 
 /**
@@ -34,7 +27,7 @@ export { TERMS_LAST_UPDATED };
 
 /** "16 ديسمبر 2026" / "16 December 2026". */
 export function formatTermsDate(locale: Locale): string {
-  return new Intl.DateTimeFormat(DATE_LOCALES[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${TERMS_LAST_UPDATED}T00:00:00Z`));
+  return formatDay(TERMS_LAST_UPDATED, locale);
 }
 
 /** The terms of service as Markdown for a locale, read the same way as the policy. */

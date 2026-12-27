@@ -622,7 +622,7 @@
   "home": {
     "meta": {
       "title": "HealthyLife AI | Nutrition clinic & meal planning software in Arabic",
-      "description": "Arabic-first software for clinical nutritionists: manage clients and appointments, design meal plans with Arabic dishes, allergen and glycemic load warnings, and follow adherence between visits. Start free."
+      "description": "Arabic-first software for dietitians: manage clients and appointments, design meal plans with Arabic dishes, allergen and glycemic load warnings, and follow adherence between visits. Start free."
     },
     "nav": {
       "home": "Home",
@@ -992,6 +992,7 @@
       "wordmark": "HealthyLife",
       "quickLinks": "Product",
       "supportLinks": "Support & information",
+      "about": "About us",
       "contactTitle": "Contact us",
       "privacyPolicy": "Privacy & data security policy",
       "terms": "Terms & conditions",
@@ -999,7 +1000,9 @@
       "supportTechnical": "Technical support",
       "email": "info@healthylifecoach.app",
       "location": "Palestine",
+      "instagram": "Instagram",
       "copyright": "© {year} HealthyLife AI. All rights reserved.",
+      "founder": "Founded by <link>Abdalaziz Almufti</link>",
       "privacyShort": "Privacy",
       "securityShort": "Clinical security",
       "linkHowItWorks": "How the platform works",
@@ -2739,14 +2742,29 @@
       "home": "See how it works",
       "faqTitle": "Common questions",
       "relatedTitle": "Read next",
-      "ctaTitleCalories": "Are you a nutritionist? Plan with these dishes"
+      "ctaTitleCalories": "Are you a nutritionist? Plan with these dishes",
+      "updated": "Last updated: {date}",
+      "videoArabic": "Video in Arabic",
+      "openPdf": {
+        "ar": "Open the PDF in Arabic",
+        "en": "Open the PDF in English"
+      }
     },
     "clinic": {
       "link": "Nutrition clinic software",
-      "title": "Nutrition clinic software in Arabic and English",
-      "metaDescription": "Arabic-first software to run a nutrition clinic: client records, measurements, appointments, meal plans and follow-up between visits in one place. Free for up to 5 active clients.",
-      "intro": "HealthyLife brings what a nutritionist needs into one place: the client's record and measurements, appointments, meal plan, and follow-up between visits, instead of splitting them across Excel, paper and WhatsApp chats.",
+      "title": "Nutrition clinic software for dietitians, in Arabic and English",
+      "metaTitle": "Nutrition clinic software for dietitians in Arabic",
+      "metaDescription": "Arabic-first software for dietitians and nutrition clinics: client records, measurements, appointments, meal plans and follow-up between visits. Free for up to 5 active clients.",
+      "intro": "HealthyLife brings what a dietitian or nutritionist needs into one place: the client's record and measurements, appointments, meal plan, and follow-up between visits, instead of splitting them across Excel, paper and WhatsApp chats.",
+      "video": {
+        "title": "Following up clients between visits",
+        "body": "Who needs you today, a message ready in the client's name, and each client's progress before their session."
+      },
       "sections": [
+        {
+          "title": "Where does a nutritionist's time go?",
+          "body": "Before writing the software, we asked four practising nutritionists about their day. All of them named the same two things: designing plans by hand, and following up every client daily. HealthyLife is built around both."
+        },
         {
           "title": "One record per client",
           "body": "Everything you need before a session on one page, kept apart from any other nutritionist's clients.",
@@ -2769,7 +2787,11 @@
             "Who went over their calorie target for several days, with thresholds you set per client",
             "Who is late with their measurements",
             "A weekly summary written by AI from the client's own logs, to read before the session"
-          ]
+          ],
+          "picture": {
+            "alt": "The alerts page in HealthyLife, in Arabic: clients who haven't logged meals for 3 days, and one who reached a weight milestone",
+            "caption": "The alerts page: who stopped logging, who went over their target, and who reached a milestone. Example names."
+          }
         },
         {
           "title": "What the client sees",
@@ -2778,12 +2800,32 @@
         {
           "title": "How do you move from Excel?",
           "body": "Don't move everything at once. Start with new clients, or those who need closer follow-up, and keep your old files as they are until you're sure the software fits the way you work."
+        },
+        {
+          "title": "What to ask before you choose clinic software",
+          "body": "Questions that help with any software, ours included:",
+          "items": [
+            "Does its library have dishes your clients eat, or a translated foreign list?",
+            "Does it warn you about a client's allergies and conditions as you build the plan, or do you catch the conflict yourself?",
+            "How will you know the client followed the plan after receiving it?",
+            "Who sees your clients' data, and can a client delete their account?",
+            "Does the AI change anything without your approval?",
+            "Can you try it with real clients before you pay?"
+          ]
         }
       ],
       "faq": [
         {
           "q": "How much does it cost?",
           "a": "It's free for a nutritionist following up to 5 active clients, and always free for clients. Prices for more clients are shown before you choose a plan, and nothing is charged without your agreement."
+        },
+        {
+          "q": "Is Excel enough to run a nutrition clinic?",
+          "a": "It's enough at the start, with a few clients. It gets tiring when you want to know every day who stopped following their plan, or when you check allergies and calories by hand in every plan. Start with your new clients in the software and keep your old files as they are."
+        },
+        {
+          "q": "Does it work on a phone?",
+          "a": "Yes, in the browser on a phone or a computer, with nothing to install. Clients also open their plan from a link in their browser."
         },
         {
           "q": "Who can see my clients' data?",
@@ -2797,9 +2839,14 @@
     },
     "mealPlans": {
       "link": "Meal planning software",
-      "title": "Meal planning software for nutritionists",
+      "title": "Arabic meal planning software for dietitians and nutritionists",
+      "metaTitle": "Arabic meal planning software for dietitians",
       "metaDescription": "Design client meal plans with Arabic dishes and flexible alternatives. Calories and macros are calculated, with allergen, glycemic load and sodium warnings. Print or save as PDF.",
       "intro": "Design a complete meal plan, alternatives included, from dishes your client actually eats. Calories, protein, carbs and fat are calculated as you build, and you're warned about anything that conflicts with their record. The decision stays yours.",
+      "video": {
+        "title": "Designing a meal plan in HealthyLife",
+        "body": "A draft from Arabic dishes, which you review, swap and then approve."
+      },
       "sections": [
         {
           "title": "Steps to design a meal plan",
@@ -2810,7 +2857,11 @@
             "Add alternatives to each meal, so a missing food doesn't stop the plan.",
             "Review the warnings and adjust the amounts.",
             "Write your instructions, then activate the plan for the client, print it or save it as a PDF."
-          ]
+          ],
+          "picture": {
+            "alt": "The meal plan builder in HealthyLife, in Arabic: breakfast with alternatives, and a daily summary of 2,011 of 2,349 calories",
+            "caption": "The plan builder: every food has its alternatives, and calories and macros update with each change."
+          }
         },
         {
           "title": "How are the calories calculated?",
@@ -2840,6 +2891,10 @@
           "a": "Yes, such as kabsa, maqluba, mujaddara, musakhan and molokhia, next to everyday ingredients with Arabic names and foods from the USDA database. You can add your own foods."
         },
         {
+          "q": "Does it work for clients with diabetes or high blood pressure?",
+          "a": "Yes. Record the client's condition, and you're warned about foods with a high glycemic index or load for diabetes and insulin resistance, and about high-sodium foods for high blood pressure. The warning guides you; the decision is yours."
+        },
+        {
           "q": "Can I print the plan?",
           "a": "Yes, print it or save it as a PDF with your instructions for the client."
         },
@@ -2849,11 +2904,229 @@
         }
       ]
     },
+    "intake": {
+      "link": "Nutrition intake form",
+      "title": "Nutrition client intake form, ready to print",
+      "metaTitle": "Nutrition intake form template PDF, free to print",
+      "metaDescription": "A free nutrition client intake form for dietitians: a first-visit form and a follow-up sheet, in English and Arabic. Open the PDF and print it, with the reason for each field.",
+      "intro": "A first-visit form and a follow-up sheet, with what a dietitian or nutritionist needs before writing the plan. Print both and use them in your clinic, free and with no sign-up.",
+      "file": {
+        "title": "Two pages: first visit and follow-up",
+        "body": "Free for your clinic, with no sign-up."
+      },
+      "preview": "Form preview",
+      "form": {
+        "clinic": "Clinic",
+        "nutritionist": "Nutritionist",
+        "private": "Private health data: keep it locked away.",
+        "first": {
+          "title": "Client record: first visit",
+          "person": {
+            "title": "Basic details",
+            "fields": [
+              "Full name",
+              "Phone",
+              "Age",
+              "Gender",
+              "Visit date"
+            ]
+          },
+          "goal": {
+            "title": "Goal",
+            "choices": [
+              "Lose weight",
+              "Gain weight",
+              "Build muscle",
+              "Keep weight",
+              "Health and energy",
+              "A medical condition"
+            ],
+            "fields": [
+              "Target weight (kg)",
+              "Target date",
+              "Training days a week"
+            ]
+          },
+          "body": {
+            "title": "Measurements",
+            "fields": [
+              "Weight (kg)",
+              "Height (cm)",
+              "BMI",
+              "Waist (cm)",
+              "Body fat (%)",
+              "Muscle mass (kg)"
+            ]
+          },
+          "activity": {
+            "title": "Activity level",
+            "choices": [
+              "Sedentary",
+              "Light",
+              "Moderate",
+              "High",
+              "Very high"
+            ]
+          },
+          "conditions": {
+            "title": "Health conditions",
+            "choices": [
+              "Type 1 diabetes",
+              "Type 2 diabetes",
+              "Gestational diabetes",
+              "Prediabetes",
+              "Insulin resistance",
+              "High blood pressure",
+              "Kidney disease",
+              "Liver disease",
+              "Celiac disease"
+            ],
+            "other": "Other"
+          },
+          "medications": {
+            "title": "Medications and supplements",
+            "columns": [
+              "Name",
+              "Dose",
+              "Times a day",
+              "Before / with / after food"
+            ]
+          },
+          "allergies": {
+            "title": "Allergies and intolerances",
+            "hint": "Write next to each: A = allergy, I = intolerance, V = avoids it",
+            "choices": [
+              "Tree nuts",
+              "Peanuts",
+              "Milk and dairy",
+              "Eggs",
+              "Wheat and gluten",
+              "Sesame",
+              "Fish",
+              "Shellfish",
+              "Soy"
+            ],
+            "other": "Other"
+          },
+          "day": {
+            "title": "What do they eat on a normal day?",
+            "columns": [
+              "Meal",
+              "Time",
+              "Food, drinks and rough amounts"
+            ],
+            "meals": [
+              "Breakfast",
+              "Snack",
+              "Lunch",
+              "Snack",
+              "Dinner"
+            ]
+          },
+          "habits": {
+            "title": "Preferences and habits",
+            "fields": [
+              "Foods they like",
+              "Foods they dislike",
+              "Hours of sleep",
+              "Water a day"
+            ]
+          },
+          "plan": {
+            "title": "Plan decision",
+            "fields": [
+              "Approved calories",
+              "Protein (g)",
+              "Carbs (g)",
+              "Fat (g)"
+            ],
+            "notes": "Instructions for the client"
+          }
+        },
+        "followUp": {
+          "title": "Follow-up sheet",
+          "fields": [
+            "Full name",
+            "Approved calories",
+            "Weight at first visit"
+          ],
+          "columns": [
+            "Date",
+            "Weight",
+            "Waist",
+            "Adherence",
+            "What changed, and why?",
+            "Task until the next visit"
+          ]
+        }
+      },
+      "sections": [
+        {
+          "title": "Why is each field there?",
+          "body": "Each one is there because it changes something in the plan:",
+          "items": [
+            "Measurements and activity level: the plan's starting calories come from them",
+            "Health conditions: they decide what you watch for, such as glycemic load with diabetes and sodium with high blood pressure",
+            "Medications and their timing around food: so you can plan meals around them",
+            "A confirmed allergy, an intolerance and a food they avoid: three different things, so don't write them with the same word",
+            "Their normal day and what they like: so the plan starts from what they actually eat"
+          ]
+        },
+        {
+          "title": "How do you use it?",
+          "ordered": true,
+          "items": [
+            "Give the client the first page before the session, to fill in their details, medications and normal day.",
+            "Go through medications and allergies with them line by line, rather than relying on what they wrote.",
+            "Take the measurements yourself, the same way each visit, so the comparison holds.",
+            "Write the approved calories and instructions in the plan decision box.",
+            "Add a line to the follow-up sheet at each visit, with one clear task until the next."
+          ]
+        },
+        {
+          "title": "When is paper not enough?",
+          "body": "Paper is excellent inside the session, but it can't tell you what happens after it: who stopped following the plan, and who is late with their measurements. And as your clients grow, finding an old file takes longer than reading it."
+        },
+        {
+          "title": "The same record in HealthyLife",
+          "body": "The fields of this form are nearly the same as in the client's record on the platform. The difference is that they do something: calories are suggested from the measurements, every food is checked against allergies and conditions as you build the plan, and you're told when a client is late with their measurements."
+        }
+      ],
+      "video": {
+        "title": "Adding a client and filling in their record",
+        "body": "From a name and phone number to a full health record, then the client's sign-in details over WhatsApp."
+      },
+      "faq": [
+        {
+          "q": "Is the form free?",
+          "a": "Yes. Print it, copy it and use it in your clinic as you like, with no sign-up."
+        },
+        {
+          "q": "Is there an Arabic version?",
+          "a": "Yes, the same form is in English and in Arabic, each as its own PDF."
+        },
+        {
+          "q": "What should a nutrition client's record include?",
+          "a": "The goal, measurements, activity level, health conditions, medications, allergies, and what the client eats on a normal day. Then the plan decision, and a follow-up line for each visit."
+        },
+        {
+          "q": "Does it replace the medical record?",
+          "a": "No. It's a working file for the nutritionist, and it doesn't replace the medical record or a doctor's opinion."
+        }
+      ]
+    },
     "calories": {
       "link": "Calories in Arabic food",
       "title": "Calories in Arabic food: 58 dishes per 100 g",
-      "metaDescription": "How many calories are in kabsa, mansaf, maqluba, hummus or kunafa? Calories, protein, carbs and fat for 58 Arabic dishes per 100 g, and how to work out your portion.",
+      "metaTitle": "Calories in Arabic food: 58 dishes, with a PDF chart",
+      "metaDescription": "How many calories are in kabsa, mansaf, maqluba, koshari or kunafa? Calories, protein, carbs and fat for 58 Arabic dishes per 100 g, with a PDF chart to print.",
       "intro": "Calories, protein, carbs, fat and fibre in 58 Arabic dishes, per 100 g of the prepared dish. The values are estimates from published composition, and the same ones used in the HealthyLife library for nutritionists.",
+      "file": {
+        "title": "The whole table on two pages",
+        "body": "Print it for your clinic or send it to your clients.",
+        "per": "Values per 100 g of the prepared dish",
+        "note": "The values are estimates from published composition, and they change with the recipe. They help you estimate, and don't replace a plan from a nutritionist."
+      },
       "table": {
         "dish": "Dish",
         "kcal": "Calories",
@@ -2906,10 +3179,58 @@
           "a": "About 170 kcal per 100 g of chicken maqluba, so around 510 kcal in a 300 g plate."
         },
         {
+          "q": "How many calories are in musakhan?",
+          "a": "About 210 kcal per 100 g, so around 630 kcal in a 300 g portion."
+        },
+        {
+          "q": "How many calories are in koshari?",
+          "a": "About 150 kcal per 100 g, so around 525 kcal in a 350 g bowl."
+        },
+        {
+          "q": "How many calories are in molokhia?",
+          "a": "About 90 kcal per 100 g of molokhia with chicken, so around 225 kcal in a 250 g bowl, without the rice."
+        },
+        {
           "q": "How many calories are in kunafa?",
           "a": "About 330 kcal per 100 g, and more with extra syrup."
+        },
+        {
+          "q": "How many calories are in a date?",
+          "a": "About 277 kcal per 100 g, so around 19 kcal in a date that weighs 7 g without its stone."
         }
       ]
+    }
+  },
+  "about": {
+    "title": "About us",
+    "metaTitle": "About us: the idea and the team behind HealthyLife AI",
+    "metaDescription": "HealthyLife AI is an Arabic-first platform for dietitians and nutritionists, built in Palestine after interviews with practising nutritionists. The idea, the people, our promises.",
+    "intro": "HealthyLife AI is an Arabic-first web platform for dietitians and nutritionists: the client's record, a plan made of dishes they actually eat, and follow-up between visits.",
+    "story": {
+      "title": "Where did the idea come from?",
+      "body": "Before writing any code, we interviewed four practising nutritionists. All of them named the same two things that take their time: designing plans by hand, and following up every client daily. We built the platform around both. Nutritionists in Gaza and Yemen then tried it, and their feedback went into the product."
+    },
+    "team": {
+      "title": "Who is behind it?",
+      "body": "HealthyLife AI was founded and is led by <link>Abdalaziz Almufti</link>, a software developer from Gaza, with a small team of developers and designers. It started in Taqat's Code Map program, and Taqat chose it as one of its success stories."
+    },
+    "promises": {
+      "title": "What we promise",
+      "items": [
+        "The nutritionist decides: AI writes a draft, and nothing reaches the client before you approve it.",
+        "Your clients' data is yours alone: each nutritionist sees only their own clients, and a client can delete their account at any time.",
+        "No made-up numbers: we don't show ratings or testimonials that aren't real, and what AI writes about a client comes from their own logs.",
+        "Arabic from the start: right to left, with Arabic dishes, and English one tap away."
+      ]
+    },
+    "limits": {
+      "title": "What doesn't it do?",
+      "body": "HealthyLife is a working tool for nutritionists. It doesn't diagnose, prescribe treatment or replace a doctor."
+    },
+    "contact": {
+      "title": "Contact us",
+      "body": "Ask us anything before you start. Someone from the team will answer you.",
+      "instagram": "HealthyLife on Instagram"
     }
   }
 }

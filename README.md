@@ -142,6 +142,17 @@ a separate mirrored layout per direction. Add new locale strings to both
 `src/messages/ar.json` and `src/messages/en.json`; never hardcode
 user-facing text in a component.
 
+## Public pages
+
+What search engines may list is in one place, `PUBLIC_PAGES` (`src/lib/siteUrl.ts`),
+with the day each page last changed; the sitemap repeats those days, so change one
+when its page changes. The guides are in `src/lib/guides/guides.ts` and their texts
+under `guides` in the two message files.
+
+Two guides print as a sheet of their own, which is also a PDF in `public/files`:
+the calorie table and the intake form. The PDFs are made from the pages, so after
+changing either page run the site and `npm run guide-files`, and commit the files.
+
 ## What's next (Sprint 2)
 
 The dashboard shell is intentionally empty past its placeholder card —

@@ -1,5 +1,6 @@
 import { CirclePlay } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { VideoPlayer, videoLength } from "@/components/howItWorks/VideoPlayer";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { DIAGRAM, VIDEOS } from "@/lib/howItWorks/media";
 
@@ -48,17 +49,7 @@ export default function HowItWorksPage() {
           {VIDEOS.map((video) => (
             <figure key={video.id} className="overflow-hidden rounded-panel border border-border/70 bg-card shadow-panel">
               {video.src ? (
-                <video
-                  controls
-                  playsInline
-                  // Nothing but the cover is downloaded until she presses play.
-                  preload="none"
-                  poster={video.poster ?? undefined}
-                  className="aspect-video w-full bg-ink"
-                  aria-label={t(`videos.${video.id}`)}
-                >
-                  <source src={video.src} />
-                </video>
+                <VideoPlayer video={video} label={t(`videos.${video.id}`)} />
               ) : (
                 <div className="flex aspect-video flex-col items-center justify-center gap-2 bg-canvas text-ink-muted">
                   <CirclePlay size={28} strokeWidth={1.75} aria-hidden="true" />
@@ -69,7 +60,7 @@ export default function HowItWorksPage() {
                 <span className="text-sm font-semibold text-ink">{t(`videos.${video.id}`)}</span>
                 {video.src && (
                   <span className="shrink-0 text-xs leading-5 tabular-nums text-ink-muted" dir="ltr">
-                    {Math.floor(video.seconds / 60)}:{String(video.seconds % 60).padStart(2, "0")}
+                    {videoLength(video)}
                   </span>
                 )}
               </figcaption>
