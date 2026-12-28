@@ -58,7 +58,7 @@ export function ProfileCompletionBanner() {
       </div>
       <Link
         href="/dashboard/settings"
-        className="inline-flex h-10 shrink-0 items-center justify-center rounded-control bg-status-attention px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        className="inline-flex h-10 shrink-0 items-center justify-center rounded-control border border-status-attention/40 bg-card px-4 text-sm font-semibold text-status-attention-ink transition-colors hover:bg-status-attention-bg max-sm:ms-8 max-sm:self-start"
       >
         {t("action")}
       </Link>

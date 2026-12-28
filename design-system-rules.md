@@ -85,6 +85,26 @@ as from a desk. At the user's request, ahead of the Figma file:
 5. **Touch targets are 40px or more**; a small icon button gets the `tap`
    utility, which widens the hit area without moving the layout.
 
+**Home addendum, 2026-12-28.** At the user's request, ahead of the Figma file,
+the nutritionist's home page was redesigned and the admin list got its
+last-activity column:
+
+1. **Home has no banner.** The greeting sits on the canvas with one button
+   beside it. Then, in order: the day and what waits for an answer, the roster,
+   who is slipping and the latest alerts. A new card there is a `HomePanel`,
+   its number is the server's total, and it links to where it is acted on.
+2. **The day card is a picture with the same thing in words under it**
+   (`DaySky` is `aria-hidden`, `DayCard` says it). Hours are the clinic's; a
+   reader whose own clock differs is told so. One motion only: the sun climbs
+   to its place once as the page opens (`.animate-sunrise`), not under reduced
+   motion.
+3. **A whole made of parts is one `SplitBar`**, each part named under it with
+   its number and a dot of the same color. `empty` (an outline) is for people
+   who have not started. Amber fills use `--color-status-attention-fill`; amber
+   text keeps `text-status-attention-ink`.
+4. **The admin list shows a time, never what was done**: when a nutritionist
+   last used the platform, and nothing about their patients.
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,

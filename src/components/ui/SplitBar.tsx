@@ -1,4 +1,4 @@
-type Tone = "success" | "warning" | "danger" | "neutral";
+type Tone = "success" | "warning" | "danger" | "neutral" | "empty";
 
 /** The dot in front of a part's name wears the same color as its piece of the bar. */
 export const SPLIT_FILL: Record<Tone, string> = {
@@ -6,6 +6,7 @@ export const SPLIT_FILL: Record<Tone, string> = {
   warning: "bg-status-attention-fill",
   danger: "bg-status-late",
   neutral: "bg-ink-muted/30",
+  empty: "bg-canvas ring-1 ring-inset ring-ink-muted/40",
 };
 
 export type SplitPart = { key: string; value: number; tone: Tone };

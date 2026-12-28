@@ -324,25 +324,50 @@
     }
   },
   "dashboardHome": {
-    "greeting": "Welcome back, {name}",
-    "subtitle": "Who needs your attention today",
-    "needsAttentionTitle": "Needs attention",
-    "needsAttentionEmpty": "No one needs attention right now.",
-    "alertsTitle": "Recent alerts",
-    "alertsEmpty": "No unread alerts.",
+    "hello": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "new": "Welcome"
+    },
+    "summary": "{attentionCount, plural, one {{attention} patient needs} other {{attention} patients need}} your follow-up and {alertsCount, plural, one {{alerts} unread alert is} other {{alerts} unread alerts are}} waiting.",
+    "allClear": "All is well: no unread alerts, and no patient is declining or has stopped logging.",
+    "introNew": "Add your first patient and design their plan, then send them the sign-in details. Follow-up starts when they log their first meal.",
+    "addPatient": "Add patient",
+    "addShort": "Patient",
     "viewAll": "View all",
-    "heroEyebrow": "Clinic follow-up board",
-    "heroSummary": "{attentionCount, plural, one {{attention} client needs} other {{attention} clients need}} your follow-up and {alertsCount, plural, one {{alerts} unread alert is} other {{alerts} unread alerts are}} waiting.",
-    "heroAllClear": "No unread alerts, and no client is declining or has stopped logging today.",
-    "actionAddPatient": "Add client",
-    "actionAlerts": "Review alerts",
-    "activeLabel": "Active clients",
-    "adherenceLabel": "Stable share",
-    "appointmentsToday": "Appointments today",
-    "pendingProposals": "Changes awaiting approval",
-    "greetingNew": "Welcome, {name}",
-    "heroNew": "Add your first patient and design their plan, then send them the sign-in details. Follow-up starts when they log their first meal.",
-    "actionAddFirst": "Add your first patient"
+    "loadFailed": "Some information could not be loaded, so the numbers may be out of date.",
+    "retry": "Try again",
+    "day": {
+      "title": "Your day",
+      "all": "All appointments",
+      "count": "{count, plural, one {1 appointment} other {{number} appointments}}",
+      "none": "No appointments today.",
+      "over": "Today's appointments are over.",
+      "now": "Now",
+      "in": "{count, plural, other {In {minutes} min}}"
+    },
+    "waiting": {
+      "title": "Waiting for you",
+      "requests": "Patient requests",
+      "proposals": "Changes to approve",
+      "alerts": "Unread alerts"
+    },
+    "roster": {
+      "title": "Your patients",
+      "all": "All patients",
+      "notLogged": "{count, plural, =0 {Every activated patient has logged today.} one {1 patient has not logged today.} other {{number} patients have not logged today.}}"
+    },
+    "attention": {
+      "title": "Need your attention",
+      "empty": "No one needs attention right now.",
+      "lastLog": "Last log {ago}",
+      "noLog": "No log yet"
+    },
+    "alerts": {
+      "title": "Latest alerts",
+      "empty": "No unread alerts."
+    }
   },
   "progress": {
     "markers": {

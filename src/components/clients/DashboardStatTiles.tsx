@@ -6,11 +6,8 @@ import { StatTile } from "./StatTile";
 import type { DashboardOverview } from "@/lib/clients/types";
 
 /**
- * The five overview tiles, shared by the Home overview and the Patients
- * roster — extracted so the two screens can't drift into two different
- * tile sets for the same numbers. Deliberately used on both: Home asks
- * "who needs me today" and Patients is the full roster, but the
- * headline counts are the same counts either way.
+ * The five overview tiles above the Patients roster. Home shows the same
+ * numbers, from the same answer, as one bar (`RosterCard`).
  *
  * `overview` is null while it loads: the tiles keep their place, so the
  * page below them does not jump when the numbers arrive.

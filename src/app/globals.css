@@ -750,6 +750,31 @@ html[dir="rtl"] .mkt-grow {
 }
 
 /*
+ * The sun of the home page's day card (`DaySky`) climbs its path to where it is
+ * now, once, as the page opens. Registered, so that it can be animated; a
+ * browser that cannot shows the sun in place.
+ */
+@property --sun {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes sunrise {
+  from { --sun: 0; }
+}
+
+.animate-sunrise {
+  animation: sunrise 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sunrise {
+    animation: none;
+  }
+}
+
+/*
  * Item F: printing a meal plan (the print view calls window.print();
  * "Save as PDF" is the browser's own). A4 portrait with a margin box
  * that leaves room for the page number; direction and font come from

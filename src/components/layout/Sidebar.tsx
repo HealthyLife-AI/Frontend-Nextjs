@@ -125,7 +125,7 @@ export function Sidebar({
         </div>
 
         <div className="relative flex flex-1 flex-col gap-2 overflow-y-auto px-4">
-          <span className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-ink-muted/70">
+          <span className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
             {user?.role === "admin" ? t("adminMenu") : t("menu")}
           </span>
 
@@ -189,7 +189,7 @@ export function Sidebar({
 
         {user && (
           <div className="relative p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <span className="mb-2 block px-3 text-[11px] font-bold uppercase tracking-wider text-ink-muted/70">
+            <span className="mb-2 block px-3 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
               {t("account")}
             </span>
             <div className="flex items-center gap-3 rounded-panel border border-border/70 bg-gradient-to-br from-card to-mkt-mint-bg p-3">
