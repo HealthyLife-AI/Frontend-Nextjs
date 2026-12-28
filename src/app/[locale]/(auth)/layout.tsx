@@ -46,7 +46,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
                 <div className="w-full max-w-[400px]">{children}</div>
               </div>
 
-              <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-ink-muted/80">
+              <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-xs text-ink-muted">
                 <span>© {new Date().getFullYear()} {t("brandFull")}</span>
                 <Link href="/privacy" className="font-semibold text-mkt-teal-deep hover:text-primary">
                   {tLegal("privacyPolicy")}

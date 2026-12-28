@@ -54,6 +54,9 @@ export type Client = {
   archived_at: string | null;
   adherence_status: AdherenceStatus;
   last_logged_at: string | null;
+  /** When they last used the app or its website, right to about 15 minutes, and what that says. Absent from an older API. */
+  last_active_at?: string | null;
+  activity?: "active" | "away" | "stopped" | "none";
   created_at: string;
   /** Present on `GET /clients/{id}` only. */
   consent?: ClientConsent;

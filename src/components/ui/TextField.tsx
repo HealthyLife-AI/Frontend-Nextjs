@@ -1,6 +1,16 @@
 "use client";
 
-import { InputHTMLAttributes, forwardRef, useId, useState } from "react";
+import {
+  ChangeEvent,
+  InputHTMLAttributes,
+  forwardRef,
+  useEffectEvent,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -25,6 +35,19 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const hintId = `${fieldId}-hint`;
     const [revealed, setRevealed] = useState(false);
 
+    const input = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => input.current as HTMLInputElement);
+
+    // Text typed, or filled in by the browser, before the page's scripts were there: the form hears of it now.
+    // Without this it counts as empty, and the next keystroke in the form wipes it off the screen.
+    const passOnEarlyText = useEffectEvent(() => {
+      const field = input.current;
+      if (field?.value && props.value !== undefined && field.value !== String(props.value)) {
+        props.onChange?.({ target: field, currentTarget: field } as ChangeEvent<HTMLInputElement>);
+      }
+    });
+    useLayoutEffect(() => passOnEarlyText(), []);
+
     const isPassword = type === "password";
     const resolvedType = isPassword && revealed ? "text" : type;
 
@@ -40,7 +63,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         {/* The box follows the input's own direction, so the show/hide button sits on the side the padding is. */}
         <div className="relative" dir={props.dir}>
           <input
-            ref={ref}
+            ref={input}
             id={fieldId}
             type={resolvedType}
             aria-invalid={Boolean(error)}
