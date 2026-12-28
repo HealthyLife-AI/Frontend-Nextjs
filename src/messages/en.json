@@ -2238,9 +2238,16 @@
       "low": "Low"
     }
   },
+  "connection": {
+    "title": "We can't reach the server",
+    "body": "You're still signed in, so there's no need to sign in again. We keep trying, and the page will open as soon as the server answers.",
+    "retry": "Try again now",
+    "callFailed": "We couldn't reach the server. Try again in a moment."
+  },
   "rateLimit": {
     "retrying": "Too many requests right now. Retrying in a moment…",
     "failed": "Some data on this page didn't load because of too many requests, so an empty list here may be wrong.",
+    "unreachable": "We couldn't reach the server while loading this page, so an empty list here may be wrong.",
     "reload": "Reload"
   },
   "timezones": {

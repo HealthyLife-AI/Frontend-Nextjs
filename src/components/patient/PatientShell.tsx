@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { ServerUnreachable } from "@/components/auth/ServerUnreachable";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { getConsent } from "@/lib/patient/api";
 import { patientCache } from "@/lib/patient/cache";
@@ -16,17 +17,19 @@ const FOCUSED = ["/patient/meals/", "/patient/log", "/patient/checkin", "/patien
 
 /**
  * Around every signed-in page: the session check (the proxy already turns
- * away a visitor with no cookie; this covers an expired one), the privacy
+ * away a visitor with no cookie; this covers an expired one, and a server
+ * that cannot say whose cookie it is just now), the privacy
  * consent (BR-17, asked once for all pages) and the tab bar.
  */
 export function PatientShell({ children }: { children: ReactNode }) {
-  const { status } = usePatientAuth();
+  const { status, reconnect } = usePatientAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (status === "unauthenticated") router.replace("/patient/login");
   }, [status, router]);
 
+  if (status === "unreachable") return <ServerUnreachable reconnect={reconnect} />;
   if (status !== "authenticated") return <PatientSkeleton hero />;
 
   return (
