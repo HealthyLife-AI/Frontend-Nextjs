@@ -16,8 +16,16 @@ export const isRefusal = (status: number) => status === 401 || status === 422;
 /** Short: the API may have swapped the token and its answer got lost, and it takes the old one for only 30 more seconds (`refresh_grace_seconds`). */
 const WAITS = [1000, 3000];
 
-/** Asks for a new access token, and twice more when the server stumbles. `ask` has its own patience with a throttle (FE-16). */
-export async function renew(ask: () => Promise<Response>, sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))): Promise<Renewal> {
+/** A server that takes this long to fail is not asked again here: a page is waiting. */
+const PATIENCE = 10_000;
+
+/** Asks for a new access token, and twice more when the server stumbles. `ask` waits out a throttle itself (FE-16). */
+export async function renew(
+  ask: () => Promise<Response>,
+  sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms)),
+  now = Date.now
+): Promise<Renewal> {
+  const started = now();
   for (let tries = 0; ; tries++) {
     const res = await ask().catch(() => null);
     if (res && isRefusal(res.status)) return { kind: "refused" };
@@ -25,7 +33,7 @@ export async function renew(ask: () => Promise<Response>, sleep = (ms: number) =
     const data = res?.ok ? await res.json().catch(() => null) : null;
     if (data?.access_token) return { kind: "renewed", accessToken: data.access_token, user: data.user ?? null };
 
-    if (res?.status === 429 || tries === WAITS.length) return { kind: "unreachable" };
+    if (res?.status === 429 || tries === WAITS.length || now() - started > PATIENCE) return { kind: "unreachable" };
     await sleep(WAITS[tries]);
   }
 }

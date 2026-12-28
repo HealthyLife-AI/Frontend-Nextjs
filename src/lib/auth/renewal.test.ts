@@ -99,6 +99,18 @@ test("errors to the end are not a refusal", async () => {
   assert.equal(a.calls(), 3);
 });
 
+test("a server that takes long to fail is not asked again while a page is waiting", async () => {
+  let clock = 0;
+  let calls = 0;
+  const hangs = async () => {
+    calls++;
+    clock += 10_050;
+    throw new TypeError("Failed to fetch");
+  };
+  assert.deepEqual(await renew(hangs, async () => {}, () => clock), { kind: "unreachable" });
+  assert.equal(calls, 1);
+});
+
 test("a throttle that outlasted its own retries is not a refusal, and is not pressed further", async () => {
   const a = asking([429]);
   assert.deepEqual(await a.answer(), { kind: "unreachable" });
