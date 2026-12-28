@@ -110,7 +110,7 @@ own route handlers under `src/app/api/auth/*`, which proxy to Laravel
 | Route | What it does |
 |---|---|
 | `POST /api/auth/register`, `/login` | Proxies to Laravel, then sets the returned refresh token as an **HttpOnly** cookie (`hl_refresh`, see `src/lib/auth/session.ts`) and returns only `{ user, access_token, expires_in }` to the browser. |
-| `POST /api/auth/refresh` | Reads the HttpOnly cookie, calls Laravel's rotating refresh endpoint, sets the new cookie, returns a new access token. |
+| `POST /api/auth/refresh` | Reads the HttpOnly cookie, calls Laravel's rotating refresh endpoint, sets the new cookie, returns a new access token. Clears the cookie only when Laravel refuses the token; an error or no answer leaves the session alone. |
 | `POST /api/auth/logout` | Revokes the session's refresh token and clears the cookie. |
 | `GET /api/auth/me` | Passthrough to Laravel using whatever `Authorization: Bearer` header the client sends. |
 
@@ -127,7 +127,8 @@ isn't security" principle:
    straight to `/login` — a fast, cheap gate.
 2. `AppShell` redirects client-side if the silent refresh above resolves to
    `unauthenticated` (covers an expired/revoked cookie the gate above can't
-   detect without calling the API).
+   detect without calling the API). When the API cannot be reached the status
+   is `unreachable` instead: the page says so and opens once it is back.
 
 Neither layer is the real security boundary — that's the Laravel API's JWT
 middleware and per-nutritionist data-isolation scope, enforced on every
