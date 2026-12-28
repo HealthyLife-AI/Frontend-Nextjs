@@ -33,6 +33,10 @@ export type AdminOverview = {
   consent: ConsentConfiguration;
 };
 
+/** How recently a nutritionist used the dashboard; the server decides, with the limits in `activity_days`. */
+export const NUTRITIONIST_ACTIVITIES = ["active", "away", "stopped", "none"] as const;
+export type NutritionistActivity = (typeof NUTRITIONIST_ACTIVITIES)[number];
+
 export type AdminNutritionist = {
   id: number;
   name: string;
@@ -43,6 +47,9 @@ export type AdminNutritionist = {
   country: string;
   clients_count: number;
   active_clients_count: number;
+  /** When they last used the dashboard, right to about 15 minutes; null with no session on record. Absent from an older API. */
+  last_active_at?: string | null;
+  activity?: NutritionistActivity;
   /** A fake account made by `demo:seed`: shown with a badge, left out of the totals. */
   is_demo: boolean;
   created_at: string | null;
@@ -53,7 +60,16 @@ export type AdminNutritionistPage = {
   countries: Record<string, string>;
   data: AdminNutritionist[];
   /** `total` counts real nutritionists only; `demo_count` is how many demo accounts the list also shows. */
-  meta: { current_page: number; last_page: number; total: number; demo_count: number; per_page: number };
+  meta: {
+    current_page: number;
+    last_page: number;
+    total: number;
+    demo_count: number;
+    per_page: number;
+    /** How many are in each activity, of everyone the search finds (demo accounts left out). Absent from an older API. */
+    activity?: Record<NutritionistActivity, number>;
+    activity_days?: { active: number; away: number };
+  };
 };
 
 export type FoodSource = "usda" | "admin" | "nutritionist";
@@ -65,9 +81,10 @@ export function getAdminOverview(fetcher: Fetcher) {
   return fetcher("/admin/overview").then((res) => parseJson<AdminOverview>(res));
 }
 
-export function listAdminNutritionists(fetcher: Fetcher, params: { q?: string; page?: number }) {
+export function listAdminNutritionists(fetcher: Fetcher, params: { q?: string; activity?: NutritionistActivity | null; page?: number }) {
   const query = new URLSearchParams();
   if (params.q) query.set("q", params.q);
+  if (params.activity) query.set("activity", params.activity);
   if (params.page && params.page > 1) query.set("page", String(params.page));
   const qs = query.toString();
   return fetcher(`/admin/nutritionists${qs ? `?${qs}` : ""}`).then((res) => parseJson<AdminNutritionistPage>(res));

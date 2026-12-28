@@ -1300,9 +1300,8 @@
     "filterAllSources": "All sources",
     "searchPlaceholder": "Search by food name…",
     "nutritionistsTitle": "Nutritionists",
-    "nutritionistsSubtitle": "Every account registered on the platform and how many clients each has.",
+    "nutritionistsSubtitle": "Every account on the platform, and when each nutritionist last used the dashboard.",
     "colName": "Nutritionist",
-    "colClinic": "Clinic",
     "colClients": "Clients",
     "colActive": "Active",
     "demoBadge": "Demo / تجريبي",
@@ -1334,7 +1333,19 @@
     "approveMissingBody": "This food is still missing the following. You can approve it now and fill them in later:",
     "approveAnyway": "Approve",
     "colCountry": "Country",
-    "countryFailed": "Could not save the country. Try again."
+    "countryFailed": "Could not save the country. Try again.",
+    "colLastActive": "Last active",
+    "activeOfClients": "{count} active",
+    "nutritionistsNoMatch": "No one matches this choice.",
+    "activityFilter": "Show nutritionists by activity",
+    "activity": {
+      "all": "All",
+      "active": "Active",
+      "away": "Away",
+      "stopped": "Stopped",
+      "none": "No sign-in"
+    },
+    "activityHint": "Active: used the dashboard in the last {activeCount, plural, one {day} other {{active} days}}. Away: longer than that. Stopped: more than {awayCount, plural, one {a day} other {{away} days}}. Nothing from patients' records is shown."
   },
   "aiUsage": {
     "title": "AI usage",

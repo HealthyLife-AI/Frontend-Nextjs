@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useRefreshWhileVisible } from "@/components/ui/useRefreshWhileVisible";
 import { getAdminOverview } from "@/lib/admin/api";
 
-/** How often the count refreshes on its own while the admin panel is open. */
+/** How often the count refreshes on its own while the admin panel is on screen. */
 const POLL_MS = 3 * 60 * 1000;
 
 type PendingFoods = {
@@ -33,19 +34,7 @@ export function PendingFoodsProvider({ children }: { children: React.ReactNode }
     });
   }, [authorizedFetch]);
 
-  useEffect(() => {
-    refresh();
-    const timer = setInterval(refresh, POLL_MS);
-    const onVisible = () => {
-      if (document.visibilityState === "visible") refresh();
-    };
-    document.addEventListener("visibilitychange", onVisible);
-
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [refresh]);
+  useRefreshWhileVisible(refresh, POLL_MS);
 
   return <PendingFoodsContext.Provider value={{ count, refresh }}>{children}</PendingFoodsContext.Provider>;
 }

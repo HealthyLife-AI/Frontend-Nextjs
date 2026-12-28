@@ -1300,9 +1300,8 @@
     "filterAllSources": "كل المصادر",
     "searchPlaceholder": "ابحث باسم الطعام…",
     "nutritionistsTitle": "أخصائيو التغذية",
-    "nutritionistsSubtitle": "كل الحسابات المسجّلة على المنصة وعدد مرضى كل منها.",
+    "nutritionistsSubtitle": "كل الحسابات المسجّلة على المنصة، ومتى استعمل كل أخصائي اللوحة آخر مرة.",
     "colName": "الأخصائي",
-    "colClinic": "العيادة",
     "colClients": "المرضى",
     "colActive": "النشطون",
     "demoBadge": "تجريبي / Demo",
@@ -1334,7 +1333,19 @@
     "approveMissingBody": "هذا الطعام ينقصه ما يلي. يمكنك الموافقة الآن وإكمالها لاحقًا:",
     "approveAnyway": "اعتماد",
     "colCountry": "البلد",
-    "countryFailed": "تعذّر حفظ البلد. حاول مجددًا."
+    "countryFailed": "تعذّر حفظ البلد. حاول مجددًا.",
+    "colLastActive": "آخر نشاط",
+    "activeOfClients": "النشطون: {count}",
+    "nutritionistsNoMatch": "لا أحد يطابق هذا الاختيار.",
+    "activityFilter": "عرض الأخصائيين حسب النشاط",
+    "activity": {
+      "all": "الكل",
+      "active": "نشط",
+      "away": "غائب",
+      "stopped": "متوقّف",
+      "none": "لا دخول مسجّل"
+    },
+    "activityHint": "نشط: استعمل اللوحة خلال آخر {activeCount, plural, one {يوم} two {يومين} few {{active} أيام} many {{active} يومًا} other {{active} يوم}}. غائب: أكثر من ذلك. متوقّف: أكثر من {awayCount, plural, one {يوم} two {يومين} few {{away} أيام} many {{away} يومًا} other {{away} يوم}}. لا يُعرض شيء من بيانات المرضى."
   },
   "aiUsage": {
     "title": "استهلاك الذكاء الاصطناعي",
