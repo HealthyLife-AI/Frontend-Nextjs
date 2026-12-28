@@ -23,6 +23,7 @@
     "adminOverview": "نظرة عامة",
     "adminFoods": "إدارة الأطعمة",
     "adminNutritionists": "أخصائيو التغذية",
+    "adminPatients": "نشاط المرضى",
     "adminAiUsage": "استهلاك الذكاء الاصطناعي",
     "adminMenu": "لوحة الإدارة",
     "pendingFoodsBadge": "{count, plural, one {طعام واحد بانتظار المراجعة} two {طعامان بانتظار المراجعة} few {# أطعمة بانتظار المراجعة} other {# طعامًا بانتظار المراجعة}}",
@@ -1303,7 +1304,7 @@
     "overviewSubtitle": "أرقام المنصة كاملة وطلبات الأطعمة التي تنتظر مراجعتك.",
     "statNutritionists": "أخصائيو التغذية",
     "statClients": "إجمالي المرضى",
-    "statActiveClients": "مرضى نشطون",
+    "statActiveClients": "مرضى مفعّلون",
     "statFoods": "أطعمة معتمدة",
     "statPending": "بانتظار المراجعة",
     "catalogBreakdown": "تركيبة قاعدة الأطعمة",
@@ -1330,7 +1331,7 @@
     "nutritionistsSubtitle": "كل الحسابات المسجّلة على المنصة، ومتى استعمل كل أخصائي اللوحة آخر مرة.",
     "colName": "الأخصائي",
     "colClients": "المرضى",
-    "colActive": "النشطون",
+    "colActive": "المفعّلون",
     "demoBadge": "تجريبي / Demo",
     "colJoined": "تاريخ التسجيل",
     "nutritionistsEmpty": "لا يوجد أخصائيون مسجّلون بعد.",
@@ -1362,8 +1363,8 @@
     "colCountry": "البلد",
     "countryFailed": "تعذّر حفظ البلد. حاول مجددًا.",
     "colLastActive": "آخر نشاط",
-    "activeOfClients": "النشطون: {count}",
-    "nutritionistsNoMatch": "لا أحد يطابق هذا الاختيار.",
+    "activeOfClients": "المفعّلون: {count}",
+    "activityNoMatch": "لا أحد يطابق هذا الاختيار.",
     "activityFilter": "عرض الأخصائيين حسب النشاط",
     "activity": {
       "all": "الكل",
@@ -1372,7 +1373,15 @@
       "stopped": "متوقّف",
       "none": "لا دخول مسجّل"
     },
-    "activityHint": "نشط: استعمل اللوحة خلال آخر {activeCount, plural, one {يوم} two {يومين} few {{active} أيام} many {{active} يومًا} other {{active} يوم}}. غائب: أكثر من ذلك. متوقّف: أكثر من {awayCount, plural, one {يوم} two {يومين} few {{away} أيام} many {{away} يومًا} other {{away} يوم}}. لا يُعرض شيء من بيانات المرضى."
+    "activityHint": "نشط: استعمل اللوحة خلال آخر {activeCount, plural, one {يوم} two {يومين} few {{active} أيام} many {{active} يومًا} other {{active} يوم}}. غائب: أكثر من ذلك. متوقّف: أكثر من {awayCount, plural, one {يوم} two {يومين} few {{away} أيام} many {{away} يومًا} other {{away} يوم}}. لا يُعرض شيء من بيانات المرضى.",
+    "patientsTitle": "نشاط المرضى",
+    "patientsSubtitle": "متى استعمل كل مريض التطبيق آخر مرة، برقم ملفه واسم أخصائيه.",
+    "patientsEmpty": "لا يوجد مرضى في المتابعة بعد.",
+    "patientsFilter": "عرض المرضى حسب النشاط",
+    "patientsHint": "نشط: استعمل التطبيق خلال آخر {activeCount, plural, one {يوم} two {يومين} few {{active} أيام} many {{active} يومًا} other {{active} يوم}}. غائب: أكثر من ذلك. متوقّف: أكثر من {awayCount, plural, one {يوم} two {يومين} few {{away} أيام} many {{away} يومًا} other {{away} يوم}}. من انتهت متابعته ليس هنا، ولا يُعرض اسم أي مريض ولا بياناته الصحية.",
+    "searchPatients": "ابحث برقم الملف أو اسم الأخصائي…",
+    "colFile": "رقم الملف",
+    "colAdded": "تاريخ الإضافة"
   },
   "aiUsage": {
     "title": "استهلاك الذكاء الاصطناعي",

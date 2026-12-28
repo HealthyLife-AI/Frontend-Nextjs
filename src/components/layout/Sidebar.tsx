@@ -13,7 +13,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 
 type NavItem = {
   href: string;
-  labelKey: "dashboard" | "patients" | "appointments" | "plans" | "foods" | "recipes" | "alerts" | "requests" | "posts" | "howItWorks" | "settings" | "adminOverview" | "adminFoods" | "adminNutritionists" | "adminAiUsage";
+  labelKey: "dashboard" | "patients" | "appointments" | "plans" | "foods" | "recipes" | "alerts" | "requests" | "posts" | "howItWorks" | "settings" | "adminOverview" | "adminFoods" | "adminNutritionists" | "adminPatients" | "adminAiUsage";
   icon: ComponentType<{ size?: number; strokeWidth?: number }>;
 };
 
@@ -36,6 +36,7 @@ const ADMIN_NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/admin", labelKey: "adminOverview", icon: LayoutGrid },
   { href: "/dashboard/admin/foods", labelKey: "adminFoods", icon: Apple },
   { href: "/dashboard/admin/nutritionists", labelKey: "adminNutritionists", icon: Stethoscope },
+  { href: "/dashboard/admin/patients", labelKey: "adminPatients", icon: Users },
   { href: "/dashboard/admin/ai-usage", labelKey: "adminAiUsage", icon: BrainCircuit },
 ];
 

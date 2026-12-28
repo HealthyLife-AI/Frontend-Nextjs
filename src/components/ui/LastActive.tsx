@@ -12,7 +12,7 @@ export type Activity = keyof typeof ACTIVITY_TONE;
 
 /**
  * «آخر نشاط», of a nutritionist (for the admin) or of a patient (for their
- * nutritionist): the state in a word, and how long ago. The exact time is in
+ * nutritionist, and by file number for the admin): the state in a word, and how long ago. The exact time is in
  * the tooltip. It never says what was done.
  */
 export function LastActive({ activity, at, align = "items-end md:items-start" }: { activity: Activity; at?: string | null; align?: string }) {

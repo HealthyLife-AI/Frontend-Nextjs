@@ -1,4 +1,4 @@
-import { type Fetcher, parseJson } from "@/lib/api";
+import { type ApiResult, type Fetcher, parseJson } from "@/lib/api";
 import type { CatalogFood, FoodInput, FoodPage, FoodStatus } from "@/lib/foods/api";
 
 /** What the 06:00 job (adherence refresh + alerts) did on its last run. */
@@ -33,9 +33,24 @@ export type AdminOverview = {
   consent: ConsentConfiguration;
 };
 
-/** How recently a nutritionist used the dashboard; the server decides, with the limits in `activity_days`. */
-export const NUTRITIONIST_ACTIVITIES = ["active", "away", "stopped", "none"] as const;
-export type NutritionistActivity = (typeof NUTRITIONIST_ACTIVITIES)[number];
+/** How recently a nutritionist or a patient used the platform; the server decides, with the limits in `activity_days`. */
+export const ACTIVITIES = ["active", "away", "stopped", "none"] as const;
+export type Activity = (typeof ACTIVITIES)[number];
+
+/** What both activity lists carry: one page of people, and for the filter how many of everyone found are in each state. */
+export type ActivityPage<Person> = {
+  data: Person[];
+  meta: {
+    current_page: number;
+    last_page: number;
+    total: number;
+    per_page: number;
+    /** Absent from an older API. */
+    activity?: Record<Activity, number>;
+    activity_days?: { active: number; away: number };
+  };
+};
+export type ActivityQuery = { q?: string; activity?: Activity | null; page?: number };
 
 export type AdminNutritionist = {
   id: number;
@@ -49,27 +64,29 @@ export type AdminNutritionist = {
   active_clients_count: number;
   /** When they last used the dashboard, right to about 15 minutes; null with no session on record. Absent from an older API. */
   last_active_at?: string | null;
-  activity?: NutritionistActivity;
+  activity?: Activity;
   /** A fake account made by `demo:seed`: shown with a badge, left out of the totals. */
   is_demo: boolean;
   created_at: string | null;
 };
 
-export type AdminNutritionistPage = {
+export type AdminNutritionistPage = ActivityPage<AdminNutritionist> & {
   /** The countries a nutritionist can be set to (code => Arabic name): one list, from the server. */
   countries: Record<string, string>;
-  data: AdminNutritionist[];
-  /** `total` counts real nutritionists only; `demo_count` is how many demo accounts the list also shows. */
-  meta: {
-    current_page: number;
-    last_page: number;
-    total: number;
-    demo_count: number;
-    per_page: number;
-    /** How many are in each activity, of everyone the search finds (demo accounts left out). Absent from an older API. */
-    activity?: Record<NutritionistActivity, number>;
-    activity_days?: { active: number; away: number };
-  };
+  /** `total` and the counts are of real nutritionists only; `demo_count` is how many demo accounts the list also shows. */
+  meta: { demo_count: number };
+};
+
+/** A patient as the admin sees them: a file number, never a name or anything from the file. */
+export type AdminPatient = {
+  id: number;
+  /** Unique for one nutritionist only, so it always stands with their name. */
+  code: string;
+  nutritionist: { id: number; name: string };
+  /** The last session, or a meal logged since; null when they never came. */
+  last_active_at: string | null;
+  activity: Activity;
+  created_at: string | null;
 };
 
 export type FoodSource = "usda" | "admin" | "nutritionist";
@@ -81,14 +98,19 @@ export function getAdminOverview(fetcher: Fetcher) {
   return fetcher("/admin/overview").then((res) => parseJson<AdminOverview>(res));
 }
 
-export function listAdminNutritionists(fetcher: Fetcher, params: { q?: string; activity?: NutritionistActivity | null; page?: number }) {
+function activityList<P>(path: string, fetcher: Fetcher, params: ActivityQuery): Promise<ApiResult<P>> {
   const query = new URLSearchParams();
   if (params.q) query.set("q", params.q);
   if (params.activity) query.set("activity", params.activity);
   if (params.page && params.page > 1) query.set("page", String(params.page));
   const qs = query.toString();
-  return fetcher(`/admin/nutritionists${qs ? `?${qs}` : ""}`).then((res) => parseJson<AdminNutritionistPage>(res));
+  return fetcher(`${path}${qs ? `?${qs}` : ""}`).then((res) => parseJson<P>(res));
 }
+
+export const listAdminNutritionists = (fetcher: Fetcher, params: ActivityQuery) => activityList<AdminNutritionistPage>("/admin/nutritionists", fetcher, params);
+
+/** Patients in follow-up; `q` finds a file number or a nutritionist's name. */
+export const listAdminPatients = (fetcher: Fetcher, params: ActivityQuery) => activityList<ActivityPage<AdminPatient>>("/admin/clients", fetcher, params);
 
 export function listAdminFoods(
   fetcher: Fetcher,
