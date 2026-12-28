@@ -1,12 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useAuth } from "./AuthProvider";
 import { AuthDivider } from "./AuthDivider";
 import { GOOGLE_ENABLED, GoogleButton } from "./GoogleButton";
+import { Form } from "@/components/ui/Form";
 import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
 
@@ -22,8 +23,7 @@ export function LoginForm() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
+  async function handleSubmit() {
     setSubmitting(true);
     setFormError(null);
 
@@ -59,7 +59,7 @@ export function LoginForm() {
         </>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+      <Form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField
           label={t("email")}
           type="email"
@@ -95,7 +95,7 @@ export function LoginForm() {
           {submitting ? t("submitting") : t("submit")}
           {!submitting && <ArrowUpRight size={17} strokeWidth={2.2} className="rtl:-scale-x-100" />}
         </Button>
-      </form>
+      </Form>
 
       <p className="text-center text-sm text-ink-muted">
         {t("noAccount")}{" "}

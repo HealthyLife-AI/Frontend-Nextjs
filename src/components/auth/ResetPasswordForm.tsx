@@ -1,11 +1,12 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, LinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { PasswordStrength } from "./PasswordStrength";
+import { Form } from "@/components/ui/Form";
 import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
 
@@ -45,8 +46,7 @@ export function ResetPasswordForm() {
     );
   }
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
+  async function handleSubmit() {
     setFormError(null);
     setFieldError(null);
 
@@ -99,7 +99,7 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+    <Form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <p className="rounded-field bg-canvas px-3.5 py-2.5 text-sm text-ink-muted">
         {t("for")} <span dir="ltr" className="font-semibold text-ink">{email}</span>
       </p>
@@ -146,6 +146,6 @@ export function ResetPasswordForm() {
           {tCommon("backToLogin")}
         </Link>
       </p>
-    </form>
+    </Form>
   );
 }

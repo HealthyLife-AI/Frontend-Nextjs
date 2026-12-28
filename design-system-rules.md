@@ -67,6 +67,10 @@ this.
 4. **Homepage motion is CSS**, with an observer to start it. Anything that
    draws on every frame (canvas, WebGL, smooth scrolling) loads after the
    page is idle and only for a mouse.
+5. **A page without a session is used before its scripts arrive** (6 s on weak
+   3G). Its form is `Form` (`components/ui/Form.tsx`), never a plain `<form>`:
+   the browser would send that one itself, with the password in the address.
+   `Form.test.ts` fails until it is. (2026-12-28)
 
 **Phone addendum, 2026-12-22.** The dashboard is used from a phone as much
 as from a desk. At the user's request, ahead of the Figma file:
@@ -203,7 +207,7 @@ values are, since the PRD doesn't specify its own scale for those.
 
 ```
 src/components/
-  ui/           # generic primitives: Button, Badge, Select, TextField, TagInput, PageHeader
+  ui/           # generic primitives: Button, Badge, Form, Select, TextField, TagInput, PageHeader
   layout/       # AppShell, Header, Sidebar, LocaleSwitcher
   auth/         # LoginForm, RegisterForm, AuthProvider, ActivateClientForm
   clients/      # AddClientForm, ClientStatusBadge, StatTile, DashboardStatTiles, ...
@@ -231,7 +235,8 @@ building a new component from a Figma frame, mirror this same
 comment-with-citation pattern — reference the PRD section or DESIGN.md
 rule the component implements.
 
-**No component test files exist yet.** Playwright is a devDependency (see
+**One component test file exists** (`ui/Form.test.ts`, on the HTML the server
+sends; there is no browser in `npm test`). Playwright is a devDependency (see
 README's "Verified" deploy section) but used ad hoc for manual flows, not
 as a checked-in test suite — don't assume `*.spec.ts` files exist to update.
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { Form } from "@/components/ui/Form";
 import { TextField } from "@/components/ui/TextField";
 import { Button } from "@/components/ui/Button";
 import { loginFailureKey } from "@/lib/patient/access";
@@ -22,8 +23,7 @@ export function PatientLoginForm() {
     if (status === "authenticated") router.replace("/patient");
   }, [status, router]);
 
-  async function handleSubmit(event: FormEvent) {
-    event.preventDefault();
+  async function handleSubmit() {
     setSubmitting(true);
     setError(null);
 
@@ -38,7 +38,7 @@ export function PatientLoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+    <Form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <TextField
         label={t("username")}
         name="username"
@@ -72,6 +72,6 @@ export function PatientLoginForm() {
         {t("submit")}
       </Button>
       <p className="text-center text-sm text-ink-muted">{t("help")}</p>
-    </form>
+    </Form>
   );
 }
