@@ -1,37 +1,60 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Search } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { Badge } from "@/components/ui/Badge";
+import { ActivityFilter } from "@/components/admin/ActivityFilter";
+import { NutritionistCard, NutritionistRow } from "@/components/admin/NutritionistRows";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { useRemembered } from "@/components/ui/useRemembered";
 import { Pager } from "@/components/foods/FoodTable";
-import { listAdminNutritionists, setNutritionistCountry, type AdminNutritionistPage } from "@/lib/admin/api";
+import { listAdminNutritionists, setNutritionistCountry, type AdminNutritionistPage, type NutritionistActivity } from "@/lib/admin/api";
+import { remembered } from "@/lib/remembered";
 
-/** Every nutritionist account on the platform, with client counts. */
+/**
+ * Every nutritionist account on the platform: who still uses the dashboard,
+ * who stopped, and how many patients each has. Counts and a time only; nothing
+ * here opens or names a patient.
+ */
 export default function AdminNutritionistsPage() {
   const t = useTranslations("admin");
-  const format = useFormatter();
+  const locale = useLocale();
   const { authorizedFetch } = useAuth();
 
   const [query, setQuery] = useState("");
+  const [term, setTerm] = useState("");
+  const [activity, setActivity] = useState<NutritionistActivity | null>(null);
   const [page, setPage] = useState(1);
-  const [data, setData] = useState<AdminNutritionistPage | null>(null);
+  const listKey = `admin:nutritionists:${JSON.stringify([term, activity, page])}`;
+  const [data, setData] = useRemembered<AdminNutritionistPage | null>(listKey, null);
+  // The list whose answer is on screen: the rows of another filter are never shown under this one.
+  const [answered, setAnswered] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [countryError, setCountryError] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
     const timer = setTimeout(() => {
-      listAdminNutritionists(authorizedFetch, { q: query.trim(), page }).then((r) => {
-        if (!cancelled && r.ok) setData(r.data);
-      });
+      setTerm(query.trim());
     }, 250);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  useEffect(() => {
+    let cancelled = false;
+    listAdminNutritionists(authorizedFetch, { q: term, activity, page }).then((r) => {
+      if (cancelled) return;
+      setFailed(!r.ok);
+      if (r.ok) {
+        setData(r.data);
+        setAnswered(listKey);
+      }
+    });
     return () => {
       cancelled = true;
-      clearTimeout(timer);
     };
-  }, [authorizedFetch, query, page]);
+  }, [authorizedFetch, term, activity, page, listKey, setData]);
 
   async function changeCountry(id: number, country: string) {
     setCountryError(false);
@@ -41,14 +64,29 @@ export default function AdminNutritionistsPage() {
     setData((d) => (d ? { ...d, data: d.data.map((n) => (n.id === id ? { ...n, country: r.data.country } : n)) } : d));
   }
 
+  const loading = data === null || (answered !== listKey && !remembered.has(listKey));
+  const rows = data?.data ?? [];
+
   return (
     <div className="flex flex-col gap-7">
       <PageHeader eyebrow={t("eyebrow")} title={t("nutritionistsTitle")} subtitle={t("nutritionistsSubtitle")} />
 
       <section className="overflow-hidden rounded-panel border border-border/70 bg-card shadow-panel">
-        <div className="border-b border-divider p-4">
+        <div className="flex flex-col gap-4 border-b border-divider p-4 sm:p-5">
+          {/* An API without the activity yet: the page stays what it was. */}
+          {(data === null || data.meta.activity) && (
+            <ActivityFilter
+              counts={data?.meta.activity ?? null}
+              days={data?.meta.activity_days ?? null}
+              value={activity}
+              onChange={(next) => {
+                setActivity(next);
+                setPage(1);
+              }}
+            />
+          )}
           <label className="relative flex items-center">
-            <Search size={18} className="pointer-events-none absolute start-4 text-ink-muted" />
+            <Search size={18} strokeWidth={1.75} className="pointer-events-none absolute start-4 text-ink-muted" aria-hidden="true" />
             <input
               type="search"
               value={query}
@@ -63,69 +101,42 @@ export default function AdminNutritionistsPage() {
         </div>
 
         {countryError && (
-          <p role="alert" className="mx-4 mt-3 rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+          <p role="alert" className="mx-4 mt-3 rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late-ink">
             {t("countryFailed")}
           </p>
         )}
 
-        {!data ? (
-          <p className="px-5 py-14 text-center text-sm text-ink-muted">…</p>
-        ) : data.data.length === 0 ? (
-          <p className="px-5 py-14 text-center text-sm text-ink-muted">{t("nutritionistsEmpty")}</p>
+        {failed ? (
+          <p role="alert" className="px-5 py-14 text-center text-sm text-status-late-ink">
+            {t("loadFailed")}
+          </p>
+        ) : loading ? (
+          <div className="p-4 sm:p-5">
+            <Skeleton rows={6} />
+          </div>
+        ) : rows.length === 0 ? (
+          <p className="px-5 py-14 text-center text-sm text-ink-muted">{t(activity || term ? "nutritionistsNoMatch" : "nutritionistsEmpty")}</p>
         ) : (
           <>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] text-sm">
+            <ul className="divide-y divide-divider md:hidden">
+              {rows.map((n) => (
+                <NutritionistCard key={n.id} nutritionist={n} countries={data.countries} locale={locale} onCountry={changeCountry} />
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
                     <th className="px-5 py-3.5 text-start">{t("colName")}</th>
-                    <th className="px-3 py-3.5 text-start">{t("colClinic")}</th>
+                    <th className="px-3 py-3.5 text-start">{t("colLastActive")}</th>
+                    <th className="px-3 py-3.5 text-start">{t("colClients")}</th>
                     <th className="px-3 py-3.5 text-start">{t("colCountry")}</th>
-                    <th className="px-3 py-3.5 text-end">{t("colClients")}</th>
-                    <th className="px-3 py-3.5 text-end">{t("colActive")}</th>
-                    <th className="px-5 py-3.5 text-end">{t("colJoined")}</th>
+                    <th className="px-5 py-3.5 text-start max-xl:hidden">{t("colJoined")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {data.data.map((n) => (
-                    <tr key={n.id} className="border-b border-divider last:border-0 hover:bg-mkt-mint-bg/40">
-                      <td className="px-5 py-3">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mkt-mint-bg to-mkt-sky/40 text-sm font-bold text-mkt-teal-deep ring-1 ring-mkt-mint-border/60">
-                            {n.name.replace(/^د\.\s*/, "").charAt(0)}
-                          </div>
-                          <div className="flex min-w-0 flex-col">
-                            <span className="flex min-w-0 items-center gap-2">
-                              <span className="truncate font-bold text-ink">{n.name}</span>
-                              {n.is_demo && <Badge tone="neutral">{t("demoBadge")}</Badge>}
-                            </span>
-                            <span className="truncate text-xs text-ink-muted" dir="ltr">
-                              {n.email}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-3 text-ink-muted">{n.clinic_name ?? "—"}</td>
-                      <td className="px-3 py-3">
-                        <select
-                          value={n.country}
-                          onChange={(e) => changeCountry(n.id, e.target.value)}
-                          aria-label={t("colCountry")}
-                          className="h-9 rounded-field border border-border bg-canvas px-2 text-xs text-ink outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"
-                        >
-                          {Object.entries(data.countries).map(([code, name]) => (
-                            <option key={code} value={code}>
-                              {code} · {name}
-                            </option>
-                          ))}
-                        </select>
-                      </td>
-                      <td className="px-3 py-3 text-end font-bold tabular-nums text-ink">{n.clients_count}</td>
-                      <td className="px-3 py-3 text-end tabular-nums text-status-on-track">{n.active_clients_count}</td>
-                      <td className="px-5 py-3 text-end text-ink-muted">
-                        {n.created_at ? format.dateTime(new Date(n.created_at), { dateStyle: "medium", numberingSystem: "latn" }) : "—"}
-                      </td>
-                    </tr>
+                  {rows.map((n) => (
+                    <NutritionistRow key={n.id} nutritionist={n} countries={data.countries} locale={locale} onCountry={changeCountry} />
                   ))}
                 </tbody>
               </table>

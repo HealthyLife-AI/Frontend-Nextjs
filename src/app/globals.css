@@ -31,6 +31,7 @@
   --color-status-on-track-bg: #e0f8f2;
   --color-status-attention: #b9770e;
   --color-status-attention-bg: #fbf1e0;
+  --color-status-attention-fill: #e0a02e; /* a piece of a bar next to red: the amber above is too close to it to tell apart */
   --color-status-late: #c0392b;
   --color-status-late-bg: #fbe6e4;
   /* Text on the tinted chips above (WCAG AA 4.5:1); the plain status colors stay for dots, icons and fills. */
@@ -130,6 +131,7 @@
   --color-status-on-track-bg: var(--color-status-on-track-bg);
   --color-status-attention: var(--color-status-attention);
   --color-status-attention-bg: var(--color-status-attention-bg);
+  --color-status-attention-fill: var(--color-status-attention-fill);
   --color-status-late: var(--color-status-late);
   --color-status-late-bg: var(--color-status-late-bg);
   --color-status-on-track-ink: var(--color-status-on-track-ink);
