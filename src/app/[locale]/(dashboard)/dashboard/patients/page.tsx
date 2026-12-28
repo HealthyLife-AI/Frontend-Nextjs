@@ -173,7 +173,7 @@ export default function PatientsPage() {
               }`}
             >
               {t(filter.labelKey)}
-              {filter.archived && !!overview?.archived && <span className="ms-1.5 tabular-nums opacity-80">({overview.archived})</span>}
+              {filter.archived && !!overview?.archived && <span className="ms-1.5 tabular-nums">({overview.archived})</span>}
             </button>
           ))}
         </div>
