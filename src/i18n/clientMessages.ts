@@ -9,8 +9,8 @@
 export const CLIENT_MESSAGES = {
   home: ["common", "nav", "home.nav", "home.hero.visual", "home.howItWorks", "home.faq", "home.footer", "home.patientApp.mockup"],
   legal: ["common", "nav"],
-  auth: ["common", "nav", "auth", "emailVerification"],
-  patient: ["common", "nav", "patient", "healthRecords"],
+  auth: ["common", "nav", "auth", "emailVerification", "connection"],
+  patient: ["common", "nav", "patient", "healthRecords", "connection"],
 } as const;
 
 /** The dashboard uses nearly everything, so it lists what it leaves out. */
