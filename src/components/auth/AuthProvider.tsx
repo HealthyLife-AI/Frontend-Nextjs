@@ -8,13 +8,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { AuthUser } from "@/lib/auth/types";
+import { renewSession, type Renewal } from "@/lib/auth/renewSession";
 import { singleFlight } from "@/lib/auth/singleFlight";
-import { withRateLimitRetry } from "@/lib/rateLimit";
+import { announce, withRateLimitRetry } from "@/lib/rateLimit";
 import { remembered } from "@/lib/remembered";
 
-type AuthStatus = "loading" | "authenticated" | "unauthenticated";
+/** `unreachable`: the server did not answer, so nobody knows who this is. The session was not refused. */
+type AuthStatus = "loading" | "authenticated" | "unauthenticated" | "unreachable";
 
 type AuthState = {
   user: AuthUser | null;
@@ -50,6 +52,8 @@ type AuthContextValue = AuthState & {
   /** "Continue with Google" — `accessToken` comes from Google Identity Services (GoogleButton). */
   loginWithGoogle: (accessToken: string, termsVersion?: string) => Promise<AuthActionResult>;
   logout: () => Promise<void>;
+  /** After `unreachable`: asks the server again whose session this is. */
+  retry: () => void;
   /**
    * Call Laravel's data API directly (clients, health profiles, foods,
    * dashboard — NOT the auth endpoints, which stay behind the BFF proxy
@@ -57,7 +61,8 @@ type AuthContextValue = AuthState & {
    * current access token; on a 401 (token just expired mid-session —
    * they're short-lived, 15 min by default) transparently refreshes once
    * and retries, so an active user is never forced to re-login just
-   * because they kept a tab open.
+   * because they kept a tab open. When the server cannot be asked for the
+   * new token, the call gets a 503 and the session stays as it is.
    */
   authorizedFetch: (path: string, init?: RequestInit) => Promise<Response>;
 };
@@ -74,17 +79,16 @@ const AuthContext = createContext<AuthContextValue | null>(null);
  */
 let session: { user: AuthUser; accessToken: string } | null = null;
 
-const refreshSession = singleFlight(async (): Promise<{ accessToken: string; user: AuthUser | null } | null> => {
-  try {
-    const res = await withRateLimitRetry(() => fetch("/api/auth/refresh", { method: "POST" }));
-    if (!res.ok) return null;
-    const { access_token: accessToken, user } = await res.json();
-    if (session) session = { ...session, accessToken };
-    return { accessToken, user: user ?? null };
-  } catch {
-    return null;
-  }
+const refreshSession = singleFlight(async () => {
+  const renewal = await renewSession(() => withRateLimitRetry(() => fetch("/api/auth/refresh", { method: "POST" })));
+  if (session && renewal.outcome === "renewed") session = { ...session, accessToken: renewal.accessToken };
+  return renewal;
 });
+
+/** For a call that never reached the API: the shape of the API's own refusals. */
+function jsonResponse(status: number, message: string): Response {
+  return new Response(JSON.stringify({ message }), { status, headers: { "Content-Type": "application/json" } });
+}
 
 async function parseError(res: Response): Promise<AuthActionError> {
   const data = await res.json().catch(() => null);
@@ -104,6 +108,11 @@ async function parseError(res: Response): Promise<AuthActionError> {
  * why), so this component's mount always starts from `status: "loading"`
  * and silently re-derives the session from the HttpOnly refresh cookie
  * via `/api/auth/refresh`, unless this tab already holds one (`session`).
+ *
+ * Only a refused token signs anyone out (lib/auth/renewSession). When the
+ * server did not answer, even after the retries, a page load ends in
+ * `unreachable` (AppShell says so and offers `retry`), and an open page keeps
+ * its session: the call that needed the token gets a 503.
  *
  * "This component's mount" happens more often than a hard page reload:
  * `[locale]/layout.tsx` (where this lives) remounts whenever the
@@ -164,6 +173,7 @@ async function parseError(res: Response): Promise<AuthActionError> {
  */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
+  const t = useTranslations("auth.unreachable");
   const [state, setState] = useState<AuthState>(() =>
     session ? { user: session.user, status: "authenticated" } : { user: null, status: "loading" }
   );
@@ -182,6 +192,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setState({ user: null, status: "unauthenticated" });
   }, []);
 
+  /** What a renewal says about who is signed in, on a page load and on `retry`. */
+  const applyRenewal = useCallback(
+    (renewal: Renewal) => {
+      if (renewal.outcome === "refused") clearSession();
+      else if (renewal.outcome === "renewed" && renewal.user) applySession(renewal.accessToken, renewal.user);
+      // The server did not answer, or could not say who this is. A sign-in that went through meanwhile stands.
+      else setState((current) => (current.status === "loading" ? { user: null, status: "unreachable" } : current));
+    },
+    [applySession, clearSession]
+  );
+
   useEffect(() => {
     // Second (or later) invocation of this same mount's effect: the
     // first one already owns the (only) real fetch chain below.
@@ -191,18 +212,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // The refresh answers with the user as well (see the route), so a
     // reload costs the browser one round trip before its data, not two.
-    refreshSession().then((fresh) => {
-      if (fresh?.user) applySession(fresh.accessToken, fresh.user);
-      else clearSession();
-    });
-  }, [applySession, clearSession]);
+    refreshSession().then(applyRenewal);
+  }, [applyRenewal]);
+
+  const retry = useCallback(() => {
+    setState({ user: null, status: "loading" });
+    refreshSession().then(applyRenewal);
+  }, [applyRenewal]);
 
   // Never changes while the page is open (the token is read when a call is
   // made), so a renewed token does not make every screen load again.
   const authorizedFetch = useCallback(
     async (path: string, init: RequestInit = {}): Promise<Response> => {
+      const isWrite = init.method !== undefined && init.method !== "GET";
       // A write can change any list: nothing shown before it is worth keeping.
-      if (init.method && init.method !== "GET") remembered.clear();
+      if (isWrite) remembered.clear();
 
       // FE-16: a 429 is retried after Retry-After (lib/rateLimit), never handed
       // to the page as if the list were empty.
@@ -227,23 +251,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // short-lived by design) — refresh once and retry. A call that was
       // answered late finds the token another one already renewed.
       const renewed = session?.accessToken;
-      const fresh = renewed && renewed !== used ? renewed : ((await refreshSession())?.accessToken ?? null);
+      if (renewed && renewed !== used) return doRequest(renewed);
 
-      if (!fresh) {
-        clearSession();
+      const renewal = await refreshSession();
+      if (renewal.outcome === "renewed") return doRequest(renewal.accessToken);
 
-        return (
-          response ??
-          new Response(JSON.stringify({ message: "Unauthenticated." }), {
-            status: 401,
-            headers: { "Content-Type": "application/json" },
-          })
-        );
+      // Nobody refused this person: they stay signed in, and the next call asks
+      // again. A form shows the message; a list that stays empty needs the banner.
+      if (renewal.outcome === "unreachable") {
+        if (!isWrite) announce("unreachable");
+        return jsonResponse(503, t("message"));
       }
 
-      return doRequest(fresh);
+      clearSession();
+
+      return response ?? jsonResponse(401, "Unauthenticated.");
     },
-    [clearSession, locale]
+    [clearSession, locale, t]
   );
 
   const login = useCallback(
@@ -306,7 +330,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [clearSession]);
 
   return (
-    <AuthContext.Provider value={{ ...state, login, register, loginWithGoogle, logout, authorizedFetch }}>
+    <AuthContext.Provider value={{ ...state, login, register, loginWithGoogle, logout, retry, authorizedFetch }}>
       {children}
     </AuthContext.Provider>
   );

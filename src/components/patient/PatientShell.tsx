@@ -16,17 +16,19 @@ const FOCUSED = ["/patient/meals/", "/patient/log", "/patient/checkin", "/patien
 
 /**
  * Around every signed-in page: the session check (the proxy already turns
- * away a visitor with no cookie; this covers an expired one), the privacy
- * consent (BR-17, asked once for all pages) and the tab bar.
+ * away a visitor with no cookie; this covers an expired one, and a server
+ * that did not answer), the privacy consent (BR-17, asked once for all pages)
+ * and the tab bar.
  */
 export function PatientShell({ children }: { children: ReactNode }) {
-  const { status } = usePatientAuth();
+  const { status, retry } = usePatientAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (status === "unauthenticated") router.replace("/patient/login");
   }, [status, router]);
 
+  if (status === "unreachable") return <PatientError error="unreachable" onRetry={retry} />;
   if (status !== "authenticated") return <PatientSkeleton hero />;
 
   return (

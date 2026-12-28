@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Sidebar } from "./Sidebar";
 import { AppShellSkeleton } from "./AppShellSkeleton";
+import { ServerUnreachable } from "./ServerUnreachable";
 import { Header } from "./Header";
 import { BottomNav, hasOwnBottomBar } from "./BottomNav";
 import { PendingFoodsProvider } from "@/components/admin/PendingFoodsProvider";
@@ -33,10 +34,11 @@ import { RateLimitBanner } from "./RateLimitBanner";
  * second half of that gate: it catches the case the cookie check can't
  * (a cookie that exists but the API rejects — expired, revoked, reused),
  * which only surfaces once AuthProvider's silent refresh resolves to
- * `unauthenticated` client-side.
+ * `unauthenticated` client-side. A refresh nobody answered (`unreachable`)
+ * is not that case: it offers to try again instead of the login page.
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user, status } = useAuth();
+  const { user, status, retry } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -56,6 +58,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (wrongArea) router.replace(isAdmin ? "/dashboard/admin" : "/dashboard");
   }, [wrongArea, isAdmin, router]);
+
+  if (status === "unreachable") return <ServerUnreachable onRetry={retry} />;
 
   if (status !== "authenticated" || wrongArea) {
     return <AppShellSkeleton />;

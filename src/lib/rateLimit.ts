@@ -9,7 +9,8 @@
  * No imports and no React, so it runs under `node --test` as it is.
  */
 
-export type ThrottleEvent = "retrying" | "recovered" | "failed";
+/** `unreachable` is not throttling: a call failed because the session could not be renewed (AuthProvider). */
+export type ThrottleEvent = "retrying" | "recovered" | "failed" | "unreachable";
 
 type Options = {
   retries?: number;
@@ -35,7 +36,7 @@ export function subscribeThrottle(listener: (event: ThrottleEvent) => void): () 
   return () => void listeners.delete(listener);
 }
 
-function announce(event: ThrottleEvent) {
+export function announce(event: ThrottleEvent) {
   for (const listener of listeners) listener(event);
 }
 

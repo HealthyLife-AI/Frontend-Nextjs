@@ -46,8 +46,8 @@ export function PatientSkeleton({ rows = 3, hero = false }: { rows?: number; her
   );
 }
 
-/** Why a screen could not load. No "try again" when trying again cannot help. */
-export function PatientError({ error, onRetry }: { error: QueryError; onRetry: () => void }) {
+/** Why a screen could not load, or the session not be checked (`unreachable`). No "try again" when trying again cannot help. */
+export function PatientError({ error, onRetry }: { error: QueryError | "unreachable"; onRetry: () => void }) {
   const t = useTranslations("patient.errors");
 
   return (

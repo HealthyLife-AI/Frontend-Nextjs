@@ -110,7 +110,7 @@ own route handlers under `src/app/api/auth/*`, which proxy to Laravel
 | Route | What it does |
 |---|---|
 | `POST /api/auth/register`, `/login` | Proxies to Laravel, then sets the returned refresh token as an **HttpOnly** cookie (`hl_refresh`, see `src/lib/auth/session.ts`) and returns only `{ user, access_token, expires_in }` to the browser. |
-| `POST /api/auth/refresh` | Reads the HttpOnly cookie, calls Laravel's rotating refresh endpoint, sets the new cookie, returns a new access token. |
+| `POST /api/auth/refresh` | Reads the HttpOnly cookie, calls Laravel's rotating refresh endpoint, sets the new cookie, returns a new access token. Clears the cookie only when the API refuses the token (401, 422): a 5xx or an API that cannot be reached keeps it and answers 503. |
 | `POST /api/auth/logout` | Revokes the session's refresh token and clears the cookie. |
 | `GET /api/auth/me` | Passthrough to Laravel using whatever `Authorization: Bearer` header the client sends. |
 
@@ -127,7 +127,14 @@ isn't security" principle:
    straight to `/login` — a fast, cheap gate.
 2. `AppShell` redirects client-side if the silent refresh above resolves to
    `unauthenticated` (covers an expired/revoked cookie the gate above can't
-   detect without calling the API).
+   detect without calling the API). When nobody answered the refresh, even
+   after two short retries, the session was not refused: it says the server
+   could not be reached and offers to try again.
+
+The patient web app has its own cookie, routes (`src/app/api/patient/auth/*`)
+and `PatientAuthProvider`, and renews its session the same way. What ends a
+session and when to ask again is decided in one place for both,
+`src/lib/auth/renewSession.ts`.
 
 Neither layer is the real security boundary — that's the Laravel API's JWT
 middleware and per-nutritionist data-isolation scope, enforced on every

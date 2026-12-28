@@ -129,6 +129,12 @@
       "emailTaken": "This email is already registered.",
       "tooMany": "Too many attempts. Please wait a minute and try again."
     },
+    "unreachable": {
+      "title": "Couldn't reach the server",
+      "body": "You're still signed in. Check your connection and try again in a moment.",
+      "retry": "Try again",
+      "message": "Couldn't reach the server. Try again."
+    },
     "validation": {
       "required": "This field is required",
       "email": "Enter a valid email address",
@@ -2241,6 +2247,7 @@
   "rateLimit": {
     "retrying": "Too many requests right now. Retrying in a moment…",
     "failed": "Some data on this page didn't load because of too many requests, so an empty list here may be wrong.",
+    "unreachable": "Some data on this page didn't load because the server couldn't be reached, so an empty list here may be wrong.",
     "reload": "Reload"
   },
   "timezones": {
@@ -2449,6 +2456,7 @@
     "errors": {
       "offline": "You're offline. Check your connection and try again.",
       "error": "This didn't load. Try again.",
+      "unreachable": "Couldn't reach the server. You're still signed in; try again in a moment.",
       "ended": "Your follow-up with your nutritionist has ended. Contact them if you want to come back.",
       "retry": "Try again"
     },
