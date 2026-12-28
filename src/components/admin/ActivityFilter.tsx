@@ -1,10 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ACTIVITY_TONE } from "@/components/ui/LastActive";
 import { SPLIT_FILL, SplitBar } from "@/components/ui/SplitBar";
 import { NUTRITIONIST_ACTIVITIES, type NutritionistActivity } from "@/lib/admin/api";
-
-export const ACTIVITY_TONE = { active: "success", away: "warning", stopped: "danger", none: "neutral" } as const;
 
 /**
  * Who is going and who stopped, in one line: the bar shows the split, and the

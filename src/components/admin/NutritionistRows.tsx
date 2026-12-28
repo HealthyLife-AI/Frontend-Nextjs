@@ -3,11 +3,10 @@
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ACTIVITY_TONE } from "@/components/admin/ActivityFilter";
 import { Badge } from "@/components/ui/Badge";
+import { LastActive } from "@/components/ui/LastActive";
 import type { AdminNutritionist } from "@/lib/admin/api";
-import { formatAgo } from "@/lib/format/ago";
-import { formatDay, formatListDateTime, formatShortDay } from "@/lib/format/date";
+import { formatDay, formatShortDay } from "@/lib/format/date";
 
 type Props = {
   nutritionist: AdminNutritionist;
@@ -48,24 +47,6 @@ function Identity({ nutritionist: n }: Pick<Props, "nutritionist">) {
   );
 }
 
-/** «آخر نشاط»: the state in a word, and how long ago. The exact time is in the tooltip. */
-function LastActive({ nutritionist: n, locale }: Pick<Props, "nutritionist" | "locale">) {
-  const t = useTranslations("admin");
-  const tCommon = useTranslations("common");
-  if (!n.activity) return <span className="text-ink-muted">—</span>;
-
-  return (
-    <span className="flex flex-col items-end gap-1 md:items-start">
-      <Badge tone={ACTIVITY_TONE[n.activity]}>{t(`activity.${n.activity}`)}</Badge>
-      {n.last_active_at && (
-        <time dateTime={n.last_active_at} title={formatListDateTime(n.last_active_at, locale, { today: tCommon("today"), yesterday: tCommon("yesterday") })} className="text-[13px] text-ink-soft">
-          {formatAgo(n.last_active_at, locale)}
-        </time>
-      )}
-    </span>
-  );
-}
-
 function CountrySelect({ nutritionist: n, countries, onCountry, className = "h-9 rounded-field border border-border bg-canvas px-2 text-xs text-ink outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" }: Omit<Props, "locale"> & { className?: string }) {
   const t = useTranslations("admin");
 
@@ -102,7 +83,7 @@ export function NutritionistRow({ nutritionist: n, countries, locale, onCountry 
         </div>
       </td>
       <td className="whitespace-nowrap px-3 py-3">
-        <LastActive nutritionist={n} locale={locale} />
+        {n.activity ? <LastActive activity={n.activity} at={n.last_active_at} /> : <span className="text-ink-muted">—</span>}
       </td>
       <td className="whitespace-nowrap px-3 py-3">
         <span className="block font-bold tabular-nums text-ink">{n.clients_count}</span>
@@ -138,7 +119,7 @@ export function NutritionistCard({ nutritionist: n, countries, locale, onCountry
           <Identity nutritionist={n} />
         </div>
         <div className="shrink-0">
-          <LastActive nutritionist={n} locale={locale} />
+          {n.activity ? <LastActive activity={n.activity} at={n.last_active_at} /> : <span className="text-ink-muted">—</span>}
         </div>
       </div>
       <div className="flex flex-wrap items-stretch gap-1.5 text-center">

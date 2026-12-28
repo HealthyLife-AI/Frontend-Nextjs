@@ -3,7 +3,7 @@ import { FileText, UtensilsCrossed } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { AdherenceBadge } from "@/components/clients/AdherenceBadge";
 import { BmiSummary } from "@/components/clients/BmiSummary";
-import { ClientStatusBadge } from "@/components/clients/ClientStatusBadge";
+import { ClientActivity } from "@/components/clients/ClientActivity";
 import { ConsentStatus } from "@/components/clients/ConsentStatus";
 import type { Client, HealthProfile } from "@/lib/clients/types";
 import type { ProgressResponse } from "@/lib/progress/types";
@@ -97,9 +97,9 @@ export function PatientHeader({
           <dd className="font-bold text-ink">{client.goal_type ? tGoalType(client.goal_type) : tGoals(client.goal)}</dd>
         </div>
         <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">
-          <dt className="text-xs font-semibold text-ink-muted">{t("statusLabel")}</dt>
+          <dt className="text-xs font-semibold text-ink-muted">{t(client.activity ? "lastActiveLabel" : "statusLabel")}</dt>
           <dd>
-            <ClientStatusBadge status={client.status} />
+            <ClientActivity client={client} align="items-start" />
           </dd>
         </div>
         <div className="flex min-w-0 flex-col gap-1.5 p-4 sm:p-5">

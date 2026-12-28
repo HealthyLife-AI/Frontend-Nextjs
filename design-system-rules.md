@@ -107,7 +107,9 @@ last-activity column:
    who have not started. Amber fills use `--color-status-attention-fill`; amber
    text keeps `text-status-attention-ink`.
 4. **The admin list shows a time, never what was done**: when a nutritionist
-   last used the platform, and nothing about their patients.
+   last used the platform, and nothing about their patients. A nutritionist
+   sees the same of each patient, in the list and on the patient's page, where
+   the word «مفعّل» stood (`LastActive`).
 
 **Server-down addendum, 2026-12-28.** Ahead of the Figma file: a page opened
 while the server cannot answer keeps its frame and shows one card in the

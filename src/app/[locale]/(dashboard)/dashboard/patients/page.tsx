@@ -12,12 +12,12 @@ import { remembered } from "@/lib/remembered";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { AddPatientDialog } from "@/components/clients/AddPatientDialog";
-import { ClientStatusBadge } from "@/components/clients/ClientStatusBadge";
+import { ClientActivity } from "@/components/clients/ClientActivity";
 import { AdherenceBadge } from "@/components/clients/AdherenceBadge";
 import { FollowUpEndedBadge } from "@/components/clients/FollowUpControls";
 import { DashboardStatTiles } from "@/components/clients/DashboardStatTiles";
 import { getDashboardOverview, listClients } from "@/lib/clients/api";
-import type { Client, DashboardOverview } from "@/lib/clients/types";
+import type { Client, ClientListResponse, DashboardOverview } from "@/lib/clients/types";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 /**
@@ -66,7 +66,7 @@ export default function PatientsPage() {
   const listKey = `patients:${JSON.stringify([status, adherence, search, page, archived])}`;
   const [overview, setOverview] = useRemembered<DashboardOverview | null>("overview", null);
   const [clients, setClients] = useRemembered<Client[] | null>(listKey, null);
-  const [meta, setMeta] = useRemembered<{ current_page: number; last_page: number; total: number } | null>(`${listKey}:meta`, null);
+  const [meta, setMeta] = useRemembered<ClientListResponse["meta"] | null>(`${listKey}:meta`, null);
   const [loading, setLoading] = useState(() => !remembered.has(listKey));
   const [adding, setAdding] = useState(false);
   // Guards against a slower, superseded reload() overwriting a faster,
@@ -239,7 +239,7 @@ export default function PatientsPage() {
                   <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
                     <th className="px-5 py-3.5 text-start">{t("columnName")}</th>
                     <th className="px-5 py-3.5 text-start">{t("columnGoal")}</th>
-                    <th className="px-5 py-3.5 text-start">{t("columnStatus")}</th>
+                    <th className="px-5 py-3.5 text-start">{t(clients[0].activity ? "columnLastActive" : "columnStatus")}</th>
                     <th className="px-5 py-3.5 text-start">{t("columnAdherence")}</th>
                     <th className="px-5 py-3.5 text-end">{t("columnActions")}</th>
                   </tr>
@@ -258,8 +258,8 @@ export default function PatientsPage() {
           <div className="flex items-center justify-between border-t border-border px-4 py-3">
             <span className="text-sm text-ink-muted">
               {t("showingRange", {
-                from: (meta.current_page - 1) * (clients?.length ?? 0) + 1,
-                to: (meta.current_page - 1) * (clients?.length ?? 0) + (clients?.length ?? 0),
+                from: (meta.current_page - 1) * meta.per_page + 1,
+                to: (meta.current_page - 1) * meta.per_page + (clients?.length ?? 0),
                 total: meta.total,
               })}
             </span>
@@ -293,6 +293,8 @@ function ClientCard({ client }: { client: Client }) {
   const t = useTranslations("clients.list");
   const tGoals = useTranslations("goals");
   const tGoalType = useTranslations("healthRecords.goal");
+  // The last time keeps one place on every card, so a scroll down reads it alone. "Not signed in yet" is a chip like the others.
+  const inCorner = client.status === "active" && !!client.activity;
 
   return (
     <li>
@@ -300,14 +302,23 @@ function ClientCard({ client }: { client: Client }) {
         <span className="flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-br from-mkt-mint-bg to-mkt-sky/40 text-sm font-bold text-mkt-teal-deep ring-1 ring-mkt-mint-border/60" aria-hidden="true">
           {client.name.charAt(0)}
         </span>
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="break-words font-bold leading-snug text-ink">{client.name}</span>
-          <span className="text-xs text-ink-muted">
-            <bdi>{client.code}</bdi> · {client.goal_type ? tGoalType(client.goal_type) : tGoals(client.goal)}
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="flex items-start gap-3">
+            <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="break-words font-bold leading-snug text-ink">{client.name}</span>
+              <span className="text-xs text-ink-muted">
+                <bdi>{client.code}</bdi> · {client.goal_type ? tGoalType(client.goal_type) : tGoals(client.goal)}
+              </span>
+            </span>
+            {inCorner && (
+              <span className="shrink-0">
+                <ClientActivity client={client} />
+              </span>
+            )}
           </span>
-          <span className="mt-0.5 flex flex-wrap gap-1.5">
+          <span className="flex flex-wrap gap-1.5">
             <AdherenceBadge status={client.adherence_status} clientStatus={client.status} />
-            <ClientStatusBadge status={client.status} />
+            {!inCorner && <ClientActivity client={client} />}
             {client.archived_at && <FollowUpEndedBadge />}
             {!!client.pending_proposals_count && (
               <span className="rounded-full bg-status-attention-bg px-2.5 py-0.5 text-xs font-bold text-status-attention-ink">{t("pendingProposals", { count: client.pending_proposals_count })}</span>
@@ -341,11 +352,11 @@ function ClientRow({ client }: { client: Client }) {
       </td>
       <td className="px-5 py-3.5 text-ink-muted">{goalText(client)}</td>
       <td className="px-5 py-3.5">
-        <div className="flex flex-wrap gap-1.5">
-          <ClientStatusBadge status={client.status} />
+        <div className="flex flex-wrap items-start gap-1.5">
+          <ClientActivity client={client} />
           {client.archived_at && <FollowUpEndedBadge />}
           {!!client.pending_proposals_count && (
-            <Link href={`/dashboard/patients/${client.id}`} className="rounded-full bg-status-attention-bg px-2.5 py-0.5 text-xs font-bold text-status-attention">
+            <Link href={`/dashboard/patients/${client.id}`} className="rounded-full bg-status-attention-bg px-2.5 py-0.5 text-xs font-bold text-status-attention-ink">
               {t("pendingProposals", { count: client.pending_proposals_count })}
             </Link>
           )}
