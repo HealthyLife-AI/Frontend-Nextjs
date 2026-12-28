@@ -23,6 +23,7 @@
     "adminOverview": "Overview",
     "adminFoods": "Manage foods",
     "adminNutritionists": "Nutritionists",
+    "adminPatients": "Patient activity",
     "adminAiUsage": "AI usage",
     "adminMenu": "Admin panel",
     "pendingFoodsBadge": "{count, plural, one {# food awaiting review} other {# foods awaiting review}}",
@@ -1303,7 +1304,7 @@
     "overviewSubtitle": "Platform-wide numbers and the food submissions waiting for your review.",
     "statNutritionists": "Nutritionists",
     "statClients": "Total clients",
-    "statActiveClients": "Active clients",
+    "statActiveClients": "Activated clients",
     "statFoods": "Approved foods",
     "statPending": "Awaiting review",
     "catalogBreakdown": "Food database composition",
@@ -1330,7 +1331,7 @@
     "nutritionistsSubtitle": "Every account on the platform, and when each nutritionist last used the dashboard.",
     "colName": "Nutritionist",
     "colClients": "Clients",
-    "colActive": "Active",
+    "colActive": "Activated",
     "demoBadge": "Demo / تجريبي",
     "colJoined": "Joined",
     "nutritionistsEmpty": "No nutritionists registered yet.",
@@ -1362,8 +1363,8 @@
     "colCountry": "Country",
     "countryFailed": "Could not save the country. Try again.",
     "colLastActive": "Last active",
-    "activeOfClients": "{count} active",
-    "nutritionistsNoMatch": "No one matches this choice.",
+    "activeOfClients": "{count} activated",
+    "activityNoMatch": "No one matches this choice.",
     "activityFilter": "Show nutritionists by activity",
     "activity": {
       "all": "All",
@@ -1372,7 +1373,15 @@
       "stopped": "Stopped",
       "none": "No sign-in"
     },
-    "activityHint": "Active: used the dashboard in the last {activeCount, plural, one {day} other {{active} days}}. Away: longer than that. Stopped: more than {awayCount, plural, one {a day} other {{away} days}}. Nothing from patients' records is shown."
+    "activityHint": "Active: used the dashboard in the last {activeCount, plural, one {day} other {{active} days}}. Away: longer than that. Stopped: more than {awayCount, plural, one {a day} other {{away} days}}. Nothing from patients' records is shown.",
+    "patientsTitle": "Patient activity",
+    "patientsSubtitle": "When each patient last used the app, by file number and nutritionist.",
+    "patientsEmpty": "No patients in follow-up yet.",
+    "patientsFilter": "Show patients by activity",
+    "patientsHint": "Active: used the app in the last {activeCount, plural, one {day} other {{active} days}}. Away: longer than that. Stopped: more than {awayCount, plural, one {a day} other {{away} days}}. Ended follow-ups are left out, and no patient's name or health data is shown.",
+    "searchPatients": "Search by file number or nutritionist…",
+    "colFile": "File number",
+    "colAdded": "Added"
   },
   "aiUsage": {
     "title": "AI usage",
