@@ -7,18 +7,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   ArrowRight,
-  Award,
   Bell,
-  CalendarX,
   Check,
   CheckCheck,
   ClipboardCheck,
-  ClipboardList,
-  FileText,
-  Flame,
   MessageCircle,
   MessageSquareMore,
-  Ruler,
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +20,7 @@ import { useRemembered } from "@/components/ui/useRemembered";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { remembered } from "@/lib/remembered";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { AlertIcon } from "@/components/alerts/AlertIcon";
 import { useUnreadAlerts } from "@/components/alerts/UnreadAlertsProvider";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useOpenRequests } from "@/components/quickRequests/OpenRequestsProvider";
@@ -35,38 +30,13 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Segmented } from "@/components/ui/Segmented";
 import { Select } from "@/components/ui/Select";
 import { listAlerts, markAlertRead, markAllAlertsRead } from "@/lib/alerts/api";
+import { alertHref } from "@/lib/alerts/href";
 import { localizedAlertMessage } from "@/lib/alerts/message";
-import type { Alert, AlertSeverity, AlertType } from "@/lib/alerts/types";
+import type { Alert, AlertSeverity } from "@/lib/alerts/types";
 import { listClients } from "@/lib/clients/api";
 import type { Client } from "@/lib/clients/types";
 import { formatListDateTime } from "@/lib/format/date";
 import { alertFollowUpHref } from "@/lib/whatsapp";
-
-const TYPE_ICON: Record<AlertType, LucideIcon> = {
-  no_log: CalendarX,
-  calories_exceeded: Flame,
-  milestone: Award,
-  measurement_overdue: Ruler,
-  quick_request: MessageSquareMore,
-  checkin_flag: ClipboardList,
-  report_uploaded: FileText,
-};
-
-const TYPE_TONE: Record<AlertType, "danger" | "warning" | "success"> = {
-  no_log: "danger",
-  calories_exceeded: "warning",
-  milestone: "success",
-  measurement_overdue: "warning",
-  quick_request: "warning",
-  checkin_flag: "warning",
-  report_uploaded: "warning",
-};
-
-const TONE_SQUARE: Record<"danger" | "warning" | "success", string> = {
-  danger: "bg-status-late-bg text-status-late-ink",
-  warning: "bg-status-attention-bg text-status-attention-ink",
-  success: "bg-status-on-track-bg text-status-on-track-ink",
-};
 
 type ReadFilter = "all" | "unread" | "read";
 type SeverityFilter = "all" | AlertSeverity;
@@ -400,7 +370,6 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
   const tAlertMessage = useTranslations("alerts.message");
   const tCommon = useTranslations("common");
   const locale = useLocale();
-  const Icon = TYPE_ICON[alert.type];
   const unread = !alert.is_read;
   // A milestone has no ongoing condition to resolve — is_resolved reads
   // false for it same as an open problem, so the tag is type-gated, not
@@ -409,18 +378,11 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
   // A2: one tap opens WhatsApp with an Arabic message for this alert; only when the patient has a phone.
   const whatsappLink = alertFollowUpHref(alert.type, alert.subscriber_name, alert.subscriber_phone);
 
-  // A request alert opens that request; without its id (an API that does
-  // not send `quick_request_id` yet) it opens the requests list.
-  const action =
-    alert.type === "quick_request"
-      ? { label: t("openRequest"), href: alert.quick_request_id ? `/dashboard/requests?request=${alert.quick_request_id}` : "/dashboard/requests" }
-      : { label: t("openPatient"), href: `/dashboard/patients/${alert.subscriber_id}` };
+  const action = { label: t(alert.type === "quick_request" ? "openRequest" : "openPatient"), href: alertHref(alert) };
 
   return (
     <li className={`flex flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-3.5 sm:gap-4 sm:px-5 ${unread ? "bg-primary/[0.03]" : ""}`}>
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONE_SQUARE[TYPE_TONE[alert.type]]}`}>
-        <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-      </span>
+      <AlertIcon type={alert.type} className="size-11" />
 
       <div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-0.5 sm:basis-[280px]">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">

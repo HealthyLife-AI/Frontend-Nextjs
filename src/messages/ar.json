@@ -324,25 +324,50 @@
     }
   },
   "dashboardHome": {
-    "greeting": "مرحباً بعودتك، {name}",
-    "subtitle": "من يحتاج انتباهك اليوم",
-    "needsAttentionTitle": "يحتاج انتباه",
-    "needsAttentionEmpty": "لا أحد يحتاج انتباهاً الآن.",
-    "alertsTitle": "أحدث التنبيهات",
-    "alertsEmpty": "لا توجد تنبيهات غير مقروءة.",
+    "hello": {
+      "morning": "صباح الخير",
+      "afternoon": "مساء الخير",
+      "evening": "مساء الخير",
+      "new": "أهلًا بك"
+    },
+    "summary": "{attentionCount, plural, zero {لا مرضى يحتاجون متابعتك} one {مريض واحد يحتاج متابعتك} two {مريضان يحتاجان متابعتك} few {{attention} مرضى يحتاجون متابعتك} many {{attention} مريضًا يحتاجون متابعتك} other {{attention} مريض يحتاجون متابعتك}}، و{alertsCount, plural, zero {لا تنبيهات غير مقروءة} one {تنبيه واحد غير مقروء} two {تنبيهان غير مقروءين} few {{alerts} تنبيهات غير مقروءة} many {{alerts} تنبيهًا غير مقروء} other {{alerts} تنبيه غير مقروء}}.",
+    "allClear": "كل شيء على ما يرام: لا تنبيهات غير مقروءة، ولا مريض متراجع أو متوقف عن التسجيل.",
+    "introNew": "أضف مريضك الأول وصمّم خطته، ثم أرسل له بيانات الدخول. تبدأ المتابعة حين يسجّل أول وجبة.",
+    "addPatient": "إضافة مريض",
+    "addShort": "مريض",
     "viewAll": "عرض الكل",
-    "heroEyebrow": "لوحة متابعة العيادة",
-    "heroSummary": "{attentionCount, plural, zero {لا مرضى يحتاجون متابعتك} one {مريض واحد يحتاج متابعتك} two {مريضان يحتاجان متابعتك} few {{attention} مرضى يحتاجون متابعتك} many {{attention} مريضًا يحتاجون متابعتك} other {{attention} مريض يحتاجون متابعتك}}، و{alertsCount, plural, zero {لا تنبيهات غير مقروءة} one {تنبيه واحد غير مقروء} two {تنبيهان غير مقروءين} few {{alerts} تنبيهات غير مقروءة} many {{alerts} تنبيهًا غير مقروء} other {{alerts} تنبيه غير مقروء}}.",
-    "heroAllClear": "لا تنبيهات غير مقروءة، ولا مريض متراجع أو متوقف عن التسجيل اليوم.",
-    "actionAddPatient": "إضافة مريض",
-    "actionAlerts": "مراجعة التنبيهات",
-    "activeLabel": "مرضى نشطون",
-    "adherenceLabel": "نسبة الاستقرار",
-    "appointmentsToday": "مواعيد اليوم",
-    "pendingProposals": "تعديلات بانتظار الاعتماد",
-    "greetingNew": "أهلًا بك، {name}",
-    "heroNew": "أضف مريضك الأول وصمّم خطته، ثم أرسل له بيانات الدخول. تبدأ المتابعة حين يسجّل أول وجبة.",
-    "actionAddFirst": "أضف مريضك الأول"
+    "loadFailed": "تعذّر تحميل بعض المعلومات، وقد لا تكون الأرقام محدّثة.",
+    "retry": "إعادة المحاولة",
+    "day": {
+      "title": "يومك",
+      "all": "كل المواعيد",
+      "count": "{count, plural, one {موعد واحد} two {موعدان} few {{number} مواعيد} many {{number} موعدًا} other {{number} موعد}}",
+      "none": "لا مواعيد اليوم.",
+      "over": "انتهت مواعيد اليوم.",
+      "now": "الآن",
+      "in": "بعد {count, plural, one {دقيقة} two {دقيقتين} few {{minutes} دقائق} many {{minutes} دقيقة} other {{minutes} دقيقة}}"
+    },
+    "waiting": {
+      "title": "بانتظارك",
+      "requests": "طلبات من المرضى",
+      "proposals": "تعديلات للاعتماد",
+      "alerts": "تنبيهات غير مقروءة"
+    },
+    "roster": {
+      "title": "مرضاك",
+      "all": "كل المرضى",
+      "notLogged": "{count, plural, zero {كل المرضى المفعّلين سجّلوا اليوم.} one {مريض واحد لم يسجّل اليوم.} two {مريضان لم يسجّلا اليوم.} few {{number} مرضى لم يسجّلوا اليوم.} many {{number} مريضًا لم يسجّلوا اليوم.} other {{number} مريض لم يسجّلوا اليوم.}}"
+    },
+    "attention": {
+      "title": "يحتاجون انتباهك",
+      "empty": "لا أحد يحتاج انتباهًا الآن.",
+      "lastLog": "آخر تسجيل {ago}",
+      "noLog": "لا تسجيل بعد"
+    },
+    "alerts": {
+      "title": "أحدث التنبيهات",
+      "empty": "لا توجد تنبيهات غير مقروءة."
+    }
   },
   "progress": {
     "markers": {
