@@ -1,9 +1,8 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { Ago } from "@/components/ui/Ago";
 import { Badge } from "@/components/ui/Badge";
-import { formatAgo } from "@/lib/format/ago";
-import { formatListDateTime } from "@/lib/format/date";
 
 export const ACTIVITY_TONE = { active: "success", away: "warning", stopped: "danger", none: "neutral" } as const;
 
@@ -17,17 +16,11 @@ export type Activity = keyof typeof ACTIVITY_TONE;
  */
 export function LastActive({ activity, at, align = "items-end md:items-start" }: { activity: Activity; at?: string | null; align?: string }) {
   const t = useTranslations("admin.activity");
-  const tCommon = useTranslations("common");
-  const locale = useLocale();
 
   return (
     <span className={`flex flex-col gap-1 ${align}`}>
       <Badge tone={ACTIVITY_TONE[activity]}>{t(activity)}</Badge>
-      {at && (
-        <time dateTime={at} title={formatListDateTime(at, locale, { today: tCommon("today"), yesterday: tCommon("yesterday") })} className="text-[13px] text-ink-soft">
-          {formatAgo(at, locale)}
-        </time>
-      )}
+      {at && <Ago at={at} className="text-[13px] text-ink-soft" />}
     </span>
   );
 }

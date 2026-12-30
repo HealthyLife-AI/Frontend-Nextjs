@@ -62,6 +62,9 @@ export type AdminNutritionist = {
   country: string;
   clients_count: number;
   active_clients_count: number;
+  /** The recipes in their own list, and when they last added one: null when they never did. Absent from an older API. */
+  recipes_count?: number;
+  last_recipe_at?: string | null;
   /** When they last used the dashboard, right to about 15 minutes; null with no session on record. Absent from an older API. */
   last_active_at?: string | null;
   activity?: Activity;

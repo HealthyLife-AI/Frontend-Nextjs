@@ -112,7 +112,9 @@ last-activity column:
    name: no name, no contact, no health data, and nothing opens. «نشط» is
    whoever used the platform lately; a switched-on account is «مفعّل». A
    nutritionist sees the time of each patient, in the list and on the
-   patient's page, where the word «مفعّل» stood (`LastActive`).
+   patient's page, where the word «مفعّل» stood (`LastActive`). The admin also
+   sees how many recipes each nutritionist has and when they last added one,
+   never which (2026-12-30).
 
 **Server-down addendum, 2026-12-28.** Ahead of the Figma file: a page opened
 while the server cannot answer keeps its frame and shows one card in the

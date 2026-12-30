@@ -10,8 +10,8 @@ import { listAdminNutritionists, setNutritionistCountry, type AdminNutritionistP
 
 /**
  * Every nutritionist account on the platform: who still uses the dashboard,
- * who stopped, and how many patients each has. Counts and a time only; nothing
- * here opens or names a patient.
+ * who stopped, and how many patients and recipes each has. Counts and times
+ * only; nothing here opens or names a patient or a recipe.
  */
 export default function AdminNutritionistsPage() {
   const t = useTranslations("admin");
@@ -48,10 +48,11 @@ export default function AdminNutritionistsPage() {
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
                   <tr className="border-b border-border/70 bg-mkt-mint-bg/60 text-xs font-bold text-mkt-teal-deep">
-                    <th className="px-5 py-3.5 text-start">{t("colName")}</th>
-                    <th className="px-3 py-3.5 text-start">{t("colLastActive")}</th>
-                    <th className="px-3 py-3.5 text-start">{t("colClients")}</th>
-                    <th className="px-3 py-3.5 text-start">{t("colCountry")}</th>
+                    <th className="px-4 py-3.5 text-start xl:px-5">{t("colName")}</th>
+                    <th className="px-2 py-3.5 text-start xl:px-3">{t("colLastActive")}</th>
+                    <th className="px-2 py-3.5 text-start xl:px-3">{t("colClients")}</th>
+                    <th className="px-2 py-3.5 text-start xl:px-3">{t("colRecipes")}</th>
+                    <th className="px-2 py-3.5 text-start xl:px-3">{t("colCountry")}</th>
                     <th className="px-5 py-3.5 text-start max-xl:hidden">{t("colJoined")}</th>
                   </tr>
                 </thead>
