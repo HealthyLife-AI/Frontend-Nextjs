@@ -1079,6 +1079,7 @@
       "caloriesShort": "{value} سعرة",
       "view": "عرض",
       "startFrom": "ابدأ من هذه الخطة",
+      "startFailed": "تعذّر إنشاء الخطة الجديدة. حاول مرة أخرى.",
       "starting": "جارٍ الإنشاء…"
     },
     "decision": {
@@ -1362,7 +1363,11 @@
     "approveAnyway": "اعتماد",
     "colCountry": "البلد",
     "countryFailed": "تعذّر حفظ البلد. حاول مجددًا.",
+    "reviewFailed": "تعذّر حفظ القرار. حاول مجددًا.",
     "colLastActive": "آخر نشاط",
+    "colRecipes": "الوصفات",
+    "colLastRecipe": "آخر وصفة",
+    "noRecipes": "لا وصفات بعد",
     "activeOfClients": "المفعّلون: {count}",
     "activityNoMatch": "لا أحد يطابق هذا الاختيار.",
     "activityFilter": "عرض الأخصائيين حسب النشاط",
@@ -1496,7 +1501,8 @@
       "errorEmpty": "أضف تقييمًا أو ملاحظة أو نقطة أو مهمة قبل الحفظ.",
       "errorEnded": "انتهت متابعة هذا المريض. استأنف المتابعة أولًا لإرسال ملاحظات.",
       "errorNoteLength": "الملاحظة أطول من {max} حرف. اختصرها ثم احفظ.",
-      "errorSave": "تعذّر الحفظ. حاول مجددًا."
+      "errorSave": "تعذّر الحفظ. حاول مجددًا.",
+      "errorDelete": "تعذّر الحذف. حاول مجددًا."
     }
   },
   "legal": {
@@ -1631,6 +1637,7 @@
     "title": "المواعيد",
     "subtitle": "مواعيد الأسبوعين القادمين، مجمّعة حسب اليوم.",
     "loadFailed": "تعذّر تحميل المواعيد.",
+    "saveFailed": "تعذّر تحديث الموعد. حاول مرة أخرى.",
     "empty": "لا مواعيد قادمة.",
     "setAvailability": "ضبط أوقات التوفر",
     "channel": {
@@ -2341,6 +2348,7 @@
     "archive": "أرشفة",
     "archiveTitle": "أرشفة هذه الوصفة؟",
     "archiveBody": "ستخرج «{name}» من قائمتك ومن البحث عن الأطعمة. الخطط التي تستخدمها تبقى تعمل.",
+    "archiveFailed": "تعذّرت أرشفة الوصفة. حاول مرة أخرى.",
     "servingsCount": "{count, plural, one {حصة واحدة} two {حصتان} few {# حصص} other {# حصة}}",
     "version": "النسخة {n}",
     "perServing": "للحصة: {kcal} سعرة · بروتين {protein} غ · كربوهيدرات {carbs} غ · دهون {fat} غ",

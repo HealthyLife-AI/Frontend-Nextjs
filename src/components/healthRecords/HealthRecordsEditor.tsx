@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2, Pill, Plus, ShieldAlert, Target, Trash2 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -26,6 +26,7 @@ import {
   type HealthRecords,
   type Timing,
 } from "@/lib/healthRecords/api";
+import { intoView } from "@/lib/intoView";
 
 const section = "rounded-panel border border-border/70 bg-card p-5 shadow-panel";
 
@@ -41,6 +42,7 @@ export function HealthRecordsEditor({ subscriberId }: { subscriberId: string }) 
   const [records, setRecords] = useState<HealthRecords | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const messageRef = useRef<HTMLParagraphElement>(null);
 
   const [goalType, setGoalType] = useState<GoalType>("weight_loss");
   const [targetWeight, setTargetWeight] = useState("");
@@ -81,6 +83,7 @@ export function HealthRecordsEditor({ subscriberId }: { subscriberId: string }) 
     setError(ok ? null : message || t("saveFailed"));
     setNotice(ok ? t("saved") : null);
     if (ok) reload();
+    else requestAnimationFrame(() => intoView(messageRef.current)); // the forms below can be a screen away
   }
 
   async function submitGoal() {
@@ -118,7 +121,7 @@ export function HealthRecordsEditor({ subscriberId }: { subscriberId: string }) 
   return (
     <div className="flex flex-col gap-5">
       {(error || notice) && (
-        <p role={error ? "alert" : "status"} className={`rounded-field px-3.5 py-2.5 text-sm ${error ? "bg-status-late-bg text-status-late" : "bg-status-on-track-bg text-status-on-track"}`}>
+        <p ref={messageRef} role={error ? "alert" : "status"} className={`rounded-field px-3.5 py-2.5 text-sm ${error ? "bg-status-late-bg text-status-late" : "bg-status-on-track-bg text-status-on-track"}`}>
           {error ?? notice}
         </p>
       )}

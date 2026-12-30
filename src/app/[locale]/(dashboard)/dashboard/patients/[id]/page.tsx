@@ -33,34 +33,35 @@ import type { AiSummary } from "@/lib/aiSummaries/types";
 import { onIdle } from "@/lib/onIdle";
 import { PageContainer } from "@/components/layout/PageContainer";
 
-// The closed tabs' cards: their code comes with their tab.
-const ReviewsPanel = dynamic(() => import("@/components/followUp/ReviewsPanel").then((m) => m.ReviewsPanel));
-const PatientRequestsCard = dynamic(() => import("@/components/quickRequests/PatientRequestsCard").then((m) => m.PatientRequestsCard));
-const CheckinCard = dynamic(() => import("@/components/checkins/CheckinCard").then((m) => m.CheckinCard));
-const MealLogSection = dynamic(() => import("@/components/followUp/MealLogSection").then((m) => m.MealLogSection));
-const CurrentPlanCard = dynamic(() => import("@/components/mealPlans/CurrentPlanCard").then((m) => m.CurrentPlanCard));
-const MorningPreviewCard = dynamic(() => import("@/components/today/MorningPreviewCard").then((m) => m.MorningPreviewCard));
-const FoodPreferencesCard = dynamic(() => import("@/components/healthRecords/FoodPreferencesCard").then((m) => m.FoodPreferencesCard));
-const ReportsCard = dynamic(() => import("@/components/reports/ReportsCard").then((m) => m.ReportsCard));
-const MeasurementScheduleCard = dynamic(() => import("@/components/healthRecords/MeasurementScheduleCard").then((m) => m.MeasurementScheduleCard));
-const AlertSettingsCard = dynamic(() => import("@/components/alerts/AlertSettingsCard").then((m) => m.AlertSettingsCard));
-const PatientTimezoneCard = dynamic(() => import("@/components/clients/PatientTimezoneCard").then((m) => m.PatientTimezoneCard));
+// The closed tabs' cards: their code comes after the page. Each file is named once, here: a second import() of it is built into a
+// second copy, and fetching that one ahead leaves the tab waiting for its own, which is gone once a new version is published.
+const later = {
+  ReviewsPanel: () => import("@/components/followUp/ReviewsPanel").then((m) => m.ReviewsPanel),
+  PatientRequestsCard: () => import("@/components/quickRequests/PatientRequestsCard").then((m) => m.PatientRequestsCard),
+  CheckinCard: () => import("@/components/checkins/CheckinCard").then((m) => m.CheckinCard),
+  MealLogSection: () => import("@/components/followUp/MealLogSection").then((m) => m.MealLogSection),
+  CurrentPlanCard: () => import("@/components/mealPlans/CurrentPlanCard").then((m) => m.CurrentPlanCard),
+  MorningPreviewCard: () => import("@/components/today/MorningPreviewCard").then((m) => m.MorningPreviewCard),
+  FoodPreferencesCard: () => import("@/components/healthRecords/FoodPreferencesCard").then((m) => m.FoodPreferencesCard),
+  ReportsCard: () => import("@/components/reports/ReportsCard").then((m) => m.ReportsCard),
+  MeasurementScheduleCard: () => import("@/components/healthRecords/MeasurementScheduleCard").then((m) => m.MeasurementScheduleCard),
+  AlertSettingsCard: () => import("@/components/alerts/AlertSettingsCard").then((m) => m.AlertSettingsCard),
+  PatientTimezoneCard: () => import("@/components/clients/PatientTimezoneCard").then((m) => m.PatientTimezoneCard),
+};
+const ReviewsPanel = dynamic(later.ReviewsPanel);
+const PatientRequestsCard = dynamic(later.PatientRequestsCard);
+const CheckinCard = dynamic(later.CheckinCard);
+const MealLogSection = dynamic(later.MealLogSection);
+const CurrentPlanCard = dynamic(later.CurrentPlanCard);
+const MorningPreviewCard = dynamic(later.MorningPreviewCard);
+const FoodPreferencesCard = dynamic(later.FoodPreferencesCard);
+const ReportsCard = dynamic(later.ReportsCard);
+const MeasurementScheduleCard = dynamic(later.MeasurementScheduleCard);
+const AlertSettingsCard = dynamic(later.AlertSettingsCard);
+const PatientTimezoneCard = dynamic(later.PatientTimezoneCard);
 
 /** Fetches that code ahead of the first tap, once the page is idle. Only the code: the requests wait for the tab. */
-const warmClosedTabs = () =>
-  void Promise.allSettled([
-    import("@/components/followUp/ReviewsPanel"),
-    import("@/components/quickRequests/PatientRequestsCard"),
-    import("@/components/checkins/CheckinCard"),
-    import("@/components/followUp/MealLogSection"),
-    import("@/components/mealPlans/CurrentPlanCard"),
-    import("@/components/today/MorningPreviewCard"),
-    import("@/components/healthRecords/FoodPreferencesCard"),
-    import("@/components/reports/ReportsCard"),
-    import("@/components/healthRecords/MeasurementScheduleCard"),
-    import("@/components/alerts/AlertSettingsCard"),
-    import("@/components/clients/PatientTimezoneCard"),
-  ]);
+const warmClosedTabs = () => void Promise.allSettled(Object.values(later).map((load) => load()));
 
 /**
  * S4-07 / US-08 / UC-08: the Client Profile & Progress screen — the

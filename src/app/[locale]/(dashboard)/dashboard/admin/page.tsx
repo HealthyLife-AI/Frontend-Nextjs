@@ -15,6 +15,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/Button";
 import { FoodForm } from "@/components/foods/FoodForm";
 import type { CatalogFood } from "@/lib/foods/api";
+import { intoView } from "@/lib/intoView";
 
 /**
  * Admin home: platform-wide counts, the catalog's composition by source,
@@ -30,6 +31,7 @@ export default function AdminOverviewPage() {
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [pending, setPending] = useState<CatalogFood[] | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [reviewFailed, setReviewFailed] = useState(false);
   const [failed, setFailed] = useState(false);
   // A submission being corrected, and one about to be approved with fields still missing.
   const [editing, setEditing] = useState<CatalogFood | null>(null);
@@ -46,8 +48,10 @@ export default function AdminOverviewPage() {
 
   async function review(food: CatalogFood, action: "approve" | "reject") {
     setBusyId(food.id);
+    setReviewFailed(false);
     const result = await (action === "approve" ? approveFood : rejectFood)(authorizedFetch, food.id);
     setBusyId(null);
+    setReviewFailed(!result.ok);
     if (result.ok) {
       load();
       refreshPendingBadge();
@@ -113,6 +117,7 @@ export default function AdminOverviewPage() {
           </span>
           {t("pendingTitle")}
         </h2>
+        {reviewFailed && <p ref={intoView} role="alert" className="px-5 pt-4 text-sm text-status-late">{t("reviewFailed")}</p>}
 
         {pending === null ? (
           <p className="px-5 py-10 text-center text-sm text-ink-muted">…</p>

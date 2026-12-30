@@ -1079,6 +1079,7 @@
       "caloriesShort": "{value} kcal",
       "view": "View",
       "startFrom": "Start from this plan",
+      "startFailed": "Could not create the new plan. Try again.",
       "starting": "Creating…"
     },
     "decision": {
@@ -1362,7 +1363,11 @@
     "approveAnyway": "Approve",
     "colCountry": "Country",
     "countryFailed": "Could not save the country. Try again.",
+    "reviewFailed": "Could not save the decision. Try again.",
     "colLastActive": "Last active",
+    "colRecipes": "Recipes",
+    "colLastRecipe": "Last recipe",
+    "noRecipes": "None yet",
     "activeOfClients": "{count} activated",
     "activityNoMatch": "No one matches this choice.",
     "activityFilter": "Show nutritionists by activity",
@@ -1496,7 +1501,8 @@
       "errorEmpty": "Add a rating, a note, a point or a task before saving.",
       "errorEnded": "Follow-up with this patient has ended. Resume it to send notes.",
       "errorNoteLength": "The note is longer than {max} characters. Shorten it and save.",
-      "errorSave": "Couldn't save. Try again."
+      "errorSave": "Couldn't save. Try again.",
+      "errorDelete": "Couldn't delete. Try again."
     }
   },
   "legal": {
@@ -1631,6 +1637,7 @@
     "title": "Appointments",
     "subtitle": "The next two weeks, grouped by day.",
     "loadFailed": "Could not load appointments.",
+    "saveFailed": "Could not update the appointment. Try again.",
     "empty": "No upcoming appointments.",
     "setAvailability": "Set your availability",
     "channel": {
@@ -2341,6 +2348,7 @@
     "archive": "Archive",
     "archiveTitle": "Archive this recipe?",
     "archiveBody": "“{name}” will leave your list and the food search. Plans that already use it keep working.",
+    "archiveFailed": "We couldn't archive the recipe. Try again.",
     "servingsCount": "{count, plural, one {# serving} other {# servings}}",
     "version": "version {n}",
     "perServing": "Per serving: {kcal} kcal · protein {protein} g · carbs {carbs} g · fat {fat} g",

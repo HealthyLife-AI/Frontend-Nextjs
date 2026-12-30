@@ -9,6 +9,7 @@ import { SettingsSection } from "@/components/settings/SettingsSection";
 import { ZoneSelect } from "@/components/settings/ZoneSelect";
 import { getNutritionistProfile } from "@/lib/nutritionists/api";
 import { browserZone, saveClinicTimezone, zoneChoices } from "@/lib/timezones/api";
+import { intoView } from "@/lib/intoView";
 
 /**
  * X-01 (audit §10b): the clinic zone. A patient whose phone hasn't sent its zone, and who
@@ -60,7 +61,7 @@ export function ClinicTimezoneSection() {
       description={t("clinicHelper")}
       footerStatus={
         message ? (
-          <span role={message.ok ? "status" : "alert"} className={`text-sm ${message.ok ? "text-status-on-track-ink" : "text-status-late-ink"}`}>
+          <span ref={message.ok ? undefined : intoView} role={message.ok ? "status" : "alert"} className={`text-sm ${message.ok ? "text-status-on-track-ink" : "text-status-late-ink"}`}>
             {message.text}
           </span>
         ) : saved === null ? (

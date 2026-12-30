@@ -112,13 +112,22 @@ last-activity column:
    name: no name, no contact, no health data, and nothing opens. «نشط» is
    whoever used the platform lately; a switched-on account is «مفعّل». A
    nutritionist sees the time of each patient, in the list and on the
-   patient's page, where the word «مفعّل» stood (`LastActive`).
+   patient's page, where the word «مفعّل» stood (`LastActive`). The admin also
+   sees how many recipes each nutritionist has and when they last added one,
+   never which (2026-12-30).
 
 **Server-down addendum, 2026-12-28.** Ahead of the Figma file: a page opened
 while the server cannot answer keeps its frame and shows one card in the
 content's place (`ServerUnreachable`), never the sign-in page. It tries again
 by itself. On a page that is already open, the shell's banner says that
 something did not load, so an empty list is not read as "nothing here".
+
+**Every save says how it ended (2026-12-30).** `authorizedFetch` always answers
+a save: with no server it is a 503 and a message, never a rejection that leaves
+the button waiting for ever. (Reading still rejects, so a page does not take
+"no answer" for "not found".) A form keeps what was typed and says the failure
+where the button is: inside the dialog when there is one, and with
+`ref={intoView}` when the message can be off the screen.
 
 Previous rule, kept for context:
 

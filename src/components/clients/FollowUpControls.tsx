@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { archiveClient, getClient, resumeClient } from "@/lib/clients/api";
 import type { Client } from "@/lib/clients/types";
+import { intoView } from "@/lib/intoView";
 
 /**
  * End follow-up ("إنهاء المتابعة") and resume it. Ending is reversible but
@@ -114,7 +115,7 @@ export function FollowUpBanner({ client, onChange }: { client: Client; onChange:
           <h2 className="text-base font-bold text-ink">{t("bannerTitle", { date })}</h2>
           <p className="text-sm leading-relaxed text-ink-muted">{t("bannerBody")}</p>
           {error && (
-            <p role="alert" className="text-sm text-status-late">
+            <p ref={intoView} role="alert" className="text-sm text-status-late">
               {error}
             </p>
           )}

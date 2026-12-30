@@ -16,6 +16,7 @@ import {
   type CheckinSettings,
 } from "@/lib/checkins/api";
 import { formatLongDate } from "@/lib/format/date";
+import { intoView } from "@/lib/intoView";
 
 type Choice = "off" | "7" | "14";
 
@@ -103,8 +104,10 @@ export function CheckinCard({ subscriberId, readOnly }: { subscriberId: string; 
   }
 
   async function review(id: number) {
+    setMessage(null);
     const r = await reviewCheckin(authorizedFetch, subscriberId, id);
-    if (r.ok) setHistory((list) => list.map((c) => (c.id === id ? { ...c, ...r.data } : c)));
+    if (!r.ok) return setMessage({ ok: false, text: t("saveFailed") });
+    setHistory((list) => list.map((c) => (c.id === id ? { ...c, ...r.data } : c)));
   }
 
   const changed = choice !== choiceOf(settings) || (choice !== "off" && dueTouched);
@@ -159,7 +162,7 @@ export function CheckinCard({ subscriberId, readOnly }: { subscriberId: string; 
       </div>
 
       {message && (
-        <p role={message.ok ? "status" : "alert"} className={`rounded-field px-3.5 py-2.5 text-sm ${message.ok ? "bg-status-on-track-bg text-status-on-track" : "bg-status-late-bg text-status-late"}`}>
+        <p ref={message.ok ? undefined : intoView} role={message.ok ? "status" : "alert"} className={`rounded-field px-3.5 py-2.5 text-sm ${message.ok ? "bg-status-on-track-bg text-status-on-track" : "bg-status-late-bg text-status-late"}`}>
           {message.text}
         </p>
       )}

@@ -27,6 +27,7 @@ export default function RecipesPage() {
   const [notice, setNotice] = useState<"saved" | "versioned" | "archived" | null>(null);
   const [planResult, setPlanResult] = useState<{ updated: number; review: number } | "failed" | null>(null);
   const [confirmArchive, setConfirmArchive] = useState<Recipe | null>(null);
+  const [archiveFailed, setArchiveFailed] = useState(false);
 
   const load = useCallback(() => {
     listRecipes(authorizedFetch).then((r) => {
@@ -89,7 +90,7 @@ export default function RecipesPage() {
                   <button type="button" aria-label={t("edit")} onClick={() => setEditing(r)} className="rounded-full p-2 text-ink-muted hover:bg-canvas hover:text-primary">
                     <Pencil size={18} strokeWidth={1.75} />
                   </button>
-                  <button type="button" aria-label={t("archive")} onClick={() => setConfirmArchive(r)} className="rounded-full p-2 text-ink-muted hover:bg-canvas hover:text-danger">
+                  <button type="button" aria-label={t("archive")} onClick={() => { setArchiveFailed(false); setConfirmArchive(r); }} className="rounded-full p-2 text-ink-muted hover:bg-canvas hover:text-danger">
                     <Archive size={18} strokeWidth={1.75} />
                   </button>
                 </div>
@@ -158,16 +159,19 @@ export default function RecipesPage() {
 
       <Dialog open={confirmArchive !== null} onClose={() => setConfirmArchive(null)} title={t("archiveTitle")}>
         <p className="text-sm text-ink">{t("archiveBody", { name: confirmArchive?.name ?? "" })}</p>
+        {archiveFailed && <p role="alert" className="mt-3 text-sm text-status-late">{t("archiveFailed")}</p>}
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setConfirmArchive(null)}>
             {t("cancel")}
           </Button>
           <Button
             onClick={async () => {
-              if (confirmArchive && (await archiveRecipe(authorizedFetch, confirmArchive.id)).ok) {
-                setNotice("archived");
-                load();
-              }
+              if (!confirmArchive) return;
+              const { ok } = await archiveRecipe(authorizedFetch, confirmArchive.id);
+              setArchiveFailed(!ok);
+              if (!ok) return;
+              setNotice("archived");
+              load();
               setConfirmArchive(null);
             }}
           >

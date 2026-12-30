@@ -33,6 +33,8 @@ export default function AppointmentsPage() {
   const [items, setItems] = useRemembered<Appointment[] | null>("appointments", null);
   const [failed, setFailed] = useState(false);
   const [cancelling, setCancelling] = useState<Appointment | null>(null);
+  /** The appointment whose last change was not saved. */
+  const [failedId, setFailedId] = useState<number | null>(null);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [moving, setMoving] = useState<Appointment | null>(null);
@@ -61,18 +63,23 @@ export default function AppointmentsPage() {
   }
 
   async function close(a: Appointment, as: "complete" | "no-show") {
-    await closeAppointment(authorizedFetch, a.id, as);
-    reload();
+    const r = await closeAppointment(authorizedFetch, a.id, as);
+    setFailedId(r.ok ? null : a.id);
+    reload().catch(() => {}); // away as well: the message on the row says it
   }
 
   async function confirmCancel() {
     if (!cancelling) return;
     setBusy(true);
-    await cancelAppointment(authorizedFetch, cancelling.id, reason.trim() || null);
+    const r = await cancelAppointment(authorizedFetch, cancelling.id, reason.trim() || null);
     setBusy(false);
-    setCancelling(null);
-    setReason("");
-    reload();
+    setFailedId(r.ok ? null : cancelling.id);
+    // Not cancelled: the dialog stays and says so, with the reason as it was typed.
+    if (r.ok) {
+      setCancelling(null);
+      setReason("");
+    }
+    reload().catch(() => {});
   }
 
   return (
@@ -129,7 +136,7 @@ export default function AppointmentsPage() {
                     <Badge tone={STATUS_TONE[a.status]}>{t(`status.${a.status}`)}</Badge>
                     {a.status === "booked" && (
                       <>
-                        <Button variant="ghost" onClick={() => setCancelling(a)}>
+                        <Button variant="ghost" onClick={() => { setFailedId(null); setCancelling(a); }}>
                           {t("cancel")}
                         </Button>
                         <Button variant="secondary" onClick={() => setMoving(a)}>
@@ -151,6 +158,7 @@ export default function AppointmentsPage() {
                         {t("writeReview")}
                       </Link>
                     )}
+                    {failedId === a.id && <p role="alert" className="basis-full text-sm text-status-late">{t("saveFailed")}</p>}
                   </div>
                 </li>
               );
@@ -186,6 +194,7 @@ export default function AppointmentsPage() {
             {t("reasonLabel")}
             <textarea value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} rows={3} className="rounded-field border border-border bg-card p-3 text-sm outline-none focus:border-primary" />
           </label>
+          {cancelling !== null && failedId === cancelling.id && <p role="alert" className="text-sm text-status-late">{t("saveFailed")}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setCancelling(null)} disabled={busy}>
               {t("back")}

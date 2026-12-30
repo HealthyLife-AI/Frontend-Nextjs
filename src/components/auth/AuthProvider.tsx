@@ -209,8 +209,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // made), so a renewed token does not make every screen load again.
   const authorizedFetch = useCallback(
     async (path: string, init: RequestInit = {}): Promise<Response> => {
+      const saves = init.method !== undefined && init.method !== "GET";
       // A write can change any list: nothing shown before it is worth keeping.
-      if (init.method && init.method !== "GET") remembered.clear();
+      if (saves) remembered.clear();
 
       // FE-16: a 429 is retried after Retry-After (lib/rateLimit), never handed
       // to the page as if the list were empty.
@@ -223,19 +224,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           })
         );
 
-      return sendWithSession(send, {
-        token: () => session?.accessToken ?? null,
-        renew: refreshSession,
-        refused: clearSession,
-        unreachable: () => {
-          // A save that failed is told where it was made; the shell speaks of what did not load.
-          if (!init.method || init.method === "GET") announce("unreachable");
-          return notReached(callFailed);
-        },
-      });
+      const unreachable = () => {
+        // A save that failed is told where it was made; the shell speaks of what did not load.
+        if (!saves) announce("unreachable");
+        return notReached(callFailed);
+      };
+      const answer = sendWithSession(send, { token: () => session?.accessToken ?? null, renew: refreshSession, refused: clearSession, unreachable });
+
+      // A page frees its button when the answer comes, so a save always gets one, also when nobody answered (the
+      // server is away for a release, the line dropped). A load still fails: "no answer" would read as "not found".
+      return saves ? answer.catch(unreachable) : answer;
     },
     [callFailed, clearSession, locale]
   );
+
+  // The three ways in are told as well when nobody answers. Not as 503, which there means "Google is not set up".
+  const noAnswer = useCallback(() => Response.json({ message: callFailed }, { status: 504 }), [callFailed]);
 
   const login = useCallback(
     async (email: string, password: string): Promise<AuthActionResult> => {
@@ -243,7 +247,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
-      });
+      }).catch(noAnswer);
 
       if (!res.ok) return parseError(res);
 
@@ -252,7 +256,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return { ok: true };
     },
-    [applySession]
+    [applySession, noAnswer]
   );
 
   const register = useCallback(
@@ -261,7 +265,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-      });
+      }).catch(noAnswer);
 
       if (!res.ok) return parseError(res);
 
@@ -270,7 +274,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return { ok: true };
     },
-    [applySession]
+    [applySession, noAnswer]
   );
 
   const loginWithGoogle = useCallback(
@@ -279,7 +283,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(termsVersion ? { access_token: accessToken, terms_version: termsVersion } : { access_token: accessToken }),
-      });
+      }).catch(noAnswer);
 
       if (!res.ok) return parseError(res);
 
@@ -288,7 +292,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       return { ok: true };
     },
-    [applySession]
+    [applySession, noAnswer]
   );
 
   const logout = useCallback(async () => {
