@@ -106,8 +106,10 @@ export function ReviewsPanel({ subscriberId, readOnly }: { subscriberId: string;
 
   async function confirmDelete() {
     if (!deleting) return;
+    setError(null);
     const ok = await deleteReview(authorizedFetch, subscriberId, deleting.id);
-    if (ok) setReviews((current) => (current ?? []).filter((r) => r.id !== deleting.id));
+    if (!ok) return setError(t("errorDelete"));
+    setReviews((current) => (current ?? []).filter((r) => r.id !== deleting.id));
     setDeleting(null);
   }
 
@@ -228,7 +230,7 @@ export function ReviewsPanel({ subscriberId, readOnly }: { subscriberId: string;
                       <button type="button" onClick={() => { setError(null); setEditing({ id: review.id, draft: toDraft(review) }); }} aria-label={t("edit")} className="text-ink-muted hover:text-primary">
                         <Pencil size={16} />
                       </button>
-                      <button type="button" onClick={() => setDeleting(review)} aria-label={t("delete")} className="text-ink-muted hover:text-status-late">
+                      <button type="button" onClick={() => { setError(null); setDeleting(review); }} aria-label={t("delete")} className="text-ink-muted hover:text-status-late">
                         <Trash2 size={16} />
                       </button>
                     </>
@@ -267,6 +269,7 @@ export function ReviewsPanel({ subscriberId, readOnly }: { subscriberId: string;
       <Dialog open={deleting !== null} onClose={() => setDeleting(null)} title={t("deleteTitle")}>
         <div className="flex flex-col gap-4">
           <p className="text-sm text-ink-muted">{t("deleteBody")}</p>
+          {error && <p role="alert" className="text-sm text-status-late">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setDeleting(null)}>
               {t("cancel")}

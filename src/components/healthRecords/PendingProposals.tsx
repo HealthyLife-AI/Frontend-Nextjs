@@ -53,6 +53,12 @@ export function PendingProposals({ subscriberId, readOnly }: { subscriberId: str
 
   const isRemovingConfirmed = (p: Proposal) => p.kind === "allergy" && p.action === "remove" && allergyById.get(p.target_id ?? 0)?.class === "confirmed_allergy";
 
+  function open(proposal: Proposal, decision: "approve" | "reject") {
+    setError(null);
+    setNote("");
+    setDeciding({ proposal, decision });
+  }
+
   async function confirm() {
     if (!deciding) return;
     setBusy(true);
@@ -61,6 +67,8 @@ export function PendingProposals({ subscriberId, readOnly }: { subscriberId: str
     if (!r.ok) {
       const code = (r.error as { code?: string }).code;
       setError(code === "proposal_stale" ? t("stale") : code === "follow_up_ended" ? t("ended") : t("saveFailed"));
+      // Nothing was decided: the dialog stays and says so, with the note as it was typed.
+      if (!code) return;
     } else {
       setError(null);
     }
@@ -83,10 +91,10 @@ export function PendingProposals({ subscriberId, readOnly }: { subscriberId: str
             <p className="text-sm text-ink">{describe(p)}</p>
             {!readOnly && (
               <div className="flex shrink-0 gap-2">
-                <Button variant="secondary" onClick={() => setDeciding({ proposal: p, decision: "reject" })}>
+                <Button variant="secondary" onClick={() => open(p, "reject")}>
                   {t("reject")}
                 </Button>
-                <Button onClick={() => setDeciding({ proposal: p, decision: "approve" })}>{t("approve")}</Button>
+                <Button onClick={() => open(p, "approve")}>{t("approve")}</Button>
               </div>
             )}
           </li>
@@ -106,6 +114,7 @@ export function PendingProposals({ subscriberId, readOnly }: { subscriberId: str
               {t("noteOptional")}
               <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} className="rounded-field border border-border bg-card p-3 text-sm outline-none focus:border-primary" />
             </label>
+            {error && <p role="alert" className="text-sm text-status-late">{error}</p>}
             <div className="flex justify-end gap-2">
               <Button variant="ghost" onClick={() => setDeciding(null)} disabled={busy}>
                 {t("cancel")}

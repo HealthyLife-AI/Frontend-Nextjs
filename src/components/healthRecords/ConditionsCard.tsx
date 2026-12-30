@@ -6,6 +6,7 @@ import { HeartPulse, X } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/Button";
 import { addCondition, getConditions, removeCondition, updateCondition, type Condition, type ConditionOption } from "@/lib/conditions/api";
+import { intoView } from "@/lib/intoView";
 
 const section = "rounded-panel border border-border/70 bg-card p-5 shadow-panel";
 
@@ -49,8 +50,10 @@ export function ConditionsCard({ subscriberId }: { subscriberId: string }) {
     const result = await action();
     const failed = typeof result === "boolean" ? !result : !result.ok;
     if (failed) setError(typeof result === "boolean" ? t("saveFailed") : (result.error?.message ?? t("saveFailed")));
-    await reload();
+    // Shown as the server has it, refused or not. When it cannot be asked, the boxes are still freed.
+    await reload().catch(() => failed || setError(t("loadFailed")));
     setBusy(false);
+    return !failed;
   }
 
   if (items === null) return error ? <p className="text-sm text-danger">{error}</p> : null;
@@ -63,11 +66,10 @@ export function ConditionsCard({ subscriberId }: { subscriberId: string }) {
     return run(() => (existing ? removeCondition(authorizedFetch, subscriberId, existing.id) : addCondition(authorizedFetch, subscriberId, { code })));
   }
 
-  function addOther() {
+  async function addOther() {
     const text = otherText.trim();
     if (!text) return;
-    setOtherText("");
-    return run(() => addCondition(authorizedFetch, subscriberId, { code: "other", other_text: text }));
+    if (await run(() => addCondition(authorizedFetch, subscriberId, { code: "other", other_text: text }))) setOtherText("");
   }
 
   function saveNote(c: Condition, note: string) {
@@ -161,7 +163,7 @@ export function ConditionsCard({ subscriberId }: { subscriberId: string }) {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+        <p ref={intoView} role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
           {error}
         </p>
       )}

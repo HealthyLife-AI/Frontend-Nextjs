@@ -122,6 +122,13 @@ content's place (`ServerUnreachable`), never the sign-in page. It tries again
 by itself. On a page that is already open, the shell's banner says that
 something did not load, so an empty list is not read as "nothing here".
 
+**Every save says how it ended (2026-12-30).** `authorizedFetch` always answers
+a save: with no server it is a 503 and a message, never a rejection that leaves
+the button waiting for ever. (Reading still rejects, so a page does not take
+"no answer" for "not found".) A form keeps what was typed and says the failure
+where the button is: inside the dialog when there is one, and with
+`ref={intoView}` when the message can be off the screen.
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,

@@ -402,6 +402,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
    * tick, the rest is shown so it is not missed.
    */
   function handleActivateClick() {
+    setError(null);
     const conflicts = localConflicts();
 
     if (conflicts.length > 0 || medicationNames.length > 0) {
@@ -579,7 +580,10 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
           </p>
           <Button
             variant="secondary"
-            onClick={() => setAllergenDialog({ key: Date.now(), mode: "acknowledge", conflicts: fromServer((currentPlan.allergen_conflicts ?? []).filter((c) => c.severity === "confirmed_allergy")) })}
+            onClick={() => {
+              setError(null);
+              setAllergenDialog({ key: Date.now(), mode: "acknowledge", conflicts: fromServer((currentPlan.allergen_conflicts ?? []).filter((c) => c.severity === "confirmed_allergy")) });
+            }}
             className="shrink-0"
           >
             {tAllergen("review")}
@@ -806,6 +810,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
           conflicts={allergenDialog.conflicts}
           medications={allergenDialog.mode === "activate" ? medicationNames : []}
           busy={activating || acknowledging || saving}
+          error={error}
           onCancel={() => setAllergenDialog(null)}
           onConfirm={() =>
             allergenDialog.mode === "acknowledge"

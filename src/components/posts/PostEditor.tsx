@@ -25,6 +25,7 @@ import {
   type PostAudience,
   type PostInput,
 } from "@/lib/posts/api";
+import { intoView } from "@/lib/intoView";
 
 /** The codes a post can be aimed at ("other" is free text per patient, so it is not one). */
 const CONDITION_CODES = [
@@ -185,7 +186,7 @@ export function PostEditor({ post, initial }: { post?: Post; initial?: Partial<P
         </div>
 
         {error && (
-          <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+          <p ref={intoView} role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
             {error}
           </p>
         )}
@@ -284,7 +285,7 @@ export function PostEditor({ post, initial }: { post?: Post; initial?: Partial<P
             </Button>
           )}
           {saved && (
-            <Button type="button" variant="ghost" className="ms-auto text-status-late" disabled={busy !== null} onClick={() => setConfirmDelete(true)}>
+            <Button type="button" variant="ghost" className="ms-auto text-status-late" disabled={busy !== null} onClick={() => { setError(null); setConfirmDelete(true); }}>
               {t("delete")}
             </Button>
           )}
@@ -297,6 +298,7 @@ export function PostEditor({ post, initial }: { post?: Post; initial?: Partial<P
 
       <Dialog open={confirmDelete} onClose={() => setConfirmDelete(false)} title={t("deleteTitle")} busy={busy === "delete"}>
         <p className="mb-5 text-sm text-ink-muted">{t("deleteBody")}</p>
+        {error && <p role="alert" className="mb-4 text-sm text-status-late">{error}</p>}
         <div className="flex justify-end gap-2.5">
           <Button type="button" variant="ghost" onClick={() => setConfirmDelete(false)} disabled={busy === "delete"}>
             {t("cancel")}

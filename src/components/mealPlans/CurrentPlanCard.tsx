@@ -9,6 +9,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { duplicateMealPlan, listMealPlans } from "@/lib/mealPlans/api";
 import { useRouter } from "@/i18n/navigation";
 import type { MealPlan } from "@/lib/mealPlans/types";
+import { intoView } from "@/lib/intoView";
 
 /**
  * Item C: what this patient is on right now — the target the
@@ -28,6 +29,7 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
   const [plans, setPlans] = useRemembered<MealPlan[] | null>(`client:${subscriberId}:plans`, null);
   const [showPrevious, setShowPrevious] = useState(false);
   const [duplicating, setDuplicating] = useState<number | null>(null);
+  const [startFailed, setStartFailed] = useState(false);
   const router = useRouter();
 
   const load = useCallback(async () => {
@@ -43,9 +45,11 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
   /** Item E: opens the new draft straight away — it is what she edits next. */
   async function startFrom(planId: number) {
     setDuplicating(planId);
+    setStartFailed(false);
     const result = await duplicateMealPlan(authorizedFetch, subscriberId, planId);
     setDuplicating(null);
-    if (result.ok) router.push(`/dashboard/patients/${subscriberId}/plan?planId=${result.data.id}`);
+    if (!result.ok) return setStartFailed(true);
+    router.push(`/dashboard/patients/${subscriberId}/plan?planId=${result.data.id}`);
   }
 
   if (!plans) return null;
@@ -76,6 +80,7 @@ export function CurrentPlanCard({ subscriberId }: { subscriberId: string }) {
         <ClipboardList size={18} className="text-primary" aria-hidden="true" />
         <h2 className="text-base font-bold text-ink">{t("title")}</h2>
       </div>
+      {startFailed && <p ref={intoView} role="alert" className="text-sm text-status-late">{t("startFailed")}</p>}
 
       {active ? (
         <div className="flex flex-col gap-3">

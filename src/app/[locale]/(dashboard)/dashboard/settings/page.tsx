@@ -135,6 +135,7 @@ export default function SettingsPage() {
   function set<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((v) => ({ ...v, [key]: value }));
     setNotice(null);
+    setError(null);
   }
 
   function discard() {
@@ -258,14 +259,14 @@ export default function SettingsPage() {
                 description={t("profileDescription")}
                 footerRef={footerRef}
                 footerStatus={
-                  dirty ? (
+                  error ? (
+                    <span role="alert" className="font-semibold text-status-late-ink">
+                      {error}
+                    </span>
+                  ) : dirty ? (
                     <span className="flex items-center gap-2 font-semibold text-status-attention-ink">
                       {statusDot}
                       {t("unsaved")}
-                    </span>
-                  ) : error ? (
-                    <span role="alert" className="font-semibold text-status-late-ink">
-                      {error}
                     </span>
                   ) : notice ? (
                     <span role="status" className="font-semibold text-status-on-track-ink">
@@ -282,11 +283,6 @@ export default function SettingsPage() {
                 {loadFailed && (
                   <p role="alert" className="mb-4 rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late-ink">
                     {t("loadFailed")}
-                  </p>
-                )}
-                {dirty && error && (
-                  <p role="alert" className="mb-4 rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late-ink">
-                    {error}
                   </p>
                 )}
 
@@ -372,9 +368,9 @@ export default function SettingsPage() {
                   footerVisible ? "pointer-events-none invisible translate-y-full opacity-0" : "translate-y-0 opacity-100"
                 }`}
               >
-                <span className="flex items-center gap-2 text-sm font-bold text-ink">
-                  {statusDot}
-                  {t("unsavedBar")}
+                <span className={`flex items-center gap-2 text-sm font-bold ${error ? "text-status-late-ink" : "text-ink"}`}>
+                  {!error && statusDot}
+                  {error ?? t("unsavedBar")}
                 </span>
                 <div className="flex gap-2">
                   <Button type="button" variant="ghost" onClick={discard} disabled={saving}>

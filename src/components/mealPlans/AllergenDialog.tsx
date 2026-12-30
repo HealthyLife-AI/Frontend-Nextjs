@@ -56,6 +56,7 @@ export function AllergenConfirmDialog({
   conflicts,
   medications,
   busy,
+  error,
   onCancel,
   onConfirm,
 }: {
@@ -65,6 +66,8 @@ export function AllergenConfirmDialog({
   conflicts: DialogConflict[];
   medications: string[];
   busy: boolean;
+  /** Why the last try failed: the page's own message is behind the dialog. */
+  error: string | null;
   onCancel: () => void;
   onConfirm: () => void;
 }) {
@@ -129,6 +132,8 @@ export function AllergenConfirmDialog({
             {t("tick")}
           </label>
         )}
+
+        {error && <p role="alert" className="text-sm text-status-late">{error}</p>}
 
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onCancel} disabled={busy}>

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { addBodyCompositionReading, getHealthProfile, saveHealthProfile } from "@/lib/clients/api";
 import { bmiNeedsReview, computeBmi } from "@/lib/clients/bmi";
 import type { ActivityLevel, Gender } from "@/lib/clients/types";
+import { intoView } from "@/lib/intoView";
 
 const ACTIVITY_LEVELS: ActivityLevel[] = ["sedentary", "light", "moderate", "active", "very_active"];
 
@@ -116,7 +117,7 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
     if (hasCompositionData) {
       // Nutritionist-entered, so the backend stamps source: clinic-analyser
       // (BR-11/BR-13) — nothing to set here, the endpoint decides by who's calling.
-      await addBodyCompositionReading(authorizedFetch, subscriberId, {
+      const reading = await addBodyCompositionReading(authorizedFetch, subscriberId, {
         recorded_at: new Date().toISOString().slice(0, 10),
         weight_kg: Number(weight),
         // Hers, not the computed figure: the form only suggests one.
@@ -129,6 +130,12 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
         thigh_cm: thighCm ? Number(thighCm) : null,
         arm_cm: armCm ? Number(armCm) : null,
       });
+
+      if (!reading.ok) {
+        setFormError(reading.error.message);
+        setSubmitting(false);
+        return;
+      }
     }
 
     setDailyCalorieNeeds(profileResult.data.daily_calorie_needs);
@@ -349,7 +356,7 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
       </section>
 
       {formError && (
-        <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+        <p ref={intoView} role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
           {formError}
         </p>
       )}

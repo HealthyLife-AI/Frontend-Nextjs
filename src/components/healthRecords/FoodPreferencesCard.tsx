@@ -7,6 +7,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { getFoodPreferences, saveFoodPreferences, type FoodPreferences, type PreferredFood } from "@/lib/foodPreferences/api";
 import type { Food } from "@/lib/clients/types";
 import { searchFoods } from "@/lib/mealPlans/api";
+import { intoView } from "@/lib/intoView";
 
 const MIN_QUERY = 2;
 const DEBOUNCE_MS = 300;
@@ -198,7 +199,7 @@ export function FoodPreferencesCard({ subscriberId, readOnly }: { subscriberId: 
       )}
 
       {error && (
-        <p role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
+        <p ref={intoView} role="alert" className="rounded-field bg-status-late-bg px-3.5 py-2.5 text-sm text-status-late">
           {error}
         </p>
       )}
