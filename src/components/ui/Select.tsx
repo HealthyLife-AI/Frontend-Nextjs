@@ -36,7 +36,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </select>
 
           {shown && (
-            <span aria-hidden="true" dir="ltr" className="pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-sm text-ink tabular-nums">
+            <span aria-hidden="true" dir="ltr" className="pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-sm text-ink tabular-nums pointer-coarse:text-base">
               {shown}
             </span>
           )}
