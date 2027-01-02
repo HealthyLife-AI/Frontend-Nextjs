@@ -227,6 +227,12 @@
       },
       "fillHealthProfile": "Fill health profile",
       "countryCode": "Country code",
+      "palestine": "Palestine",
+      "countryGroups": {
+        "region": "Middle East and North Africa",
+        "europe": "Europe",
+        "elsewhere": "Other countries"
+      },
       "username": "Username",
       "usernameHint": "Optional: leave empty to have one generated (like pt104.k7m2), or type English letters, digits and . _ - (3 to 30)."
     },
@@ -2304,7 +2310,24 @@
       "Asia_Beirut": "Beirut",
       "Asia_Damascus": "Damascus",
       "Africa_Cairo": "Cairo",
-      "Europe_Istanbul": "Istanbul"
+      "Europe_Istanbul": "Istanbul",
+      "Europe_London": "London",
+      "Europe_Dublin": "Dublin",
+      "Europe_Lisbon": "Lisbon",
+      "Europe_Paris": "Paris",
+      "Europe_Berlin": "Berlin",
+      "Europe_Madrid": "Madrid",
+      "Europe_Rome": "Rome",
+      "Europe_Amsterdam": "Amsterdam",
+      "Europe_Brussels": "Brussels",
+      "Europe_Zurich": "Zurich",
+      "Europe_Vienna": "Vienna",
+      "Europe_Copenhagen": "Copenhagen",
+      "Europe_Oslo": "Oslo",
+      "Europe_Stockholm": "Stockholm",
+      "Europe_Warsaw": "Warsaw",
+      "Europe_Athens": "Athens",
+      "Europe_Helsinki": "Helsinki"
     },
     "appointmentTimesIn": "Times are in {zone} time ({offset})."
   },

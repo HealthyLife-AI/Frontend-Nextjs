@@ -227,6 +227,12 @@
       },
       "fillHealthProfile": "تعبئة الملف الصحي",
       "countryCode": "رمز الدولة",
+      "palestine": "فلسطين",
+      "countryGroups": {
+        "region": "الشرق الأوسط وشمال أفريقيا",
+        "europe": "أوروبا",
+        "elsewhere": "دول أخرى"
+      },
       "username": "اسم المستخدم",
       "usernameHint": "اختياري: اتركه فارغًا ليُولَّد تلقائيًا (مثل pt104.k7m2). أو اكتب اسمًا بالإنجليزية: أحرف وأرقام و . _ - (من 3 إلى 30)."
     },
@@ -2304,7 +2310,24 @@
       "Asia_Beirut": "بيروت",
       "Asia_Damascus": "دمشق",
       "Africa_Cairo": "القاهرة",
-      "Europe_Istanbul": "إسطنبول"
+      "Europe_Istanbul": "إسطنبول",
+      "Europe_London": "لندن",
+      "Europe_Dublin": "دبلن",
+      "Europe_Lisbon": "لشبونة",
+      "Europe_Paris": "باريس",
+      "Europe_Berlin": "برلين",
+      "Europe_Madrid": "مدريد",
+      "Europe_Rome": "روما",
+      "Europe_Amsterdam": "أمستردام",
+      "Europe_Brussels": "بروكسل",
+      "Europe_Zurich": "زيورخ",
+      "Europe_Vienna": "فيينا",
+      "Europe_Copenhagen": "كوبنهاغن",
+      "Europe_Oslo": "أوسلو",
+      "Europe_Stockholm": "ستوكهولم",
+      "Europe_Warsaw": "وارسو",
+      "Europe_Athens": "أثينا",
+      "Europe_Helsinki": "هلسنكي"
     },
     "appointmentTimesIn": "الأوقات بتوقيت {zone} ({offset})."
   },
