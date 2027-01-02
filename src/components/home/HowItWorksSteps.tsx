@@ -19,7 +19,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const STEPS: {
   icon: LucideIcon;
@@ -306,6 +306,7 @@ function MealRow({ i, label, meal, kcal }: { i: number; label: string; meal: str
 
 function WatchScene({ active }: { active: boolean }) {
   const t = useTranslations("home.howItWorks.scene3");
+  const locale = useLocale();
   // Three daily-check alerts plus one patient request — the same two queues the
   // nutritionist's home screen shows each morning.
   const alerts: {
@@ -349,7 +350,7 @@ function WatchScene({ active }: { active: boolean }) {
               {t("summaryTitle")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-              <Languages size={11} /> AR
+              <Languages size={11} /> {locale.toUpperCase()}
             </span>
           </div>
           <p className="text-[13px] leading-relaxed text-ink">{t("summaryBody")}</p>

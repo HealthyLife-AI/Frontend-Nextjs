@@ -146,6 +146,21 @@ Europe as much as for ours:
 5. **A country is picked by name and shown as its code** (`CountryCodeSelect`),
    starting from the nutritionist's own.
 
+**English homepage addendum, 2027-01-02.** The English homepage speaks to a
+nutritionist in Britain or Europe. It is not a translation of the Arabic one, and
+neither page's words follow when the other's change:
+
+1. **It promises only what a clinic there gets**: no food costs (known for three
+   countries), and no offline mode, push or evening reminder, which only the phone
+   app has. `home.test.ts` fails when it does.
+2. **A name in the food strip is typed into the food search first**, and goes in
+   with the number stored there (`englishFoods.ts`).
+3. **The phone shows the patient's page in the browser**, with the labels of
+   `patient.*`.
+4. **Sara's week has one set of numbers** in every picture of the page: 92%, up
+   from 86%.
+5. **Each language has its own date** in the sitemap (`PUBLIC_PAGES`, `english`).
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,

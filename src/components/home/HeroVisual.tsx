@@ -34,7 +34,8 @@ const RING_VALUE = 0.92;
  * "satellite" cards float over it at different parallax depths:
  *
  * - a notification that cycles through the platform's proactive loop
- *   (adherence alert → WhatsApp reminder → weekly AI summary), which is
+ *   (adherence alert → WhatsApp reminder → weekly AI summary; on the
+ *   English page the patient's request stands in the middle), which is
  *   the product's core promise shown rather than described;
  * - an adherence ring that draws itself to 92% once on screen.
  *

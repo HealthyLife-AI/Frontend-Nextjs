@@ -10,20 +10,19 @@ import { prefersReducedMotion, useInView } from "./useInView";
  * letters on every paint, so the last glyph simply changes form as its
  * neighbour arrives, exactly as it does in a text field.
  *
+ * The whole text is there from the start, unseen, under the typed one: it
+ * holds the card's height while it is typed, and is what a screen reader reads.
+ *
  * Reduced motion: the full text renders at once, no caret.
  */
 export function Typewriter({
   text,
   speedMs = 26,
   className = "",
-  dir,
-  lang,
 }: {
   text: string;
   speedMs?: number;
   className?: string;
-  dir?: "rtl" | "ltr";
-  lang?: string;
 }) {
   const { ref, inView } = useInView<HTMLParagraphElement>({ threshold: 0.4, rootMargin: "0px" });
   const [count, setCount] = useState(0);
@@ -48,9 +47,12 @@ export function Typewriter({
   const done = count >= text.length;
 
   return (
-    <p ref={ref} dir={dir} lang={lang} className={className} aria-label={text}>
-      <span aria-hidden="true">{text.slice(0, count)}</span>
-      <span aria-hidden="true" className={`ms-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-current ${done ? "opacity-0" : "animate-caret"}`} />
+    <p ref={ref} className={`grid *:[grid-area:1/1] ${className}`}>
+      <span className="opacity-0">{text}</span>
+      <span aria-hidden="true">
+        {text.slice(0, count)}
+        <span className={`ms-0.5 inline-block h-[1em] w-0.5 translate-y-[0.15em] bg-current ${done ? "opacity-0" : "animate-caret"}`} />
+      </span>
     </p>
   );
 }

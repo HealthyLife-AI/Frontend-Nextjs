@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Check, Languages, Lock, ShieldCheck, Sparkles } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 /**
  * The small product illustrations inside the "why" bento cards. Each is
@@ -236,12 +236,13 @@ export async function PrivacyVisual() {
 
 export async function LanguageVisual() {
   const t = await getTranslations("home.why.visual");
+  const arabic = (await getLocale()) === "ar";
 
   return (
     <div className="flex items-center justify-between gap-4 rounded-2xl border border-divider bg-gradient-to-b from-canvas to-white p-4">
       <div className="relative flex rounded-full bg-white p-1 shadow-card">
-        <span className="rounded-full bg-gradient-to-br from-primary to-mkt-teal-deep px-3 py-1.5 text-xs font-bold text-white">{t("langAr")}</span>
-        <span className="px-3 py-1.5 text-xs font-semibold text-ink-muted">{t("langEn")}</span>
+        <span className="rounded-full bg-gradient-to-br from-primary to-mkt-teal-deep px-3 py-1.5 text-xs font-bold text-white">{t(arabic ? "langAr" : "langEn")}</span>
+        <span className="px-3 py-1.5 text-xs font-semibold text-ink-muted">{t(arabic ? "langEn" : "langAr")}</span>
       </div>
       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mkt-mint-bg text-mkt-emerald-deep">
         <Languages size={20} strokeWidth={1.75} />

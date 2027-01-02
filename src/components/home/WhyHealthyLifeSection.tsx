@@ -10,7 +10,7 @@ import { SpotlightGrid } from "./SpotlightGrid";
 /**
  * "Why HealthyLife" as a bento grid: four capability cards with live,
  * CSS-drawn product visuals (`BentoVisuals`) and two smaller trust
- * tiles (privacy, Arabic-first). The grid is wrapped in `SpotlightGrid`
+ * tiles (privacy, the two languages). The grid is wrapped in `SpotlightGrid`
  * so a soft glow and lit border follow the cursor across the cards.
  *
  * The designer's illustrations and section backdrop sit inside this

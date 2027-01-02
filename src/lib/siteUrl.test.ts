@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 
+import sitemap from "../app/sitemap.ts";
 import { OLD_DOMAIN_REDIRECT, PRIVATE_PAGE, publicPageMetadata, SITE_URL, siteUrl } from "./siteUrl.ts";
 import { patientWebUrl } from "./patient/install.ts";
 
@@ -23,6 +24,14 @@ test("a public page names its own address, its other language and its Open Graph
   });
   assert.equal(meta.openGraph.url, "https://healthylifecoach.app/en/privacy");
   assert.equal(publicPageMetadata("ar", "", "Home").alternates.canonical, "https://healthylifecoach.app/ar");
+  assert.deepEqual(["ar", "en"].map((locale) => publicPageMetadata(locale, "", "Home").openGraph.locale), ["ar_AR", "en_GB"]);
+});
+
+test("a page that changed in one language says so for that one only", () => {
+  const changed = new Map(sitemap().map((entry) => [entry.url, entry.lastModified]));
+  assert.equal(changed.get("https://healthylifecoach.app/ar"), "2026-12-27");
+  assert.equal(changed.get("https://healthylifecoach.app/en"), "2027-01-02");
+  assert.equal(changed.get("https://healthylifecoach.app/en/about"), changed.get("https://healthylifecoach.app/ar/about"));
 });
 
 test("the old address moves to the new one, except the calls of a tab that is still open", () => {

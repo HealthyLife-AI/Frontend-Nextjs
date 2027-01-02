@@ -4,8 +4,8 @@
  * (`database/seeders/ArabicFoodSeeder.php`), names and kcal/100 g as
  * stored — real product data, not marketing placeholders, which is the
  * whole point of showing them. Kept as a TS constant rather than in the
- * message files because they are catalog rows, not UI copy: both names
- * are shown regardless of locale.
+ * message files because they are catalog rows, not UI copy: the Arabic page
+ * shows both names. The English page has a strip of its own (englishFoods.ts).
  */
 export type FoodEntry = { ar: string; en: string; kcal: number };
 

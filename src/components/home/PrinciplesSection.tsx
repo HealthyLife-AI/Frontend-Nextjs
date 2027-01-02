@@ -19,8 +19,8 @@ const ITEMS: {
  * invented numbers (this is a pre-launch product with no pilot yet — the
  * same call the earlier section made); instead it states the three
  * commitments the product is built around, and shows one of them
- * happening: an illustrative weekly AI summary typing itself out in
- * Arabic, the way `WeeklySummaryService` writes them.
+ * happening: an illustrative weekly AI summary typing itself out in the
+ * page's language, in the sentences `WeeklySummaryService` writes.
  */
 export async function PrinciplesSection() {
   const t = await getTranslations("home.principles");
@@ -66,8 +66,6 @@ export async function PrinciplesSection() {
               </div>
               <Typewriter
                 text={t("summaryText")}
-                dir="rtl"
-                lang="ar"
                 className="min-h-[7.5rem] text-start text-lg leading-[1.9] text-white sm:text-xl"
               />
               <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-mkt-dark-muted">
