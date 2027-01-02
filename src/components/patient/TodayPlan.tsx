@@ -4,6 +4,7 @@ import { Check, ClipboardList, PartyPopper, Plus, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
+import { joinList } from "@/lib/format/text";
 import { foodName, formatDay, formatNumber } from "@/lib/patient/names";
 import { loggedItemIds, mealIsLogged, mealsForDay, nextMeal } from "@/lib/patient/today";
 import type { PatientMeal, PatientMealLog } from "@/lib/patient/types";
@@ -211,7 +212,7 @@ function MealRow({ meal, logged, busy, onLog }: { meal: PatientMeal; logged: boo
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="font-semibold text-ink">{name}</span>
-          <span className="truncate text-sm text-ink-muted">{meal.items.map((item) => foodName(item.food, locale)).join(locale === "ar" ? "، " : ", ")}</span>
+          <span className="truncate text-sm text-ink-muted">{joinList(meal.items.map((item) => foodName(item.food, locale)), locale)}</span>
         </span>
       </Link>
       {logged ? (

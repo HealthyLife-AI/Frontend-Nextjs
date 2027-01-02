@@ -15,6 +15,7 @@ import { RescheduleDialog } from "@/components/appointments/RescheduleDialog";
 import { useClinicZone } from "@/components/appointments/useClinicZone";
 import { ZoneNote } from "@/components/appointments/ZoneNote";
 import { cancelAppointment, closeAppointment, listAppointments, type Appointment } from "@/lib/appointments/api";
+import { joinList } from "@/lib/format/text";
 
 const DAYS = 14;
 const STATUS_TONE = { booked: "primary", completed: "success", cancelled: "neutral", no_show: "warning" } as const;
@@ -126,7 +127,7 @@ export default function AppointmentsPage() {
                       </Link>
                       <p className="flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
                         <Icon size={13} aria-hidden="true" /> {t(`channel.${a.channel}`)} · {t(`type.${a.type}`)}
-                        {a.topics.length > 0 && ` · ${a.topics.map((x) => t(`topic.${x}`)).join("، ")}`}
+                        {a.topics.length > 0 && ` · ${joinList(a.topics.map((x) => t(`topic.${x}`)), locale)}`}
                       </p>
                       {a.note && <p className="mt-1 text-xs text-ink">{a.note}</p>}
                       {a.cancel_reason && <p className="mt-1 text-xs text-ink-muted">{t("reason", { reason: a.cancel_reason === "follow_up_ended" ? t("reasonEnded") : a.cancel_reason })}</p>}

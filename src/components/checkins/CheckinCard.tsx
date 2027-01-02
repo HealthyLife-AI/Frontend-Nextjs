@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ClipboardList } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
@@ -15,7 +15,7 @@ import {
   type Checkin,
   type CheckinSettings,
 } from "@/lib/checkins/api";
-import { formatLongDate } from "@/lib/format/date";
+import { formatDateTime, formatLongDate } from "@/lib/format/date";
 import { intoView } from "@/lib/intoView";
 
 type Choice = "off" | "7" | "14";
@@ -32,7 +32,6 @@ const choiceOf = (s: CheckinSettings | null): Choice => (s?.interval_days === 7 
 export function CheckinCard({ subscriberId, readOnly }: { subscriberId: string; readOnly: boolean }) {
   const t = useTranslations("checkinCard");
   const locale = useLocale();
-  const format = useFormatter();
   const { authorizedFetch } = useAuth();
 
   const [loaded, setLoaded] = useState(false);
@@ -73,8 +72,6 @@ export function CheckinCard({ subscriberId, readOnly }: { subscriberId: string; 
 
   if (!loaded) return null;
   if (failed) return <p className="text-sm text-danger">{t("loadFailed")}</p>;
-
-  const dateTime = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium", timeStyle: "short", numberingSystem: "latn" });
 
   async function save() {
     setBusy(true);
@@ -186,7 +183,7 @@ export function CheckinCard({ subscriberId, readOnly }: { subscriberId: string; 
               <Badge tone={c.status === "submitted" ? "success" : c.status === "pending" ? "warning" : "neutral"}>{t(`status.${c.status}`)}</Badge>
               {c.flagged && <Badge tone="danger">{t("needsAttention")}</Badge>}
               {c.flagged && c.reviewed_at && <Badge tone="neutral">{t("reviewed")}</Badge>}
-              {c.submitted_at && <span className="ms-auto text-xs text-ink-muted">{dateTime(c.submitted_at)}</span>}
+              {c.submitted_at && <span className="ms-auto text-xs text-ink-muted">{formatDateTime(c.submitted_at, locale)}</span>}
             </div>
 
             {c.answers_display.length > 0 && (

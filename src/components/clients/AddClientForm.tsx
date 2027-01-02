@@ -8,9 +8,11 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { TextField } from "@/components/ui/TextField";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
+import { CountryCodeSelect } from "@/components/clients/CountryCodeSelect";
 import { CredentialsCard } from "@/components/clients/CredentialsCard";
 import { createClient, type PatientCredentials } from "@/lib/clients/api";
-import { COUNTRY_CODES, defaultCountryCode, internationalPhone, localPhonePlaceholder, usernameErrorKey } from "@/lib/clients/credentials";
+import { usernameErrorKey } from "@/lib/clients/credentials";
+import { defaultCountry, internationalPhone, localPhoneExample } from "@/lib/clients/phone";
 import { GOAL_TYPES, type GoalType } from "@/lib/clients/types";
 
 
@@ -41,7 +43,7 @@ export function AddClientForm({
   const { authorizedFetch, user } = useAuth();
 
   const [name, setName] = useState("");
-  const [countryCode, setCountryCode] = useState<string>(() => defaultCountryCode(user?.country));
+  const [country, setCountry] = useState(() => defaultCountry(user));
   const [phone, setPhone] = useState("");
   const [username, setUsername] = useState("");
   const [goal, setGoal] = useState<GoalType>("weight_loss");
@@ -59,7 +61,7 @@ export function AddClientForm({
     setSubmitting(true);
     onBusyChange?.(true);
 
-    const result = await createClient(authorizedFetch, { name, phone: internationalPhone(countryCode, phone), goal, ...(username.trim() ? { username } : {}) });
+    const result = await createClient(authorizedFetch, { name, phone: internationalPhone(country, phone), goal, ...(username.trim() ? { username } : {}) });
     setSubmitting(false);
     onBusyChange?.(false);
 
@@ -132,13 +134,7 @@ export function AddClientForm({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-end gap-2" dir="ltr">
           <div className="w-28 shrink-0">
-            <Select label={t("countryCode")} value={countryCode} onChange={(e) => setCountryCode(e.target.value)}>
-              {COUNTRY_CODES.map((code) => (
-                <option key={code} value={code}>
-                  {code}
-                </option>
-              ))}
-            </Select>
+            <CountryCodeSelect value={country} onChange={setCountry} />
           </div>
           <div className="min-w-0 flex-1" dir="auto">
             <TextField
@@ -147,7 +143,7 @@ export function AddClientForm({
               type="tel"
               inputMode="tel"
               dir="ltr"
-              placeholder={localPhonePlaceholder(countryCode)}
+              placeholder={localPhoneExample(country)}
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}

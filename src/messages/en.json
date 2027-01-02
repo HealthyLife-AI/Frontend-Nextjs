@@ -78,7 +78,7 @@
     },
     "register": {
       "title": "Create your nutritionist account",
-      "subtitle": "Free to start. Add your first client the same day, no setup fees.",
+      "subtitle": "Free to start. Add your first patient the same day, no setup fees.",
       "name": "Full name",
       "email": "Email",
       "password": "Password",
@@ -138,7 +138,7 @@
     },
     "showcase": {
       "headline": "AI does not replace the nutritionist; it makes them more efficient.",
-      "body": "Plans, alternatives and follow-up between visits in one place, so your time goes to your clients, not to spreadsheets.",
+      "body": "Plans, alternatives and follow-up between visits in one place, so your time goes to your patients, not to spreadsheets.",
       "cardAlertTitle": "Adherence alert",
       "cardAlertBody": "Sara hasn't logged a meal in 3 days",
       "cardSummaryTitle": "Weekly AI summary",
@@ -165,9 +165,9 @@
   "clients": {
     "list": {
       "title": "Patients",
-      "subtitle": "Manage and track your clients' health status and nutritional adherence",
-      "addButton": "Add client",
-      "searchPlaceholder": "Search by name or client code...",
+      "subtitle": "Manage and track your patients' health status and nutritional adherence",
+      "addButton": "Add patient",
+      "searchPlaceholder": "Search by name or patient code...",
       "searchButton": "Search",
       "filterAll": "All",
       "filterActive": "Active",
@@ -175,15 +175,15 @@
       "filterStable": "Stable",
       "filterDeclining": "Declining",
       "filterStoppedLogging": "Stopped logging",
-      "columnName": "Client",
+      "columnName": "Patient",
       "columnGoal": "Health goal",
       "columnStatus": "Status",
       "columnLastActive": "Last active",
       "columnAdherence": "Adherence",
       "columnActions": "Actions",
       "viewAction": "View",
-      "empty": "No clients yet. Add your first client to get started.",
-      "noResults": "No clients match this filter or search.",
+      "empty": "No patients yet. Add your first patient to get started.",
+      "noResults": "No patients match this filter or search.",
       "showingRange": "Showing {from}–{to} of {total}",
       "previousPage": "Previous",
       "nextPage": "Next",
@@ -197,7 +197,7 @@
       }
     },
     "stats": {
-      "total": "Total clients",
+      "total": "Total patients",
       "active": "Activated",
       "stable": "Stable",
       "declining": "Declining",
@@ -205,20 +205,20 @@
       "notLoggedToday": "Not logged today"
     },
     "add": {
-      "title": "Add a new client",
+      "title": "Add a new patient",
       "subtitle": "Add their name, phone number and a username — the password is generated automatically",
       "name": "Full name",
       "phone": "Phone number",
       "goal": "Health goal",
-      "submit": "Add client",
-      "submitting": "Adding client...",
-      "successTitle": "Client added",
+      "submit": "Add patient",
+      "submitting": "Adding patient...",
+      "successTitle": "Patient added",
       "successSubtitle": "Send the username and password to {name} on WhatsApp so they can sign in to the app.",
-      "addAnother": "Add another client",
-      "backToList": "Back to client list",
+      "addAnother": "Add another patient",
+      "backToList": "Back to patient list",
       "close": "Close",
       "errors": {
-        "phoneTaken": "This phone number is already registered to one of your clients.",
+        "phoneTaken": "This phone number is already registered to one of your patients.",
         "phoneInvalid": "Invalid phone number. Pick the country code and type the number without its leading 0.",
         "usernameTaken": "This username is taken. Choose another one.",
         "usernameArabic": "Type the username in English letters, without Arabic letters.",
@@ -227,11 +227,17 @@
       },
       "fillHealthProfile": "Fill health profile",
       "countryCode": "Country code",
+      "palestine": "Palestine",
+      "countryGroups": {
+        "region": "Middle East and North Africa",
+        "europe": "Europe",
+        "elsewhere": "Other countries"
+      },
       "username": "Username",
       "usernameHint": "Optional: leave empty to have one generated (like pt104.k7m2), or type English letters, digits and . _ - (3 to 30)."
     },
     "detail": {
-      "backToList": "Back to client list",
+      "backToList": "Back to patient list",
       "consent": {
         "label": "Privacy policy:",
         "accepted": "accepted version <v>{version}</v> on {date}.",
@@ -239,7 +245,7 @@
         "missing": "not accepted yet (current version <v>{current}</v>). Their app stays locked until they accept."
       },
       "backToPatient": "Back to patient",
-      "codeLabel": "Client code",
+      "codeLabel": "Patient code",
       "phoneLabel": "Phone",
       "goalLabel": "Goal",
       "statusLabel": "Status",
@@ -300,7 +306,7 @@
       "tagPlaceholder": "Type and press Add",
       "removeTag": "Remove {value}",
       "sectionComposition": "Today's body composition (optional)",
-      "compositionHint": "Filling in any field here also logs a new dated reading in the client's history.",
+      "compositionHint": "Filling in any field here also logs a new dated reading in the patient's history.",
       "bmi": "BMI",
       "bmiUseComputed": "Use computed ({value})",
       "bmiReview": "The entered value is far from the computed one ({value}). Please review — you can still save it as is.",
@@ -382,7 +388,7 @@
       "editedHint": "The patient changed this entry after saving it (last on {date})."
     },
     "title": "Progress",
-    "loadFailed": "Could not load this client's progress.",
+    "loadFailed": "Could not load this patient's progress.",
     "weight": {
       "title": "Weight trend",
       "subtitle": "Every recorded reading in the selected period",
@@ -392,7 +398,7 @@
       "change": "Total change",
       "singleReading": "Only one reading so far — a trend needs at least two.",
       "emptyNoReadings": "No measurements recorded yet",
-      "emptyNoReadingsHint": "The trend appears once a reading is added from the health profile, or the client logs their own weight from the app.",
+      "emptyNoReadingsHint": "The trend appears once a reading is added from the health profile, or the patient logs their own weight from the app.",
       "ariaLabel": "Weight trend chart, {count} readings",
       "sourceClinic": "Clinic analyser",
       "sourceSelf": "Self-reported"
@@ -409,7 +415,7 @@
       "partial": "Logged on {logged} of {total} days — the empty days are days with no entry, not zero-calorie days.",
       "ariaLabel": "Planned versus logged calories, {days} days",
       "emptyNoData": "Nothing to compare yet",
-      "emptyNoDataHint": "This chart fills in once the client has an active plan and starts logging meals."
+      "emptyNoDataHint": "This chart fills in once the patient has an active plan and starts logging meals."
     },
     "adherence": {
       "title": "Plan adherence",
@@ -509,13 +515,13 @@
   },
   "plans": {
     "title": "Plan templates",
-    "subtitle": "Reusable plans you can apply to any client as a starting point",
+    "subtitle": "Reusable plans you can apply to any patient as a starting point",
     "empty": "No templates yet",
     "mealsCount": "{count} meals",
     "perDay": "{calories} kcal/day",
     "createdAt": "Saved {date}",
-    "applyTo": "Apply to a client",
-    "choosePatient": "Choose a client",
+    "applyTo": "Apply to a patient",
+    "choosePatient": "Choose a patient",
     "apply": "Apply",
     "applying": "Applying...",
     "applyFailed": "Could not apply this template.",
@@ -523,30 +529,30 @@
     "showDetails": "Show meals",
     "hideDetails": "Hide meals",
     "unnamed": "Untitled template",
-    "createFromPlan": "Create a template from a client's plan",
+    "createFromPlan": "Create a template from a patient's plan",
     "searchPlaceholder": "Search by template name",
     "sortLabel": "Sort",
     "sortNewest": "Newest first",
     "sortCaloriesAsc": "Calories: low to high",
     "sortCaloriesDesc": "Calories: high to low",
-    "toolbarNote": "{count, plural, one {# template} other {# templates}} · Applying creates a new draft you review and activate before the client sees it",
+    "toolbarNote": "{count, plural, one {# template} other {# templates}} · Applying creates a new draft you review and activate before the patient sees it",
     "noMatch": "No templates match that name.",
     "macroLegend": "{label} {grams}g · {percent}%",
     "macroBarLabel": "Calorie split: protein {protein}%, carbohydrates {carbs}%, fat {fat}%",
-    "emptyLead": "A template is a copy of a finished plan. Apply it to a new client and adjust it, instead of starting from scratch.",
-    "step1Title": "Open one of your clients' plans",
-    "step1Body": "From the client's file → Plan",
+    "emptyLead": "A template is a copy of a finished plan. Apply it to a new patient and adjust it, instead of starting from scratch.",
+    "step1Title": "Open one of your patients' plans",
+    "step1Body": "From the patient's file → Plan",
     "step2Title": "Choose \"Save as template\"",
     "step2Body": "And give it a name to tell it apart (optional)",
-    "step3Title": "Apply it to any client",
-    "step3Body": "It is applied as a new draft you review and activate before the client sees it",
-    "emptyFootnote": "The template is saved as an independent copy; editing that client's plan later never changes it.",
+    "step3Title": "Apply it to any patient",
+    "step3Body": "It is applied as a new draft you review and activate before the patient sees it",
+    "emptyFootnote": "The template is saved as an independent copy; editing that patient's plan later never changes it.",
     "startFromExisting": "Start from an existing plan",
-    "allPatients": "All clients",
+    "allPatients": "All patients",
     "openPlan": "Open plan",
-    "addFirstPatient": "Add your first client",
+    "addFirstPatient": "Add your first patient",
     "previewTitle": "How your template will look",
-    "previewCaption": "The name, number of meals, calories, the protein, carbohydrate and fat split, and a button to apply it straight to any client."
+    "previewCaption": "The name, number of meals, calories, the protein, carbohydrate and fat split, and a button to apply it straight to any patient."
   },
   "settings": {
     "title": "Settings",
@@ -565,7 +571,7 @@
     "genderFemale": "Female",
     "genderMale": "Male",
     "whatsappLabel": "WhatsApp number",
-    "whatsappHint": "With the country code, e.g. +970599123456. Your patients see this in the app to contact you.",
+    "whatsappHint": "With the country code, e.g. +447700900123. Your patients see this in the app to contact you.",
     "whatsappInvalid": "Enter the number in international format: a + and the country code, then digits only (8 to 15 digits).",
     "completionBanner": {
       "title": "Complete your profile",
@@ -645,12 +651,12 @@
     "aiBadge": "AI-generated",
     "fallbackBadge": "Templated — not AI-generated",
     "empty": "No summary yet",
-    "emptyHint": "The first weekly summary is generated after this client's first full week of activity, every Monday morning."
+    "emptyHint": "The first weekly summary is generated after this patient's first full week of activity, every Monday morning."
   },
   "home": {
     "meta": {
       "title": "HealthyLife AI | Nutrition clinic & meal planning software in Arabic",
-      "description": "Arabic-first software for dietitians: manage clients and appointments, design meal plans with Arabic dishes, allergen and glycemic load warnings, and follow adherence between visits. Start free."
+      "description": "Arabic-first software for dietitians: manage clients and appointments, design meal plans with Arabic dishes, allergen and glycaemic load warnings, and follow adherence between visits. Start free."
     },
     "nav": {
       "home": "Home",
@@ -734,7 +740,7 @@
       "step1Note": "Sign-in details sent over WhatsApp in one tap",
       "step2Number": "02",
       "step2Title": "Design their plan with alternatives",
-      "step2Body": "Pick meals from a rich local library, set flexible alternatives, and let the platform calculate calories and macros — and flag recorded allergens, glycemic load and sodium as you build.",
+      "step2Body": "Pick meals from a rich local library, set flexible alternatives, and let the platform calculate calories and macros — and flag recorded allergens, glycaemic load and sodium as you build.",
       "step2Note": "Cuts plan prep and editing time dramatically",
       "step3Number": "03",
       "step3Title": "Follow up between visits",
@@ -824,10 +830,10 @@
     "clinical": {
       "eyebrow": "Clinical depth",
       "title": "Every plan is checked <highlight>as you build it</highlight>",
-      "subtitle": "Recorded allergens, glycemic load, sodium and calories are checked for every food and alternative you add, and a food whose allergens aren't verified yet is marked. The warnings guide you — the decision stays yours.",
+      "subtitle": "Recorded allergens, glycaemic load, sodium and calories are checked for every food and alternative you add, and a food whose allergens aren't verified yet is marked. The warnings guide you — the decision stays yours.",
       "item1Title": "Allergy conflicts",
-      "item1Body": "Each food and alternative with recorded allergens is checked against the client's approved allergies and intolerances — celiac counts as a gluten allergy. A food whose allergens aren't verified yet is marked, so you check it yourself.",
-      "item2Title": "Glycemic index and load",
+      "item1Body": "Each food and alternative with recorded allergens is checked against the client's approved allergies and intolerances — coeliac counts as a gluten allergy. A food whose allergens aren't verified yet is marked, so you check it yourself.",
+      "item2Title": "Glycaemic index and load",
       "item2Body": "For diabetes, insulin resistance and prediabetes, high-GI foods — and high loads for the amount you chose — are flagged.",
       "item3Title": "Calorie target and safe floor",
       "item3Body": "A goal-adjusted suggestion from Mifflin-St Jeor × activity level, and a warning if a plan drops below the guideline floor.",
@@ -847,8 +853,8 @@
         "row1Note": "Conflicts with a confirmed peanut allergy",
         "row1Tag": "Allergy",
         "row2Food": "White rice · 200 g",
-        "row2Note": "High glycemic load for this amount",
-        "row2Tag": "Glycemic",
+        "row2Note": "High glycaemic load for this amount",
+        "row2Tag": "Glycaemic",
         "row3Food": "Feta cheese · 30 g",
         "row3Note": "High in sodium (1,116 mg/100 g)",
         "row3Tag": "Sodium",
@@ -1102,17 +1108,18 @@
         "empty": "The provider replied with nothing",
         "rejected_digit": "It named a number other than the computed ones",
         "rejected_length": "The reply was longer than the limit",
+        "rejected_language": "It was not written in the language asked for",
         "macro_label": "The macro description does not match the plan's shares",
         "unknown": "Unknown reason"
       }
     },
     "saved": "Plan saved.",
-    "activated": "Plan approved — this is now the client's active plan.",
+    "activated": "Plan approved — this is now the patient's active plan.",
     "templateSaved": "Saved as a reusable template.",
     "statusActive": "Active plan",
     "statusDraft": "Draft",
     "aiDraftTag": "Smart draft — review and edit before approving",
-    "aiDraftHint": "Generates an editable starting draft from the client's calorie target and allergies — always a draft, never sent to the client until you approve it.",
+    "aiDraftHint": "Generates an editable starting draft from the patient's calorie target and allergies — always a draft, never sent to the patient until you approve it.",
     "suggestPlan": "Suggest a starting plan",
     "saveAsTemplate": "Save as template",
     "savePlan": "Save plan",
@@ -1178,7 +1185,7 @@
       "carbs": "Carbohydrates",
       "fat": "Fat",
       "macroGrams": "{value}g ({percent}% of calories)",
-      "fiber": "Fiber",
+      "fiber": "Fibre",
       "fiberValue": "{value} g"
     },
     "templateNamePrompt": "Name this template (optional):",
@@ -1194,7 +1201,7 @@
     "eyebrow": "Food library",
     "title": "Food database",
     "subtitle": "Search 7,800+ foods with nutrition values per 100g, and add your local foods for review and approval.",
-    "searchPlaceholder": "Search in Arabic or English… e.g. chicken, rice, موز",
+    "searchPlaceholder": "Search in English or Arabic… e.g. chicken, brown rice, courgette",
     "searchHint": "Type at least two characters to search the food database.",
     "noResults": "No matching foods. You can add it yourself.",
     "addButton": "Add food",
@@ -1242,7 +1249,7 @@
       "protein_g_per_100g": "Protein (g)",
       "carbs_g_per_100g": "Carbs (g)",
       "fat_g_per_100g": "Fat (g)",
-      "fiber_g_per_100g": "Fiber (g)",
+      "fiber_g_per_100g": "Fibre (g)",
       "cancel": "Cancel",
       "allergens": "Allergens in this food",
       "allergensHint": "Used to exclude the food from drafts for patients with that allergy and to warn them in the app.",
@@ -1257,11 +1264,11 @@
         "other": "Other"
       },
       "extraTitle": "Extra values (optional)",
-      "glycemicIndex": "Glycemic index",
-      "glycemicHint": "Leave empty if there is no published source. Meat and oils have no glycemic index.",
+      "glycemicIndex": "Glycaemic index",
+      "glycemicHint": "Leave empty if there is no published source. Meat and oils have no glycaemic index.",
       "sodium": "Sodium (mg/100 g)",
       "source": "Source",
-      "sourceRequired": "A source is required when the glycemic index or sodium is filled.",
+      "sourceRequired": "A source is required when the glycaemic index or sodium is filled.",
       "costTier": "Cost",
       "prepLevel": "Preparation",
       "notSet": "Not set",
@@ -1285,7 +1292,7 @@
     "colSodium": "Sodium",
     "colMissing": "Missing",
     "missing": {
-      "glycemic_index": "glycemic index",
+      "glycemic_index": "glycaemic index",
       "sodium": "sodium",
       "cost_tier": "cost tier",
       "prep_level": "prep level"
@@ -1304,8 +1311,8 @@
     "overviewTitle": "Platform overview",
     "overviewSubtitle": "Platform-wide numbers and the food submissions waiting for your review.",
     "statNutritionists": "Nutritionists",
-    "statClients": "Total clients",
-    "statActiveClients": "Activated clients",
+    "statClients": "Total patients",
+    "statActiveClients": "Activated patients",
     "statFoods": "Approved foods",
     "statPending": "Awaiting review",
     "catalogBreakdown": "Food database composition",
@@ -1324,23 +1331,23 @@
     "delete": "Delete",
     "deleteTitle": "Delete food",
     "deleteBody": "\"{name}\" will be permanently removed from the food database. This cannot be undone.",
-    "deleteInUse": "This food can't be deleted because it's used in a meal plan or a client's log. Edit it instead.",
+    "deleteInUse": "This food can't be deleted because it's used in a meal plan or a patient's log. Edit it instead.",
     "filterAllStatus": "All statuses",
     "filterAllSources": "All sources",
     "searchPlaceholder": "Search by food name…",
     "nutritionistsTitle": "Nutritionists",
     "nutritionistsSubtitle": "Every account on the platform, and when each nutritionist last used the dashboard.",
     "colName": "Nutritionist",
-    "colClients": "Clients",
+    "colClients": "Patients",
     "colActive": "Activated",
-    "demoBadge": "Demo / تجريبي",
+    "demoBadge": "Demo",
     "colJoined": "Joined",
     "nutritionistsEmpty": "No nutritionists registered yet.",
     "searchNutritionists": "Search by name or email…",
     "loadFailed": "Couldn't load data. Please try again.",
-    "deleteBodyUsda": "\"{name}\" will be hidden from search, new plans and new logs, and won't come back when the USDA catalog is reseeded. It stays listed here as \"Rejected\".",
+    "deleteBodyUsda": "\"{name}\" will be hidden from search, new plans and new logs, and won't come back when the USDA catalogue is reseeded. It stays listed here as \"Rejected\".",
     "inUseTitle": "This food is in use",
-    "inUseBody": "\"{name}\" is used in {plans, plural, one {# meal plan} other {# meal plans}} and {logs, plural, one {# client meal log} other {# client meal logs}}. Saving changes the calories and macros computed for all of them. Continue?",
+    "inUseBody": "\"{name}\" is used in {plans, plural, one {# meal plan} other {# meal plans}} and {logs, plural, one {# patient meal log} other {# patient meal logs}}. Saving changes the calories and macros computed for all of them. Continue?",
     "inUseBack": "Back to editing",
     "inUseConfirm": "Yes, save changes",
     "dailyRunOk": "Last daily patient check: {when} — {patients, plural, one {# patient} other {# patients}}, {changes, plural, =0 {no adherence status changed} one {# adherence status changed} other {# adherence statuses changed}}.",
@@ -1354,7 +1361,7 @@
     },
     "filterMissing": "Missing: all",
     "filterMissingOption": {
-      "glycemic_index": "Missing: glycemic index",
+      "glycemic_index": "Missing: glycaemic index",
       "sodium": "Missing: sodium",
       "tags": "Missing: tags"
     },
@@ -1423,13 +1430,13 @@
     }
   },
   "clientsDelete": {
-    "button": "Delete client",
-    "title": "Permanently delete client",
+    "button": "Delete patient",
+    "title": "Permanently delete patient",
     "body": "{name} will be deleted with all their data: health profile, measurements, plans, meal logs, alerts and summaries. This cannot be undone.",
-    "confirmLabel": "Type the client's name to confirm",
+    "confirmLabel": "Type the patient's name to confirm",
     "confirm": "Delete permanently",
     "cancel": "Cancel",
-    "failed": "Couldn't delete the client. Please try again."
+    "failed": "Couldn't delete the patient. Please try again."
   },
   "followUp": {
     "end": "End follow-up",
@@ -1876,9 +1883,9 @@
   },
   "nutritionWarning": {
     "title": "Nutrition warnings for this plan",
-    "gi": "High glycemic index ({gi})",
-    "glOnly": "High glycemic load for this amount ({gl})",
-    "giGl": "High glycemic index ({gi}) and high load for this amount ({gl})",
+    "gi": "High glycaemic index ({gi})",
+    "glOnly": "High glycaemic load for this amount ({gl})",
+    "giGl": "High glycaemic index ({gi}) and high load for this amount ({gl})",
     "sodium": "High in sodium ({value} mg/100 g)"
   },
   "activities": {
@@ -2097,7 +2104,7 @@
       "kidney_disease": "Kidney disease",
       "liver_disease": "Liver disease",
       "cancer": "Cancer",
-      "celiac": "Celiac disease",
+      "celiac": "Coeliac disease",
       "fluid_retention": "Fluid retention"
     },
     "noPatients": "No patients chosen yet.",
@@ -2187,6 +2194,7 @@
       "empty": "The provider replied with nothing",
       "rejected_digit": "It named a number other than the change in kg and the period",
       "rejected_length": "Reply refused: longer than 350 characters",
+      "rejected_language": "Reply refused: not written in the language asked for",
       "rejected_dialect": "It used a non-Palestinian dialect: «{word}»",
       "rejected_blocklist": "Reply refused: it had a blocked word ({word})",
       "unknown": "Unknown reason"
@@ -2304,7 +2312,24 @@
       "Asia_Beirut": "Beirut",
       "Asia_Damascus": "Damascus",
       "Africa_Cairo": "Cairo",
-      "Europe_Istanbul": "Istanbul"
+      "Europe_Istanbul": "Istanbul",
+      "Europe_London": "London",
+      "Europe_Dublin": "Dublin",
+      "Europe_Lisbon": "Lisbon",
+      "Europe_Paris": "Paris",
+      "Europe_Berlin": "Berlin",
+      "Europe_Madrid": "Madrid",
+      "Europe_Rome": "Rome",
+      "Europe_Amsterdam": "Amsterdam",
+      "Europe_Brussels": "Brussels",
+      "Europe_Zurich": "Zurich",
+      "Europe_Vienna": "Vienna",
+      "Europe_Copenhagen": "Copenhagen",
+      "Europe_Oslo": "Oslo",
+      "Europe_Stockholm": "Stockholm",
+      "Europe_Warsaw": "Warsaw",
+      "Europe_Athens": "Athens",
+      "Europe_Helsinki": "Helsinki"
     },
     "appointmentTimesIn": "Times are in {zone} time ({offset})."
   },
@@ -2903,7 +2928,7 @@
       "link": "Meal planning software",
       "title": "Arabic meal planning software for dietitians and nutritionists",
       "metaTitle": "Arabic meal planning software for dietitians",
-      "metaDescription": "Design client meal plans with Arabic dishes and flexible alternatives. Calories and macros are calculated, with allergen, glycemic load and sodium warnings. Print or save as PDF.",
+      "metaDescription": "Design client meal plans with Arabic dishes and flexible alternatives. Calories and macros are calculated, with allergen, glycaemic load and sodium warnings. Print or save as PDF.",
       "intro": "Design a complete meal plan, alternatives included, from dishes your client actually eats. Calories, protein, carbs and fat are calculated as you build, and you're warned about anything that conflicts with their record. The decision stays yours.",
       "video": {
         "title": "Designing a meal plan in HealthyLife",
@@ -2934,7 +2959,7 @@
           "body": "Every food and alternative you add is checked against the client's record.",
           "items": [
             "Allergies and intolerances; a food whose allergens aren't verified yet is marked, so you check it yourself",
-            "Glycemic index and load for the amount you chose, for diabetes and insulin resistance",
+            "Glycaemic index and load for the amount you chose, for diabetes and insulin resistance",
             "High-sodium foods for high blood pressure"
           ]
         },
@@ -2954,7 +2979,7 @@
         },
         {
           "q": "Does it work for clients with diabetes or high blood pressure?",
-          "a": "Yes. Record the client's condition, and you're warned about foods with a high glycemic index or load for diabetes and insulin resistance, and about high-sodium foods for high blood pressure. The warning guides you; the decision is yours."
+          "a": "Yes. Record the client's condition, and you're warned about foods with a high glycaemic index or load for diabetes and insulin resistance, and about high-sodium foods for high blood pressure. The warning guides you; the decision is yours."
         },
         {
           "q": "Can I print the plan?",
@@ -3041,7 +3066,7 @@
               "High blood pressure",
               "Kidney disease",
               "Liver disease",
-              "Celiac disease"
+              "Coeliac disease"
             ],
             "other": "Other"
           },
@@ -3128,7 +3153,7 @@
           "body": "Each one is there because it changes something in the plan:",
           "items": [
             "Measurements and activity level: the plan's starting calories come from them",
-            "Health conditions: they decide what you watch for, such as glycemic load with diabetes and sodium with high blood pressure",
+            "Health conditions: they decide what you watch for, such as glycaemic load with diabetes and sodium with high blood pressure",
             "Medications and their timing around food: so you can plan meals around them",
             "A confirmed allergy, an intolerance and a food they avoid: three different things, so don't write them with the same word",
             "Their normal day and what they like: so the plan starts from what they actually eat"

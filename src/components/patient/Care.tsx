@@ -3,6 +3,7 @@
 import { Clock, Lightbulb, ListChecks, MessageCircle, MessagesSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { bareName } from "@/lib/format/text";
 import { getAppointments, getNutritionist, getPosts, getRequests, getReviews } from "@/lib/patient/api";
 import { openTasks, REQUEST_REASONS, whatsappUrl } from "@/lib/patient/care";
 import { AppointmentCard } from "./AppointmentCard";
@@ -31,7 +32,7 @@ export function Care() {
       <section className={`${CARD} flex flex-col gap-4 p-5`}>
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-mkt-teal-deep text-xl font-bold text-white">
-            {name.replace(/^د\.?\s*|^Dr\.?\s*/i, "").charAt(0)}
+            {bareName(name).charAt(0)}
           </span>
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-ink">{name}</h2>

@@ -8,6 +8,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { formatLongDate } from "@/lib/format/date";
+import { joinList } from "@/lib/format/text";
 import { getWeightInsight, regenerateWeightInsight, setWeightInsightVisibility, type WeightInsightResponse } from "@/lib/weightInsight/api";
 
 /**
@@ -71,7 +72,7 @@ export function WeightInsightCard({ subscriberId, readOnly }: { subscriberId: st
   const fallbackReason = (reason: string | null) => {
     if (reason === null) return t("fallbackReason.unknown");
     const [key, word] = reason.split(":");
-    return ["not_configured", "provider_failed", "empty", "rejected_digit", "rejected_length", "rejected_dialect", "rejected_blocklist"].includes(key)
+    return ["not_configured", "provider_failed", "empty", "rejected_digit", "rejected_length", "rejected_dialect", "rejected_language", "rejected_blocklist"].includes(key)
       ? t(`fallbackReason.${key}`, { word: word ?? "" })
       : t("fallbackReason.unknown");
   };
@@ -122,7 +123,7 @@ export function WeightInsightCard({ subscriberId, readOnly }: { subscriberId: st
           </div>
           {insight.is_fallback && <p className="text-xs text-ink-muted">{fallbackReason(insight.fallback_reason)}</p>}
 
-          <p className="rounded-field bg-canvas/60 p-3.5 text-sm leading-relaxed text-ink">{insight.text_ar}</p>
+          <p className="rounded-field bg-canvas/60 p-3.5 text-sm leading-relaxed text-ink" dir="auto">{insight.text ?? insight.text_ar}</p>
 
           <dl className="grid gap-x-6 gap-y-1 rounded-field bg-canvas/60 p-3 text-sm sm:grid-cols-2" aria-label={t("factsTitle")}>
             <dt className="col-span-full text-xs font-bold text-ink-muted">{t("factsTitle")}</dt>
@@ -159,7 +160,7 @@ export function WeightInsightCard({ subscriberId, readOnly }: { subscriberId: st
                   <div className="flex items-baseline justify-between gap-2">
                     <dt className="text-ink-muted">{t("checkin.barrier.label")}</dt>
                     <dd className="font-semibold text-ink">
-                      {insight.facts.checkins.barriers.length === 0 ? "—" : insight.facts.checkins.barriers.map((b) => code("barrier", b)).join("، ")}
+                      {insight.facts.checkins.barriers.length === 0 ? "—" : joinList(insight.facts.checkins.barriers.map((b) => code("barrier", b)), locale)}
                     </dd>
                   </div>
                 </>

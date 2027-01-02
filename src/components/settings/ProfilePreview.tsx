@@ -1,5 +1,6 @@
 import { MessageCircle, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { bareName } from "@/lib/format/text";
 
 export type PreviewValues = { specialty: string; clinicName: string; whatsapp: string; replyHours: string; bio: string };
 
@@ -15,7 +16,7 @@ export function ProfilePreview({ name, values }: { name: string; values: Preview
   const notSet = <span className="text-status-attention-ink">{t("notSet")}</span>;
 
   // The account name may already carry the title ("د. منى …").
-  const bareName = name.replace(/^\s*(د\.|Dr\.?)\s*/i, "");
+  const plainName = bareName(name);
   const subtitle = [values.specialty.trim(), values.clinicName.trim()].filter(Boolean).join(" · ");
 
   return (
@@ -28,11 +29,11 @@ export function ProfilePreview({ name, values }: { name: string; values: Preview
       <div className="flex flex-col gap-3 rounded-[18px] border border-border bg-canvas p-4">
         <div className="flex items-center gap-3">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-extrabold text-white" aria-hidden="true">
-            {bareName.trim().charAt(0)}
+            {plainName.charAt(0)}
           </span>
           <div className="min-w-0">
             <p className="break-words font-extrabold text-ink">{/* Isolated: an Arabic name inside the English "Dr. …" would otherwise reorder. */}
-              {t("doctor", { name: `\u2068${bareName}\u2069` })}</p>
+              {t("doctor", { name: `\u2068${plainName}\u2069` })}</p>
             <p className="text-sm text-ink-muted">{subtitle || notSet}</p>
           </div>
         </div>

@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { Select } from "@/components/ui/Select";
-import { zoneOffset } from "@/lib/timezones/api";
+import { cityOf, zoneOffset } from "@/lib/timezones/api";
 
 /**
  * X-01: a time-zone picker. Each option reads "Kuwait (GMT+3)"; a zone with no
- * translated city name shows its IANA id. `emptyLabel` adds a first "none" option.
+ * translated name shows its city in English. `emptyLabel` adds a first "none" option.
  */
 export function ZoneSelect({
   id,
@@ -41,5 +41,5 @@ export function ZoneSelect({
 
 export function zoneName(t: ReturnType<typeof useTranslations<"timezones">>, zone: string): string {
   const key = `zones.${zone.replace(/\//g, "_")}`;
-  return t.has(key as "zones.Asia_Gaza") ? t(key as "zones.Asia_Gaza") : zone;
+  return t.has(key as "zones.Asia_Gaza") ? t(key as "zones.Asia_Gaza") : cityOf(zone);
 }

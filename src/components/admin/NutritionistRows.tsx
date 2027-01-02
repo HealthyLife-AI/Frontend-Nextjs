@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { LastActive } from "@/components/ui/LastActive";
 import type { AdminNutritionist } from "@/lib/admin/api";
 import { formatDay, formatShortDay } from "@/lib/format/date";
+import { bareName } from "@/lib/format/text";
 
 type Props = {
   nutritionist: AdminNutritionist;
@@ -25,7 +26,7 @@ const joinedShort = (n: AdminNutritionist, locale: string) =>
 function Avatar({ name }: { name: string }) {
   return (
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mkt-mint-bg to-mkt-sky/40 text-sm font-bold text-mkt-teal-deep ring-1 ring-mkt-mint-border/60" aria-hidden="true">
-      {name.replace(/^د\.\s*/, "").charAt(0)}
+      {bareName(name).charAt(0)}
     </span>
   );
 }

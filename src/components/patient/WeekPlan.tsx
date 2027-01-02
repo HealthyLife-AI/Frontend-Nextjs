@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ClipboardList, Quote, ShoppingBasket } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { joinList } from "@/lib/format/text";
 import { foodName, formatNumber, formatWeekday } from "@/lib/patient/names";
 import { daysFrom, isoDate, mealsForDay } from "@/lib/patient/today";
 import { MealIcon } from "./MealIcon";
@@ -78,7 +79,7 @@ export function WeekPlan() {
                 </span>
                 {item.alternatives.length > 0 && (
                   <span className="text-xs text-ink-muted">
-                    {t("plan.or", { names: item.alternatives.map((alt) => foodName(alt.food, locale)).join(locale === "ar" ? "، " : ", ") })}
+                    {t("plan.or", { names: joinList(item.alternatives.map((alt) => foodName(alt.food, locale)), locale) })}
                   </span>
                 )}
               </span>

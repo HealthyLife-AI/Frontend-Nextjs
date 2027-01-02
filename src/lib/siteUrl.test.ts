@@ -18,7 +18,8 @@ test("a public page names its own address, its other language and its Open Graph
   assert.deepEqual(meta.alternates.languages, {
     ar: "https://healthylifecoach.app/ar/privacy",
     en: "https://healthylifecoach.app/en/privacy",
-    "x-default": "https://healthylifecoach.app/ar/privacy",
+    // Searchers in any other language get the English page, like a first visit (proxy.ts).
+    "x-default": "https://healthylifecoach.app/en/privacy",
   });
   assert.equal(meta.openGraph.url, "https://healthylifecoach.app/en/privacy");
   assert.equal(publicPageMetadata("ar", "", "Home").alternates.canonical, "https://healthylifecoach.app/ar");

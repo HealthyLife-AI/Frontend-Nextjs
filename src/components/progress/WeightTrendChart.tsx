@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LineChart } from "lucide-react";
+import { formatAxisDay } from "@/lib/format/date";
 import type { WeightTrendPoint } from "@/lib/progress/types";
 import { EntryMarkers, isMarked } from "./EntryMarkers";
 import { scrollToEnd } from "@/lib/scrollToEnd";
 
 const VIEW_W = 640;
 const VIEW_H = 220;
-const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
+const PAD = { top: 16, right: 22, bottom: 28, left: 44 };
 
 /**
  * FR-19 / S4-07: the client's weight over the selected window.
@@ -33,6 +34,7 @@ const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
 export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
   const t = useTranslations("progress.weight");
   const tMarks = useTranslations("progress.markers");
+  const locale = useLocale();
   const [hovered, setHovered] = useState<number | null>(null);
 
   if (points.length === 0) {
@@ -164,14 +166,14 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
             </g>
           ))}
 
-          {/* Selective direct labels: the two ends, never every point. */}
+          {/* Selective direct labels: the two ends, never every point. The first starts at its point, clear of the axis. */}
           <text
-            x={x(0)}
+            x={points.length > 1 ? x(0) - 4 : x(0)}
             y={y(first.weight_kg) - 12}
-            textAnchor="middle"
+            textAnchor={points.length > 1 ? "start" : "middle"}
             className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
           >
-            {first.recorded_at.slice(5)}
+            {formatAxisDay(first.recorded_at, locale)}
           </text>
           {points.length > 1 && (
             <text
@@ -180,7 +182,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
               textAnchor="middle"
               className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
             >
-              {last.recorded_at.slice(5)}
+              {formatAxisDay(last.recorded_at, locale)}
             </text>
           )}
         </svg>

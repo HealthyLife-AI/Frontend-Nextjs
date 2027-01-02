@@ -60,7 +60,7 @@ export function PatientProgress() {
       {insight.data && (
         <section className="flex gap-3 rounded-panel bg-mkt-mint-bg p-4">
           <Lightbulb size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-mkt-teal-deep" aria-hidden="true" />
-          <p lang="ar" dir="rtl" className="text-sm leading-relaxed text-ink">{insight.data.text_ar}</p>
+          <p dir="auto" className="text-sm leading-relaxed text-ink">{insight.data.text ?? insight.data.text_ar}</p>
         </section>
       )}
 

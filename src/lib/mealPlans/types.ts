@@ -24,6 +24,7 @@ export type AllergenConflict = {
   parent_item_id: number | null;
   food_id: number;
   food_name_ar: string | null;
+  food_name_en?: string | null;
   groups: string[];
   /** "tag": the food's own allergen tags; "text": an "other" allergy's wording found in its name (a hint, not a proof). */
   match: "tag" | "text";
@@ -43,6 +44,7 @@ export type NutritionWarning = {
   parent_item_id: number | null;
   food_id: number;
   food_name_ar: string | null;
+  food_name_en?: string | null;
   quantity_grams: number;
   gi?: number;
   gl?: number | null;

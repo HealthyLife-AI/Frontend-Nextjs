@@ -14,6 +14,7 @@ import type { AuthUser } from "@/lib/auth/types";
 import { singleFlight } from "@/lib/auth/singleFlight";
 import { announce, withRateLimitRetry } from "@/lib/rateLimit";
 import { remembered } from "@/lib/remembered";
+import { browserZone } from "@/lib/timezones/api";
 
 type AuthState = {
   user: AuthUser | null;
@@ -264,7 +265,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        // The clinic starts in the time zone of the place it was opened from.
+        body: JSON.stringify({ ...payload, timezone: browserZone() }),
       }).catch(noAnswer);
 
       if (!res.ok) return parseError(res);
@@ -282,7 +284,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/auth/google", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(termsVersion ? { access_token: accessToken, terms_version: termsVersion } : { access_token: accessToken }),
+        // A first sign-in opens the account, so this too says where the clinic is.
+        body: JSON.stringify({ access_token: accessToken, timezone: browserZone(), ...(termsVersion ? { terms_version: termsVersion } : {}) }),
       }).catch(noAnswer);
 
       if (!res.ok) return parseError(res);

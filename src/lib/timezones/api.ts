@@ -33,6 +33,23 @@ export const COMMON_ZONES = [
   "Asia/Damascus",
   "Africa/Cairo",
   "Europe/Istanbul",
+  "Europe/London",
+  "Europe/Dublin",
+  "Europe/Lisbon",
+  "Europe/Paris",
+  "Europe/Berlin",
+  "Europe/Madrid",
+  "Europe/Rome",
+  "Europe/Amsterdam",
+  "Europe/Brussels",
+  "Europe/Zurich",
+  "Europe/Vienna",
+  "Europe/Copenhagen",
+  "Europe/Oslo",
+  "Europe/Stockholm",
+  "Europe/Warsaw",
+  "Europe/Athens",
+  "Europe/Helsinki",
 ] as const;
 
 export function browserZone(): string | null {
@@ -41,6 +58,11 @@ export function browserZone(): string | null {
   } catch {
     return null;
   }
+}
+
+/** "Buenos Aires" of "America/Argentina/Buenos_Aires", for a zone with no name of its own in the messages. */
+export function cityOf(zone: string): string {
+  return zone.slice(zone.lastIndexOf("/") + 1).replace(/_/g, " ");
 }
 
 /** "GMT+3" for the zone right now, in Latin digits. */

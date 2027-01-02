@@ -3,7 +3,7 @@
 import { use, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { ArrowRight, LayoutDashboard, MessagesSquare, Settings2, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, MessagesSquare, Settings2, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useRemembered } from "@/components/ui/useRemembered";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -267,7 +267,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
         href="/dashboard/patients"
         className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 sm:min-h-0 text-sm font-semibold text-ink-muted shadow-panel transition-colors hover:border-primary/30 hover:text-mkt-teal-deep"
       >
-        <ArrowRight size={16} className="rtl:-scale-x-100" />
+        <ArrowLeft size={16} className="rtl:-scale-x-100" />
         {t("backToList")}
       </Link>
 

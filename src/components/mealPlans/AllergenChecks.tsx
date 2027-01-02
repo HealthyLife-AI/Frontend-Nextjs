@@ -1,10 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Activity, AlertTriangle, HeartOff, HelpCircle, ShieldAlert } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { checkFoodAllergens, checkFoodAllergensWithQuantity } from "@/lib/mealPlans/api";
+import { joinList } from "@/lib/format/text";
 import { nutritionMessage } from "@/lib/mealPlans/nutritionText";
 import type { AllergenSeverity, FoodAllergenCheck, FoodNutritionWarning } from "@/lib/mealPlans/types";
 
@@ -199,6 +200,7 @@ export function PreferenceNote({ check }: { check: FoodAllergenCheck | undefined
 
 function AllergenLine({ check, compact = false }: { check: FoodAllergenCheck | undefined; compact?: boolean }) {
   const t = useTranslations("allergenWarning");
+  const locale = useLocale();
   const tGroup = useTranslations("healthRecords.group");
 
   if (!check) return null;
@@ -211,7 +213,7 @@ function AllergenLine({ check, compact = false }: { check: FoodAllergenCheck | u
     const what =
       match === "text" && groups.every((g) => g === "other")
         ? t("otherMatch")
-        : t("contains", { groups: groups.map((g) => tGroup(g)).join("، ") });
+        : t("contains", { groups: joinList(groups.map((g) => tGroup(g)), locale) });
 
     return (
       <p

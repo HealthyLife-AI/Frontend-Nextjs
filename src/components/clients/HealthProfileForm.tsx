@@ -34,6 +34,7 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
   const [gender, setGender] = useState<Gender>("female");
   const [activityLevel, setActivityLevel] = useState<ActivityLevel>("sedentary");
   const [healthConditions, setHealthConditions] = useState<string[]>([]);
+  const [unmappedConditions, setUnmappedConditions] = useState<string[]>([]);
   const [foodPreferences, setFoodPreferences] = useState<string[]>([]);
   const [surgeryHistory, setSurgeryHistory] = useState("");
   const [labNotes, setLabNotes] = useState("");
@@ -69,6 +70,7 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
       setGender(profile.gender);
       setActivityLevel(profile.activity_level);
       setHealthConditions(profile.health_conditions);
+      setUnmappedConditions(profile.unmapped_conditions ?? profile.health_conditions);
       setFoodPreferences(profile.food_preferences);
       setSurgeryHistory(profile.surgery_history ?? "");
       setLabNotes(profile.lab_notes ?? "");
@@ -217,12 +219,12 @@ export function HealthProfileForm({ subscriberId }: { subscriberId: string }) {
       </section>
 
       {/* Clinical batch 1, C5: conditions are recorded as structured items in the card below; the old free-text input is gone. Values not mapped yet stay visible. */}
-      {healthConditions.length > 0 && (
+      {unmappedConditions.length > 0 && (
         <section className="border-t border-divider pt-6">
           <h2 className="text-sm font-semibold text-ink">{t("sectionConditions")}</h2>
           <p className="mb-2 text-sm text-ink-muted">{t("conditionsStructuredHint")}</p>
           <ul className="flex flex-wrap gap-2">
-            {healthConditions.map((c) => (
+            {unmappedConditions.map((c) => (
               <li key={c} className="rounded-full border border-border bg-canvas/60 px-3 py-1 text-sm text-ink">
                 {c}
               </li>

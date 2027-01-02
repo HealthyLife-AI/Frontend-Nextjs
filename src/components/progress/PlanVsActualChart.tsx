@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatAxisDay } from "@/lib/format/date";
 import type { DailyCalories } from "@/lib/progress/types";
 import { EmptyPlot } from "./WeightTrendChart";
 import { scrollToEnd } from "@/lib/scrollToEnd";
@@ -35,6 +36,7 @@ const BAR_GAP = 2;
  */
 export function PlanVsActualChart({ days }: { days: DailyCalories[] }) {
   const t = useTranslations("progress.planVsActual");
+  const locale = useLocale();
   const [hovered, setHovered] = useState<number | null>(null);
 
   const hasAnything = days.some((d) => d.planned_calories !== null || d.logged_calories > 0);
@@ -158,7 +160,7 @@ export function PlanVsActualChart({ days }: { days: DailyCalories[] }) {
                   textAnchor="middle"
                   className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
                 >
-                  {day.date.slice(5)}
+                  {formatAxisDay(day.date, locale)}
                 </text>
               </g>
             );

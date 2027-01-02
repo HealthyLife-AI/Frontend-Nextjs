@@ -25,6 +25,7 @@ import {
 import type { AllergenRefusal } from "@/lib/mealPlans/api";
 import { PlanDecisionCard } from "./PlanDecisionCard";
 import { nutritionMessage } from "@/lib/mealPlans/nutritionText";
+import { joinList } from "@/lib/format/text";
 import { PatientInstructionsCard } from "./PatientInstructionsCard";
 import { ActivitiesCard, activitiesFromPlan, activitiesToInput, type EditableActivity } from "./ActivitiesCard";
 import { getPatientTips, type PatientTips } from "@/lib/conditions/api";
@@ -267,7 +268,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
    * is confirmed first.
    */
   const suggestionReason = (reason: string | null) =>
-    reason !== null && ["not_configured", "provider_failed", "empty", "rejected_digit", "rejected_length", "macro_label"].includes(reason)
+    reason !== null && ["not_configured", "provider_failed", "empty", "rejected_digit", "rejected_length", "rejected_language", "macro_label"].includes(reason)
       ? t(`decision.suggestionReason.${reason}`)
       : t("decision.suggestionReason.unknown");
 
@@ -387,7 +388,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
   function fromServer(conflicts: AllergenConflict[]): DialogConflict[] {
     return conflicts.map((c) => ({
       key: `${c.item_id}`,
-      foodName: c.food_name_ar ?? "",
+      foodName: foodName({ name_ar: c.food_name_ar, name_en: c.food_name_en }, locale),
       mealLabel: tAllergen(`meal.${c.meal_name}`),
       groups: c.groups,
       severity: c.severity,
@@ -555,7 +556,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
       {kitchenNote && (
         <p role="status" className="flex flex-wrap items-center gap-2 rounded-field border border-status-attention/30 bg-status-attention-bg px-3.5 py-2.5 text-sm text-ink">
           <Info size={17} className="shrink-0 text-status-attention" aria-hidden="true" />
-          {tKitchen("topUpNote", { slots: kitchenNote.slots.map((slot) => tKitchen(`slots.${slot}`)).join("، "), foods: kitchenNote.foods.join("، ") })}
+          {tKitchen("topUpNote", { slots: joinList(kitchenNote.slots.map((slot) => tKitchen(`slots.${slot}`)), locale), foods: joinList(kitchenNote.foods, locale) })}
         </p>
       )}
 
@@ -765,7 +766,7 @@ function PlanDesignerInner({ subscriberId, planId }: { subscriberId: string; pla
           <ul className="flex flex-col gap-1 text-sm text-ink">
             {(currentPlan?.nutrition_warnings ?? []).map((w) => (
               <li key={`${w.item_id}-${w.type}`}>
-                <span className="font-semibold">{w.food_name_ar}</span>
+                <span className="font-semibold">{foodName({ name_ar: w.food_name_ar, name_en: w.food_name_en }, locale)}</span>
                 {" — "}
                 {nutritionMessage(tNutrition, w)}
               </li>
