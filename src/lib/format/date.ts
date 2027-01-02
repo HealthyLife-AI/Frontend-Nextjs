@@ -58,6 +58,11 @@ export function formatShortDay(ymd: string, locale: string): string {
   return new Intl.DateTimeFormat(tagOf(locale), { day: "numeric", month: locale === "ar" ? "long" : "short" }).format(date);
 }
 
+/** The same on a chart, which is drawn left to right in both languages: «11/11» / "11 Nov". */
+export function formatAxisDay(ymd: string, locale: string): string {
+  return locale === "ar" ? `${Number(ymd.slice(8, 10))}/${Number(ymd.slice(5, 7))}` : formatShortDay(ymd, locale);
+}
+
 /** A moment in full: "2 Jan 2027, 10:28". */
 export function formatDateTime(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(tagOf(locale), { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));

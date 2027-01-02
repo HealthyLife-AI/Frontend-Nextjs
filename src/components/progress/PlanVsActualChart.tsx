@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { formatShortDay } from "@/lib/format/date";
+import { formatAxisDay } from "@/lib/format/date";
 import type { DailyCalories } from "@/lib/progress/types";
 import { EmptyPlot } from "./WeightTrendChart";
 import { scrollToEnd } from "@/lib/scrollToEnd";
@@ -160,7 +160,7 @@ export function PlanVsActualChart({ days }: { days: DailyCalories[] }) {
                   textAnchor="middle"
                   className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
                 >
-                  {formatShortDay(day.date, locale)}
+                  {formatAxisDay(day.date, locale)}
                 </text>
               </g>
             );

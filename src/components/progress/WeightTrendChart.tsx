@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { LineChart } from "lucide-react";
-import { formatShortDay } from "@/lib/format/date";
+import { formatAxisDay } from "@/lib/format/date";
 import type { WeightTrendPoint } from "@/lib/progress/types";
 import { EntryMarkers, isMarked } from "./EntryMarkers";
 import { scrollToEnd } from "@/lib/scrollToEnd";
 
 const VIEW_W = 640;
 const VIEW_H = 220;
-const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
+const PAD = { top: 16, right: 22, bottom: 28, left: 44 };
 
 /**
  * FR-19 / S4-07: the client's weight over the selected window.
@@ -173,7 +173,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
             textAnchor="middle"
             className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
           >
-            {formatShortDay(first.recorded_at, locale)}
+            {formatAxisDay(first.recorded_at, locale)}
           </text>
           {points.length > 1 && (
             <text
@@ -182,7 +182,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
               textAnchor="middle"
               className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
             >
-              {formatShortDay(last.recorded_at, locale)}
+              {formatAxisDay(last.recorded_at, locale)}
             </text>
           )}
         </svg>
