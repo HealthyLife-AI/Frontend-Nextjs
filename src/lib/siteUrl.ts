@@ -27,8 +27,9 @@ export const PUBLIC_PAGES: readonly { path: string; updated: string }[] = [
   { path: "/account-deletion", updated: "2026-12-23" },
 ];
 
+/** `x-default`: the page for searchers in any other language, the same as their first visit (proxy.ts). */
 export function languageUrls(path: string) {
-  return { ar: `${SITE_URL}/ar${path}`, en: `${SITE_URL}/en${path}`, "x-default": `${SITE_URL}/ar${path}` };
+  return { ar: `${SITE_URL}/ar${path}`, en: `${SITE_URL}/en${path}`, "x-default": `${SITE_URL}/en${path}` };
 }
 
 const BRAND = "HealthyLife AI";

@@ -5,6 +5,18 @@ import { REFRESH_TOKEN_COOKIE } from "@/lib/auth/session";
 import { PATIENT_REFRESH_COOKIE, isPatientAppPath } from "@/lib/patient/access";
 
 const intlMiddleware = createMiddleware(routing);
+const englishForOthers = createMiddleware({ ...routing, defaultLocale: "en" });
+
+const ARAB_COUNTRIES = "AE|BH|DJ|DZ|EG|IQ|JO|KM|KW|LB|LY|MA|MR|OM|PS|QA|SA|SD|SO|SY|TN|YE";
+
+/**
+ * The first page of a visitor whose browser asks for neither Arabic nor English. English, unless Arabic is the likelier
+ * of the two: the browser is in Hebrew or was set up in an Arab country (French in Morocco), or says nothing at all,
+ * like a search engine's robot. A language in the list, or chosen on the site before, always wins over this.
+ */
+function readsArabic(languages: string | null): boolean {
+  return !languages || languages.startsWith("*") || new RegExp(`\\b(?:he|iw)\\b|-(?:${ARAB_COUNTRIES})\\b`, "i").test(languages);
+}
 
 /**
  * Route-level gate: a dashboard path with no refresh-token cookie never
@@ -49,7 +61,7 @@ export default function proxy(request: NextRequest) {
     }
   }
 
-  return intlMiddleware(request);
+  return (readsArabic(request.headers.get("accept-language")) ? intlMiddleware : englishForOthers)(request);
 }
 
 export const config = {

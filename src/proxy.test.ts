@@ -40,3 +40,31 @@ test("public pages are untouched", async () => {
   assert.equal((await get("/ar/login")).headers.get("location"), null);
   assert.equal((await get("/en/privacy")).headers.get("location"), null);
 });
+
+const firstVisit = async (languages: string | null, path = "/", cookie?: string) =>
+  location(await proxy(new NextRequest(`http://localhost${path}`, { headers: { ...(languages ? { "accept-language": languages } : {}), ...(cookie ? { cookie } : {}) } })));
+
+test("a first visit opens in English for a browser that does not ask for Arabic", async () => {
+  assert.equal(await firstVisit("de-DE,de;q=0.9"), "/en");
+  assert.equal(await firstVisit("fr-FR"), "/en");
+  assert.equal(await firstVisit("en-GB,en;q=0.9"), "/en");
+  assert.equal(await firstVisit("es-ES,es;q=0.9", "/login"), "/en/login");
+});
+
+test("Arabic stays the first language for whoever asks for it, or says nothing", async () => {
+  assert.equal(await firstVisit("ar-PS,ar;q=0.9,en;q=0.8"), "/ar");
+  assert.equal(await firstVisit("tr-TR,tr;q=0.9,ar;q=0.5"), "/ar");
+  assert.equal(await firstVisit(null), "/ar"); // a search engine's robot
+  assert.equal(await firstVisit("*"), "/ar");
+});
+
+test("so does a phone in Hebrew, or set up in an Arab country", async () => {
+  assert.equal(await firstVisit("he-IL,he;q=0.9"), "/ar");
+  assert.equal(await firstVisit("fr-MA,fr;q=0.9"), "/ar");
+  assert.equal(await firstVisit("fr-TN"), "/ar");
+});
+
+test("the language someone chose before wins over the browser's", async () => {
+  assert.equal(await firstVisit("de-DE", "/", "NEXT_LOCALE=ar"), "/ar");
+  assert.equal(await firstVisit("ar", "/", "NEXT_LOCALE=en"), "/en");
+});
