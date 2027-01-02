@@ -15,6 +15,8 @@ export type GoalProjectionData = {
   scenarios: ProjectionScenario[];
   current_level: ProjectionLevel | null;
   observed_weekly_change_kg: number | null;
+  /** In the page's language; an older server sends `disclaimer_ar` alone. */
+  disclaimer?: string;
   disclaimer_ar: string;
   /** Nutritionist only. */
   inputs: {

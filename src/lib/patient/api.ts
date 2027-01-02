@@ -91,9 +91,9 @@ export function getMeasurements(fetcher: Fetcher): Promise<ApiResult<Measurement
   return fetcher("/me/measurements").then((res) => parseJson<Measurement[]>(res));
 }
 
-/** The explanation of the last weight change, or null when the nutritionist has not shared it. Written in Arabic. */
-export function getWeightInsight(fetcher: Fetcher): Promise<ApiResult<{ text_ar: string } | null>> {
-  return fetcher("/me/weight-insight").then((res) => parseJson<{ text_ar: string } | null>(res));
+/** The explanation of the last weight change in the page's language (an older server sends `text_ar` alone), or null when the nutritionist has not shared it. */
+export function getWeightInsight(fetcher: Fetcher): Promise<ApiResult<{ text?: string; text_ar: string } | null>> {
+  return fetcher("/me/weight-insight").then((res) => parseJson<{ text?: string; text_ar: string } | null>(res));
 }
 
 /** The check-in waiting for an answer, or null. */

@@ -22,9 +22,11 @@ export type WeightInsightData = {
   from_date: string;
   to_date: string;
   change_kg: number;
+  /** In the page's language. Missing from a server older than this page, which sends `text_ar` alone. */
+  text?: string;
   text_ar: string;
   is_fallback: boolean;
-  /** Why the fixed text was used: not_configured | provider_failed | empty | rejected_digit | rejected_length | rejected_blocklist:<word>. Null for the model's own text. */
+  /** Why the fixed text was used: not_configured | provider_failed | empty | rejected_digit | rejected_length | rejected_language | rejected_blocklist:<word>. Null for the model's own text. */
   fallback_reason: string | null;
   generated_at: string;
   facts: InsightFacts;

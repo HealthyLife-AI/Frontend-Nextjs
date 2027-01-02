@@ -1108,6 +1108,7 @@
         "empty": "The provider replied with nothing",
         "rejected_digit": "It named a number other than the computed ones",
         "rejected_length": "The reply was longer than the limit",
+        "rejected_language": "It was not written in the language asked for",
         "macro_label": "The macro description does not match the plan's shares",
         "unknown": "Unknown reason"
       }
@@ -2193,6 +2194,7 @@
       "empty": "The provider replied with nothing",
       "rejected_digit": "It named a number other than the change in kg and the period",
       "rejected_length": "Reply refused: longer than 350 characters",
+      "rejected_language": "Reply refused: not written in the language asked for",
       "rejected_dialect": "It used a non-Palestinian dialect: «{word}»",
       "rejected_blocklist": "Reply refused: it had a blocked word ({word})",
       "unknown": "Unknown reason"

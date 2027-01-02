@@ -140,7 +140,7 @@ export function GoalProjectionCard({ subscriberId, readOnly }: { subscriberId: s
             ))}
           </dl>
 
-          <p className="text-xs text-ink-muted">{p.disclaimer_ar}</p>
+          <p dir="auto" className="text-xs text-ink-muted">{p.disclaimer ?? p.disclaimer_ar}</p>
         </>
       )}
     </section>

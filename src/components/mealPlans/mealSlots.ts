@@ -175,6 +175,6 @@ export function displayGrams(value: number): number {
  * while the curated Arabic layer fills `name_ar`, so a given food may
  * legitimately carry only one of the two.
  */
-export function foodName(food: Food, locale: string): string {
+export function foodName(food: { name_ar?: string | null; name_en?: string | null }, locale: string): string {
   return (locale === "ar" ? food.name_ar : food.name_en) ?? food.name_en ?? food.name_ar ?? "";
 }

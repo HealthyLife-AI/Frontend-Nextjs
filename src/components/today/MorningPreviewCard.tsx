@@ -34,6 +34,8 @@ export function MorningPreviewCard({ subscriberId }: { subscriberId: string }) {
 
   if (failed || !summary) return null;
 
+  const motivation = summary.motivation ?? summary.motivation_ar;
+
   return (
     <section className="flex flex-col gap-4 rounded-panel border border-border/70 bg-card p-5 shadow-panel">
       <div className="flex items-start gap-2">
@@ -53,7 +55,7 @@ export function MorningPreviewCard({ subscriberId }: { subscriberId: string }) {
             <ul className="flex flex-col gap-1 text-sm text-ink">
               {summary.meals.map((meal, i) => (
                 <li key={`${meal.name}-${i}`} className="flex items-baseline justify-between gap-2">
-                  <span className="font-semibold">{meal.name_ar}</span>
+                  <span className="font-semibold">{meal.label ?? meal.name_ar}</span>
                   <span className="text-ink-muted">{meal.window}</span>
                 </li>
               ))}
@@ -85,13 +87,13 @@ export function MorningPreviewCard({ subscriberId }: { subscriberId: string }) {
         ) : (
           <ul className="flex flex-col gap-1 text-sm text-ink">
             {summary.reminders.map((r) => (
-              <li key={r.type}>{r.text_ar}</li>
+              <li key={r.type}>{r.text ?? r.text_ar}</li>
             ))}
           </ul>
         )}
       </div>
 
-      {summary.motivation_ar && <p className="rounded-field bg-mkt-mint-bg/60 px-3.5 py-2.5 text-sm font-semibold text-mkt-emerald-deep">{summary.motivation_ar}</p>}
+      {motivation && <p className="rounded-field bg-mkt-mint-bg/60 px-3.5 py-2.5 text-sm font-semibold text-mkt-emerald-deep">{motivation}</p>}
     </section>
   );
 }
