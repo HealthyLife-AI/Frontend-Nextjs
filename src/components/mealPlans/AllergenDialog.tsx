@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AlertTriangle, Info, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { joinList } from "@/lib/format/text";
 import type { AllergenSeverity } from "@/lib/mealPlans/types";
 
 /** One conflict as the dialog lists it: the food, where it sits, and what it conflicts with. */
@@ -28,6 +29,7 @@ export type DialogConflict = {
  */
 export function MedicationNotice({ names }: { names: string[] }) {
   const t = useTranslations("medicationNotice");
+  const locale = useLocale();
 
   if (names.length === 0) return null;
 
@@ -35,7 +37,7 @@ export function MedicationNotice({ names }: { names: string[] }) {
     <div role="note" className="flex items-start gap-2.5 rounded-field border border-primary/25 bg-primary/[0.06] px-3.5 py-3 text-sm text-ink">
       <Info size={17} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
       <p className="leading-relaxed">
-        <span className="font-semibold">{t("takes", { names: names.join("، ") })}</span> {t("review")}
+        <span className="font-semibold">{t("takes", { names: joinList(names, locale) })}</span> {t("review")}
       </p>
     </div>
   );
@@ -72,6 +74,7 @@ export function AllergenConfirmDialog({
   onConfirm: () => void;
 }) {
   const t = useTranslations("allergenDialog");
+  const locale = useLocale();
   const tGroup = useTranslations("healthRecords.group");
   const tSeverity = useTranslations("allergenWarning");
   const [reviewed, setReviewed] = useState(false);
@@ -111,7 +114,7 @@ export function AllergenConfirmDialog({
                         </span>
                       </p>
                       <p className={red ? "text-status-late" : "text-status-attention"}>
-                        {c.groups.map((g) => tGroup(g)).join("، ")} — {tSeverity(c.severity)}
+                        {joinList(c.groups.map((g) => tGroup(g)), locale)} — {tSeverity(c.severity)}
                       </p>
                     </div>
                   </li>

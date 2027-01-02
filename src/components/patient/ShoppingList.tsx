@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ShoppingBasket } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Segmented } from "@/components/ui/Segmented";
+import { joinList } from "@/lib/format/text";
 import { foodName, formatNumber } from "@/lib/patient/names";
 import { shoppingList } from "@/lib/patient/shopping";
 import { dayIndexOf } from "@/lib/patient/today";
@@ -58,7 +59,7 @@ export function ShoppingList() {
                       <span className={done ? "text-ink-muted line-through" : "font-medium text-ink"}>{foodName(food, locale)}</span>
                       {alternatives.length > 0 && (
                         <span className="text-xs text-ink-muted">
-                          {tPatient("plan.or", { names: alternatives.map((alt) => foodName(alt, locale)).join(locale === "ar" ? "، " : ", ") })}
+                          {tPatient("plan.or", { names: joinList(alternatives.map((alt) => foodName(alt, locale)), locale) })}
                         </span>
                       )}
                     </span>

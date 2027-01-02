@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatLongDate } from "@/lib/format/date";
+import { joinList } from "@/lib/format/text";
 import { createPost, getPostTemplates, listPosts, type Post, type PostPage, type PostTemplate } from "@/lib/posts/api";
 import { PageContainer } from "@/components/layout/PageContainer";
 
@@ -72,7 +73,7 @@ export default function PostsPage() {
   }
 
   const audienceLabel = (post: Post) => {
-    if (post.audience === "conditions") return `${t("audience.conditions")}: ${(post.condition_codes ?? []).map((c) => tCond(c)).join("، ")}`;
+    if (post.audience === "conditions") return `${t("audience.conditions")}: ${joinList((post.condition_codes ?? []).map((c) => tCond(c)), locale)}`;
     if (post.audience === "patients") return t("audienceCount", { count: post.patient_ids?.length ?? 0 });
     return t("audience.all");
   };
@@ -175,7 +176,7 @@ export default function PostsPage() {
               >
                 <span className="whitespace-pre-wrap break-words text-sm text-ink">{template.text}</span>
                 {template.condition_codes.length > 0 && (
-                  <span className="text-xs text-ink-muted">{template.condition_codes.map((c) => tCond(c)).join("، ")}</span>
+                  <span className="text-xs text-ink-muted">{joinList(template.condition_codes.map((c) => tCond(c)), locale)}</span>
                 )}
               </button>
             </li>

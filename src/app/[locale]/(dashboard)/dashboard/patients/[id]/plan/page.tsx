@@ -3,7 +3,7 @@
 import { use } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { PlanDesigner } from "@/components/mealPlans/PlanDesigner";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -24,7 +24,7 @@ export default function PlanDesignerPage({ params }: { params: Promise<{ id: str
         href={`/dashboard/patients/${id}`}
         className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 sm:min-h-0 text-sm font-semibold text-ink-muted shadow-panel transition-colors hover:border-primary/30 hover:text-mkt-teal-deep"
       >
-        <ArrowRight size={16} className="rtl:-scale-x-100" />
+        <ArrowLeft size={16} className="rtl:-scale-x-100" />
         {tDetail("backToPatient")}
       </Link>
 

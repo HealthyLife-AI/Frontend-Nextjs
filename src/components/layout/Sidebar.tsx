@@ -7,6 +7,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { ComponentType } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import type { AuthUser } from "@/lib/auth/types";
+import { bareName } from "@/lib/format/text";
 import { usePendingFoods } from "@/components/admin/PendingFoodsProvider";
 import { useOpenRequests } from "@/components/quickRequests/OpenRequestsProvider";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -195,7 +196,7 @@ export function Sidebar({
             </span>
             <div className="flex items-center gap-3 rounded-panel border border-border/70 bg-gradient-to-br from-card to-mkt-mint-bg p-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-mkt-teal-deep text-sm font-bold text-white shadow-brand">
-                {user.name.replace(/^د\.\s*/, "").charAt(0)}
+                {bareName(user.name).charAt(0)}
               </div>
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-bold text-ink">{user.name}</span>

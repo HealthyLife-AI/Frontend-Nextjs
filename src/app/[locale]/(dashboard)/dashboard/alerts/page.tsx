@@ -375,8 +375,8 @@ function AlertRow({ alert, onMarkRead }: { alert: Alert; onMarkRead: (id: number
   // false for it same as an open problem, so the tag is type-gated, not
   // field-gated (see lib/alerts/types.ts).
   const showsResolution = alert.type !== "milestone";
-  // A2: one tap opens WhatsApp with an Arabic message for this alert; only when the patient has a phone.
-  const whatsappLink = alertFollowUpHref(alert.type, alert.subscriber_name, alert.subscriber_phone);
+  // A2: one tap opens WhatsApp with a message for this alert; only when the patient has a phone.
+  const whatsappLink = alertFollowUpHref(alert.type, alert.subscriber_name, alert.subscriber_phone, locale);
 
   const action = { label: t(alert.type === "quick_request" ? "openRequest" : "openPatient"), href: alertHref(alert) };
 
