@@ -80,7 +80,7 @@ export async function PatientAppSection() {
           </div>
 
           <Reveal variant="scale" className="mx-auto lg:hidden">
-            <PatientAppPhoneMockup className="w-72" />
+            <PatientAppPhoneMockup className="w-[19rem] max-w-full" />
           </Reveal>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">

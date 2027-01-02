@@ -158,7 +158,7 @@ export function HeroVisual() {
                         {t("patientAdherent")}
                       </span>
                     </div>
-                    <span className="block truncate text-xs text-ink-muted">{t("patientGoal")}</span>
+                    <span className="block text-xs text-ink-muted sm:truncate">{t("patientGoal")}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs">
@@ -184,8 +184,8 @@ export function HeroVisual() {
                       <UtensilsCrossed size={16} strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-ink">{t("mealName")}</div>
-                      <div className="truncate text-[11px] text-ink-muted">{t("mealAlt")}</div>
+                      <div className="text-sm font-semibold text-ink sm:truncate">{t("mealName")}</div>
+                      <div className="text-[11px] text-ink-muted sm:truncate">{t("mealAlt")}</div>
                     </div>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-status-on-track-bg px-2 py-1 text-[11px] font-semibold text-status-on-track">

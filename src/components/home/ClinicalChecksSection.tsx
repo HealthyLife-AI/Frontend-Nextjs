@@ -147,8 +147,8 @@ async function PlanCheckCard() {
                     <Icon size={16} strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <div className="mkt-nums truncate text-sm font-semibold text-ink">{t(foodKey)}</div>
-                    <div className="mkt-nums truncate text-xs text-ink-muted">{t(noteKey)}</div>
+                    <div className="mkt-nums text-sm font-semibold text-ink sm:truncate">{t(foodKey)}</div>
+                    <div className="mkt-nums text-xs text-ink-muted sm:truncate">{t(noteKey)}</div>
                   </div>
                 </div>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${tone}`}>{t(tagKey)}</span>
