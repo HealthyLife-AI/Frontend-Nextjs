@@ -1,9 +1,10 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { formatDateTime, formatDay } from "@/lib/format/date";
 import type { QuickRequest } from "@/lib/quickRequests/api";
 import { useRequestReply } from "./useRequestReply";
 
@@ -26,11 +27,9 @@ export function QuickRequestCard({
   onChanged: (next: QuickRequest) => void;
 }) {
   const t = useTranslations("quickRequests");
-  const format = useFormatter();
+  const locale = useLocale();
   const { reply, setReply, busy, error, canSend, send, close } = useRequestReply(request, onChanged);
 
-  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium", timeStyle: "short", numberingSystem: "latn" });
-  const day = (ymd: string) => format.dateTime(new Date(`${ymd}T00:00:00`), { dateStyle: "medium", numberingSystem: "latn" });
   const open = request.status === "open";
 
   return (
@@ -44,11 +43,11 @@ export function QuickRequestCard({
         {showPatient && <span className="text-xs text-ink-muted">{request.subscriber_code}</span>}
         <Badge tone="primary">{t(`reason.${request.reason}`)}</Badge>
         <Badge tone={open ? "warning" : request.status === "answered" ? "success" : "neutral"}>{t(`status.${request.status}`)}</Badge>
-        <span className="ms-auto text-xs text-ink-muted">{date(request.created_at)}</span>
+        <span className="ms-auto text-xs text-ink-muted">{formatDateTime(request.created_at, locale)}</span>
       </div>
 
       <p className="text-sm leading-relaxed text-ink">{request.note ?? <span className="text-ink-muted">{t("noNote")}</span>}</p>
-      {request.occasion_date && <p className="text-xs font-semibold text-ink-muted">{t("occasionOn", { date: day(request.occasion_date) })}</p>}
+      {request.occasion_date && <p className="text-xs font-semibold text-ink-muted">{t("occasionOn", { date: formatDay(request.occasion_date, locale) })}</p>}
 
       {request.response && (
         <div className="rounded-field bg-status-on-track-bg px-3.5 py-2.5 text-sm text-ink">

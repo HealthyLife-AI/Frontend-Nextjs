@@ -1,9 +1,10 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import type { AiSummary } from "@/lib/aiSummaries/types";
+import { formatDateTime } from "@/lib/format/date";
 
 /**
  * S5-09: the mockup (nutricare_1) shows a strength/improvement pair
@@ -15,7 +16,7 @@ import type { AiSummary } from "@/lib/aiSummaries/types";
  */
 export function AiSummaryCard({ summary }: { summary: AiSummary | null }) {
   const t = useTranslations("aiSummary");
-  const format = useFormatter();
+  const locale = useLocale();
 
   if (summary === null) {
     return (
@@ -61,7 +62,7 @@ export function AiSummaryCard({ summary }: { summary: AiSummary | null }) {
       </p>
 
       <p className="mt-3 text-xs text-ink-muted/80">
-        {t("generatedAt", { date: format.dateTime(new Date(summary.generated_at), { dateStyle: "medium", timeStyle: "short", numberingSystem: "latn" }) })}
+        {t("generatedAt", { date: formatDateTime(summary.generated_at, locale) })}
       </p>
     </section>
   );

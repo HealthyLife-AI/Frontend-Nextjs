@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { LineChart } from "lucide-react";
+import { formatShortDay } from "@/lib/format/date";
 import type { WeightTrendPoint } from "@/lib/progress/types";
 import { EntryMarkers, isMarked } from "./EntryMarkers";
 import { scrollToEnd } from "@/lib/scrollToEnd";
@@ -33,6 +34,7 @@ const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
 export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
   const t = useTranslations("progress.weight");
   const tMarks = useTranslations("progress.markers");
+  const locale = useLocale();
   const [hovered, setHovered] = useState<number | null>(null);
 
   if (points.length === 0) {
@@ -171,7 +173,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
             textAnchor="middle"
             className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
           >
-            {first.recorded_at.slice(5)}
+            {formatShortDay(first.recorded_at, locale)}
           </text>
           {points.length > 1 && (
             <text
@@ -180,7 +182,7 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
               textAnchor="middle"
               className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
             >
-              {last.recorded_at.slice(5)}
+              {formatShortDay(last.recorded_at, locale)}
             </text>
           )}
         </svg>

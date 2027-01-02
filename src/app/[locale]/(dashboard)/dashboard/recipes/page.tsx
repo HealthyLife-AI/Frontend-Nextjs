@@ -2,7 +2,7 @@
 
 import { NextStepEmpty } from "@/components/ui/NextStepEmpty";
 import { useCallback, useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Archive, CheckCircle2, ChefHat, Pencil, Plus, ShieldAlert } from "lucide-react";
 import { useRemembered } from "@/components/ui/useRemembered";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RecipeForm } from "@/components/recipes/RecipeForm";
+import { formatNumber } from "@/lib/patient/names";
 import { archiveRecipe, listRecipes, saveRecipe, updateRecipePlans, type Recipe } from "@/lib/recipes/api";
 
 /**
@@ -21,6 +22,7 @@ export default function RecipesPage() {
   const t = useTranslations("recipes");
   const tGroup = useTranslations("healthRecords.group");
   const { authorizedFetch } = useAuth();
+  const locale = useLocale();
 
   const [recipes, setRecipes] = useRemembered<Recipe[] | null>("recipes", null);
   const [editing, setEditing] = useState<Recipe | "new" | null>(null);
@@ -39,7 +41,8 @@ export default function RecipesPage() {
     load();
   }, [load]);
 
-  const fmt = (n: number) => Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 });
+  // The page's own language, not the browser's: a German one writes 1,234 as "1.234".
+  const fmt = (n: number) => formatNumber(Math.round(n), locale);
 
   return (
     <div className="flex flex-col gap-7">
