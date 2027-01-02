@@ -34,7 +34,8 @@ const RING_VALUE = 0.92;
  * "satellite" cards float over it at different parallax depths:
  *
  * - a notification that cycles through the platform's proactive loop
- *   (adherence alert → WhatsApp reminder → weekly AI summary), which is
+ *   (adherence alert → WhatsApp reminder → weekly AI summary; on the
+ *   English page the patient's request stands in the middle), which is
  *   the product's core promise shown rather than described;
  * - an adherence ring that draws itself to 92% once on screen.
  *
@@ -158,7 +159,7 @@ export function HeroVisual() {
                         {t("patientAdherent")}
                       </span>
                     </div>
-                    <span className="block truncate text-xs text-ink-muted">{t("patientGoal")}</span>
+                    <span className="block text-xs text-ink-muted sm:truncate">{t("patientGoal")}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs">
@@ -167,7 +168,7 @@ export function HeroVisual() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 <Metric label={t("metricCalories")} value="1,650" unit={t("metricCaloriesUnit")} tone="bg-primary" text="text-primary" width="88%" delay="0.3s" />
                 <Metric label={t("metricProtein")} value="118" unit={t("metricProteinUnit")} tone="bg-accent" text="text-accent-active" width="98%" delay="0.45s" />
                 <Metric label={t("metricLogged")} value="12" unit={t("metricLoggedUnit")} tone="bg-status-attention" text="text-status-attention" width="86%" delay="0.6s" />
@@ -184,8 +185,8 @@ export function HeroVisual() {
                       <UtensilsCrossed size={16} strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-ink">{t("mealName")}</div>
-                      <div className="truncate text-[11px] text-ink-muted">{t("mealAlt")}</div>
+                      <div className="text-sm font-semibold text-ink sm:truncate">{t("mealName")}</div>
+                      <div className="text-[11px] text-ink-muted sm:truncate">{t("mealAlt")}</div>
                     </div>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-status-on-track-bg px-2 py-1 text-[11px] font-semibold text-status-on-track">
@@ -298,7 +299,7 @@ function Metric({
   delay: string;
 }) {
   return (
-    <div className="min-w-0 rounded-xl bg-white p-2.5 shadow-card sm:p-3">
+    <div className="min-w-0 rounded-xl bg-white px-2 py-2.5 shadow-card sm:p-3">
       <span className="block truncate text-[11px] text-ink-muted sm:text-xs">{label}</span>
       <div className="mt-0.5 flex flex-wrap items-baseline gap-x-1">
         <span className={`mkt-nums text-lg font-extrabold sm:text-xl ${text}`}>{value}</span>

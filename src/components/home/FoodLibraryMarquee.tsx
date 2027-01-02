@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CountUp } from "./CountUp";
-import { FOOD_LIBRARY, type FoodEntry } from "./foodLibrary";
+import { ENGLISH_FOODS } from "./englishFoods";
+import { FOOD_LIBRARY } from "./foodLibrary";
 import { Reveal } from "./Reveal";
 
 const TONES = ["bg-mkt-mint", "bg-primary", "bg-status-attention", "bg-mkt-emerald"];
@@ -10,7 +11,9 @@ const TONES = ["bg-mkt-mint", "bg-primary", "bg-status-attention", "bg-mkt-emera
  * Two counter-scrolling tickers of the platform's own local food
  * catalog — the honest replacement for a "trusted by" logo strip on a
  * product that has no customer logos to show yet. Each chip is a real
- * seeded dish with its stored kcal/100 g (see `foodLibrary.ts`).
+ * food with its stored kcal/100 g: our own dishes in both names on the
+ * Arabic page (`foodLibrary.ts`), everyday British names on the English
+ * one (`englishFoods.ts`).
  *
  * Pure CSS: the track holds the list twice and translates by half its
  * width, so the loop is seamless. Direction follows `dir` (see
@@ -21,8 +24,9 @@ const TONES = ["bg-mkt-mint", "bg-primary", "bg-status-attention", "bg-mkt-emera
 export async function FoodLibraryMarquee() {
   const t = await getTranslations("home.library");
   const locale = await getLocale();
-  const half = Math.ceil(FOOD_LIBRARY.length / 2);
-  const rows = [FOOD_LIBRARY.slice(0, half), FOOD_LIBRARY.slice(half)];
+  const foods: readonly StripFood[] = locale === "ar" ? FOOD_LIBRARY.map(({ ar, en, kcal }) => ({ name: ar, other: en, kcal })) : ENGLISH_FOODS;
+  const half = Math.ceil(foods.length / 2);
+  const rows = [foods.slice(0, half), foods.slice(half)];
 
   return (
     <section className="relative border-y border-divider bg-white/60 py-12 lg:py-16" aria-label={t("eyebrow")}>
@@ -42,7 +46,7 @@ export async function FoodLibraryMarquee() {
               {[false, true].map((duplicate) => (
                 <div key={String(duplicate)} className="flex shrink-0 gap-3" aria-hidden={duplicate || undefined}>
                   {row.map((food, j) => (
-                    <Chip key={`${food.en}-${j}`} food={food} tone={TONES[(i + j) % TONES.length]} locale={locale} unit={t("kcalUnit")} />
+                    <Chip key={`${food.name}-${j}`} food={food} tone={TONES[(i + j) % TONES.length]} unit={t("kcalUnit")} />
                   ))}
                 </div>
               ))}
@@ -74,15 +78,14 @@ export async function FoodLibraryMarquee() {
   );
 }
 
-function Chip({ food, tone, locale, unit }: { food: FoodEntry; tone: string; locale: string; unit: string }) {
-  const primary = locale === "ar" ? food.ar : food.en;
-  const secondary = locale === "ar" ? food.en : food.ar;
+type StripFood = { name: string; other?: string; kcal: number };
 
+function Chip({ food, tone, unit }: { food: StripFood; tone: string; unit: string }) {
   return (
     <span className="inline-flex shrink-0 items-center gap-3 rounded-full border border-ink/[0.07] bg-white px-4 py-2 shadow-[0_1px_2px_rgba(11,46,48,0.04)] transition-colors hover:border-primary/30">
       <span className={`h-2 w-2 rounded-full ${tone}`} aria-hidden="true" />
-      <span className="text-sm font-semibold text-ink">{primary}</span>
-      <span className="text-xs text-ink-muted/80">{secondary}</span>
+      <span className="text-sm font-semibold text-ink">{food.name}</span>
+      {food.other && <span className="text-xs text-ink-muted/80">{food.other}</span>}
       <span className="mkt-nums rounded-full bg-canvas px-2 py-0.5 text-[11px] font-semibold text-mkt-teal-deep">
         {food.kcal} <span className="font-normal text-ink-muted">{unit}</span>
       </span>

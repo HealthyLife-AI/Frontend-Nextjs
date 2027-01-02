@@ -36,9 +36,10 @@ const ITEMS: { icon: LucideIcon; n: ItemNumber }[] = [
  * (request reasons, review ratings, intervals).
  *
  * The wide closing card shows the morning message as the patient gets
- * it: the 07:30 push and the reminder lines `TodaySummary` writes,
- * word for word in Arabic. Medical reports are left out while
- * MEDICAL_REPORTS_ENABLED is off by default.
+ * it, word for word. In Arabic that is the app: the 07:30 push and the
+ * reminder lines `TodaySummary` writes. In English it is the page in the
+ * browser: the same message, and what `TodayNotices` shows. Medical
+ * reports are left out while MEDICAL_REPORTS_ENABLED is off by default.
  */
 export async function BetweenVisitsSection() {
   const t = await getTranslations("home.betweenVisits");

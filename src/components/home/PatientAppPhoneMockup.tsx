@@ -1,17 +1,26 @@
 import type { CSSProperties } from "react";
-import { CalendarClock, Check, Footprints, ShoppingCart, Sparkles, User, UtensilsCrossed, Video } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { CalendarClock, CalendarDays, Check, CircleUserRound, ClipboardCheck, Footprints, House, MessageCircleHeart, ShoppingCart, Sparkles, TrendingUp, User, UtensilsCrossed, Video } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+
+/** What goes with the words: the icon of the row under the appointment, those of the tab bar (`nav` in the messages), and the room in the two buttons. */
+const APP = { row: Footprints, tabs: [UtensilsCrossed, Sparkles, ShoppingCart, User], button: "px-3" };
+const BROWSER_PAGE = { row: ClipboardCheck, tabs: [House, CalendarDays, TrendingUp, MessageCircleHeart, CircleUserRound], button: "px-2 whitespace-nowrap" };
 
 /**
- * The client app's home screen in a phone frame, showing only what the
- * app really has: today's appointment reminder and plan activity (both
- * from the morning summary, `TodaySummary` on the backend) above today's
- * meals. There is deliberately no water tracker or streak — the app has
- * neither, and the page shouldn't promise them. Every color is a token;
- * the rows rise when the surrounding `Reveal` marks the block in view.
+ * What the patient sees, in a phone frame, showing only what is really
+ * there. On the Arabic page it is the app: today's appointment reminder
+ * and plan activity (both from the morning summary, `TodaySummary` on
+ * the backend) above today's meals. On the English page it is the page a
+ * patient opens in the browser, with its own words and tabs
+ * (`home.test.ts` holds them to it). There is deliberately no water
+ * tracker or streak — neither has one, and the page shouldn't promise
+ * them. Every color is a token; the rows rise when the surrounding
+ * `Reveal` marks the block in view.
  */
 export function PatientAppPhoneMockup({ className = "" }: { className?: string }) {
   const m = useTranslations("home.patientApp.mockup");
+  const { row: RowIcon, tabs, button } = useLocale() === "ar" ? APP : BROWSER_PAGE;
+  const nav = m.raw("nav") as string[];
 
   return (
     <div className={`relative ${className}`}>
@@ -55,20 +64,20 @@ export function PatientAppPhoneMockup({ className = "" }: { className?: string }
             </span>
           </div>
 
-          {/* Today's activity — informational in the app (no calorie burn, no check-off). */}
+          {/* Today's activity (informational in the app: no calorie burn, no check-off), or the check-in waiting for an answer. */}
           <div className="mkt-rise flex items-center justify-between gap-2 rounded-2xl border border-divider bg-white p-2.5" style={{ "--i": 1 } as CSSProperties}>
             <div className="flex min-w-0 items-center gap-2">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-mkt-mint-bg text-mkt-emerald-deep">
-                <Footprints size={16} strokeWidth={2} />
+                <RowIcon size={16} strokeWidth={2} />
               </span>
               <div className="min-w-0 text-start">
-                <div className="text-[9px] font-semibold text-ink-muted">{m("activityLabel")}</div>
-                <div className="truncate text-[11px] font-extrabold text-ink">{m("activityName")}</div>
+                <div className="text-[9px] font-semibold text-ink-muted">{m("rowLabel")}</div>
+                <div className="truncate text-[11px] font-extrabold text-ink">{m("rowName")}</div>
               </div>
             </div>
             <div className="shrink-0 text-end">
-              <div className="mkt-nums text-[11px] font-black text-mkt-emerald-deep">{m("activityMinutes")}</div>
-              <div className="text-[9px] font-medium text-ink-muted">{m("activityTimes")}</div>
+              <div className="mkt-nums text-[11px] font-black text-mkt-emerald-deep">{m("rowValue")}</div>
+              <div className="text-[9px] font-medium text-ink-muted">{m("rowNote")}</div>
             </div>
           </div>
 
@@ -96,33 +105,23 @@ export function PatientAppPhoneMockup({ className = "" }: { className?: string }
               </div>
               <div className="text-start text-xs font-extrabold text-ink">{m("lunchName")}</div>
               <div className="flex items-center gap-2">
-                <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-mkt-emerald-deep to-mkt-mint px-3 py-1.5 text-[11px] font-bold text-white">
+                <span className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-mkt-emerald-deep to-mkt-mint py-1.5 text-[11px] font-bold text-white ${button}`}>
                   <Check size={12} strokeWidth={3} />
                   {m("markEaten")}
                 </span>
-                <span className="rounded-xl border border-border bg-white px-3 py-1.5 text-[11px] font-semibold text-ink">{m("swapMeal")}</span>
+                <span className={`rounded-xl border border-border bg-white py-1.5 text-[11px] font-semibold text-ink ${button}`}>{m("swapMeal")}</span>
               </div>
             </div>
           </div>
 
           {/* Tab bar */}
           <div className="flex items-center justify-between border-t border-divider px-1 pt-3 text-[10px] font-semibold text-ink-muted">
-            <span className="flex flex-col items-center gap-1 text-mkt-emerald-deep">
-              <UtensilsCrossed size={16} />
-              {m("navToday")}
-            </span>
-            <span className="flex flex-col items-center gap-1">
-              <Sparkles size={16} />
-              {m("navPlan")}
-            </span>
-            <span className="flex flex-col items-center gap-1">
-              <ShoppingCart size={16} />
-              {m("navShopping")}
-            </span>
-            <span className="flex flex-col items-center gap-1">
-              <User size={16} />
-              {m("navProfile")}
-            </span>
+            {tabs.map((Icon, i) => (
+              <span key={nav[i]} className={`flex flex-col items-center gap-1 ${i === 0 ? "text-mkt-emerald-deep" : ""}`}>
+                <Icon size={16} />
+                {nav[i]}
+              </span>
+            ))}
           </div>
         </div>
       </div>

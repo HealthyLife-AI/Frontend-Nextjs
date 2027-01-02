@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import {
   Activity,
   Check,
+  ChefHat,
   ClipboardCheck,
   Gauge,
   HeartPulse,
@@ -12,12 +13,13 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const ITEMS: {
   icon: LucideIcon;
+  englishIcon?: LucideIcon;
   titleKey: "item1Title" | "item2Title" | "item3Title" | "item4Title" | "item5Title" | "item6Title";
   bodyKey: "item1Body" | "item2Body" | "item3Body" | "item4Body" | "item5Body" | "item6Body";
 }[] = [
@@ -25,7 +27,7 @@ const ITEMS: {
   { icon: Activity, titleKey: "item2Title", bodyKey: "item2Body" },
   { icon: Gauge, titleKey: "item3Title", bodyKey: "item3Body" },
   { icon: HeartPulse, titleKey: "item4Title", bodyKey: "item4Body" },
-  { icon: Wallet, titleKey: "item5Title", bodyKey: "item5Body" },
+  { icon: Wallet, englishIcon: ChefHat, titleKey: "item5Title", bodyKey: "item5Body" },
   { icon: Printer, titleKey: "item6Title", bodyKey: "item6Body" },
 ];
 
@@ -33,9 +35,11 @@ const ITEMS: {
  * The plan designer's clinical checks, which the rest of the page only
  * hints at: allergen conflicts, glycemic index/load and sodium warnings
  * (`NutritionWarningService`, shown per food while building), the
- * Mifflin-St Jeor suggestion and guideline floor, cost/prep preferences,
- * and print/templates. Six short items beside one "plan check" card
- * that shows those warnings the way the designer words them.
+ * Mifflin-St Jeor suggestion and guideline floor, cost/prep preferences
+ * (the nutritionist's own recipes on the English page: food costs are only
+ * known for our own market), and print/templates. Six short items beside
+ * one "plan check" card that shows those warnings the way the designer
+ * words them.
  *
  * The card is self-consistent on purpose: Sara's conditions are listed
  * so each warning has its reason (glycemic → insulin resistance, sodium
@@ -44,6 +48,8 @@ const ITEMS: {
  */
 export async function ClinicalChecksSection() {
   const t = await getTranslations("home.clinical");
+  const arabic = (await getLocale()) === "ar";
+  const items = ITEMS.map((item) => ({ ...item, icon: arabic ? item.icon : (item.englishIcon ?? item.icon) }));
 
   return (
     <section id="clinical" className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
@@ -65,7 +71,7 @@ export async function ClinicalChecksSection() {
           />
 
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-            {ITEMS.map(({ icon: Icon, titleKey, bodyKey }, i) => (
+            {items.map(({ icon: Icon, titleKey, bodyKey }, i) => (
               <Reveal key={titleKey} delayMs={i * 60}>
                 <div className="flex items-start gap-3 text-start">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mkt-mint-bg text-mkt-emerald-deep ring-1 ring-mkt-mint-border">
@@ -147,8 +153,8 @@ async function PlanCheckCard() {
                     <Icon size={16} strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <div className="mkt-nums truncate text-sm font-semibold text-ink">{t(foodKey)}</div>
-                    <div className="mkt-nums truncate text-xs text-ink-muted">{t(noteKey)}</div>
+                    <div className="mkt-nums text-sm font-semibold text-ink sm:truncate">{t(foodKey)}</div>
+                    <div className="mkt-nums text-xs text-ink-muted sm:truncate">{t(noteKey)}</div>
                   </div>
                 </div>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${tone}`}>{t(tagKey)}</span>

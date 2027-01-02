@@ -27,11 +27,14 @@ import { HomeFooter } from "@/components/home/HomeFooter";
  *
  * Redesigned as a product-led page in the idiom of contemporary software
  * landing pages: an aurora hero with the product itself as the visual,
- * the real local food library as the "proof" strip, a scroll-driven
- * "how it works", a bento feature grid, the plan designer's clinical
- * checks, the client app, the follow-up loop between visits, and a dark
- * closing band. Motion
- * is the page's signature — word-by-word headline, a dashboard that
+ * the real food library as the "proof" strip, a scroll-driven "how it
+ * works", a bento feature grid, the plan designer's clinical checks, the
+ * patient's side, the follow-up loop between visits, and a dark closing
+ * band. The English page is not a translation of the Arabic one: it has
+ * words, foods and a phone of its own (`design-system-rules.md` §0,
+ * 2027-01-02).
+ *
+ * Motion is the page's signature — word-by-word headline, a dashboard that
  * levels out in 3D, cursor spotlight on cards, a typing AI summary — and
  * all of it is transform/opacity only and switched off under
  * `prefers-reduced-motion` (see the "Homepage motion" block in
@@ -43,7 +46,7 @@ import { HomeFooter } from "@/components/home/HomeFooter";
  * apply throughout. Copy honesty is unchanged: no invented customer
  * logos, testimonials or statistics — every number on the page is
  * either illustrative mockup data (as before) or real catalog data
- * (`foodLibrary.ts`).
+ * (`foodLibrary.ts`, `englishFoods.ts`).
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

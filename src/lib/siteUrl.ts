@@ -15,11 +15,12 @@ export const SITE_URL = siteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 /**
  * The pages search engines may list, in both languages, and the day the content of
- * each last changed. The sitemap repeats these dates, and search engines only trust
- * them while they are true: change one when the page changes, not on every release.
+ * each last changed (`english` when that page alone changed later). The sitemap repeats
+ * these dates, and search engines only trust them while they are true: change one when
+ * the page changes, not on every release.
  */
-export const PUBLIC_PAGES: readonly { path: string; updated: string }[] = [
-  { path: "", updated: "2026-12-27" },
+export const PUBLIC_PAGES: readonly { path: string; updated: string; english?: string }[] = [
+  { path: "", updated: "2026-12-27", english: "2027-01-02" },
   ...GUIDES.map(({ slug, updated }) => ({ path: `/${slug}`, updated })),
   { path: "/about", updated: "2026-12-27" },
   { path: "/privacy", updated: PRIVACY_LAST_UPDATED },
@@ -52,7 +53,7 @@ export function publicPageMetadata(locale: string, path: `/${string}` | "", name
   return {
     ...text,
     alternates: { canonical: url, languages: languageUrls(path) },
-    openGraph: { type: "website" as const, siteName: BRAND, locale: locale === "ar" ? "ar_AR" : "en_US", url, ...text, images: [image] },
+    openGraph: { type: "website" as const, siteName: BRAND, locale: locale === "ar" ? "ar_AR" : "en_GB", url, ...text, images: [image] },
     twitter: { card: "summary_large_image" as const, ...text, images: [image.url] },
   };
 }

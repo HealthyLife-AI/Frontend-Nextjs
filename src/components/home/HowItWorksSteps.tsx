@@ -19,7 +19,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const STEPS: {
   icon: LucideIcon;
@@ -77,8 +77,9 @@ export function HowItWorksSteps() {
                 the viewport edge and forced a horizontal scrollbar on the whole page. */}
             <div className="pointer-events-none absolute -inset-3 -z-10 rounded-[2.5rem] bg-gradient-to-br from-mkt-glow/25 via-transparent to-mkt-sky/40 blur-2xl sm:-inset-6" aria-hidden="true" />
             {/* Below `sm` the scenes share one grid cell, so the panel is as tall as the tallest
-                scene (a fixed min-height clipped scenes 1 and 3 on phones); from `sm` up they are
-                absolutely positioned in a fixed-aspect panel. Either way they crossfade in place. */}
+                scene (a fixed min-height clipped scenes 1 and 3 on phones) and names wrap; from
+                `sm` up they are absolutely positioned in a fixed-aspect panel. Either way they
+                crossfade in place. */}
             <div className="relative grid overflow-hidden rounded-3xl border border-white/80 bg-white/80 p-3 shadow-float ring-1 ring-ink/[0.06] backdrop-blur-xl sm:block sm:aspect-[4/3.1] sm:p-4">
               <div className="mkt-dots absolute inset-0 -z-0 opacity-70" aria-hidden="true" />
               <InviteScene active={active === 0} />
@@ -153,7 +154,7 @@ export function HowItWorksSteps() {
 
 function SceneFrame({ active, children }: { active: boolean; children: React.ReactNode }) {
   return (
-    <div data-active={active ? "" : undefined} aria-hidden={!active} className="mkt-scene relative flex flex-col [grid-area:1/1] sm:absolute sm:inset-4">
+    <div data-active={active ? "" : undefined} aria-hidden={!active} className="mkt-scene relative flex min-w-0 flex-col [grid-area:1/1] sm:absolute sm:inset-4">
       {children}
     </div>
   );
@@ -262,7 +263,7 @@ function PlanScene({ active }: { active: boolean }) {
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[11px] font-semibold text-ink-muted">{t("lunch")}</div>
-                <div className="truncate text-sm font-bold text-ink">{t("lunchMeal")}</div>
+                <div className="text-sm font-bold text-ink sm:truncate">{t("lunchMeal")}</div>
               </div>
               <span className="mkt-nums shrink-0 text-sm font-bold text-primary">540</span>
             </div>
@@ -296,7 +297,7 @@ function MealRow({ i, label, meal, kcal }: { i: number; label: string; meal: str
     <Rise i={i} className="flex items-center justify-between gap-3 rounded-2xl border border-divider bg-white px-3 py-2.5 text-start shadow-card">
       <div className="min-w-0">
         <div className="text-[11px] font-semibold text-ink-muted">{label}</div>
-        <div className="truncate text-sm font-semibold text-ink">{meal}</div>
+        <div className="text-sm font-semibold text-ink sm:truncate">{meal}</div>
       </div>
       <span className="mkt-nums shrink-0 text-sm font-bold text-ink-muted">{kcal}</span>
     </Rise>
@@ -305,6 +306,7 @@ function MealRow({ i, label, meal, kcal }: { i: number; label: string; meal: str
 
 function WatchScene({ active }: { active: boolean }) {
   const t = useTranslations("home.howItWorks.scene3");
+  const locale = useLocale();
   // Three daily-check alerts plus one patient request — the same two queues the
   // nutritionist's home screen shows each morning.
   const alerts: {
@@ -335,7 +337,7 @@ function WatchScene({ active }: { active: boolean }) {
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
                   <Icon size={15} strokeWidth={2} />
                 </span>
-                <span className="truncate text-sm font-semibold text-ink">{t(textKey)}</span>
+                <span className="text-sm font-semibold text-ink sm:truncate">{t(textKey)}</span>
               </div>
               <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${tone}`}>{t(tagKey)}</span>
             </Rise>
@@ -348,7 +350,7 @@ function WatchScene({ active }: { active: boolean }) {
               {t("summaryTitle")}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-              <Languages size={11} /> AR
+              <Languages size={11} /> {locale.toUpperCase()}
             </span>
           </div>
           <p className="text-[13px] leading-relaxed text-ink">{t("summaryBody")}</p>
