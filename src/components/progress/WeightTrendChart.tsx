@@ -166,11 +166,11 @@ export function WeightTrendChart({ points }: { points: WeightTrendPoint[] }) {
             </g>
           ))}
 
-          {/* Selective direct labels: the two ends, never every point. */}
+          {/* Selective direct labels: the two ends, never every point. The first starts at its point, clear of the axis. */}
           <text
-            x={x(0)}
+            x={points.length > 1 ? x(0) - 4 : x(0)}
             y={y(first.weight_kg) - 12}
-            textAnchor="middle"
+            textAnchor={points.length > 1 ? "start" : "middle"}
             className="fill-[var(--color-ink-muted)] text-[10px] tabular-nums"
           >
             {formatAxisDay(first.recorded_at, locale)}
