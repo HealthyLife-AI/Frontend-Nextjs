@@ -128,6 +128,8 @@ export type HealthProfile = {
   gender: Gender;
   activity_level: ActivityLevel;
   health_conditions: string[];
+  /** Those written as free text before conditions were ticked from a list. An older server leaves it out. */
+  unmapped_conditions?: string[];
   medications: Medication[];
   allergies: string[];
   food_preferences: string[];
