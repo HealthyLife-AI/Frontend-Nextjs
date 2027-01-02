@@ -129,6 +129,23 @@ the button waiting for ever. (Reading still rejects, so a page does not take
 where the button is: inside the dialog when there is one, and with
 `ref={intoView}` when the message can be off the screen.
 
+**English addendum, 2027-01-02.** The English pages are for readers in Britain and
+Europe as much as for ours:
+
+1. **British words, and one for each thing** ("coeliac", "fibre", "catalogue").
+   Whoever is looked after is a "patient" everywhere behind the sign-in;
+   `wording.test.ts` fails until it is so.
+2. **The day comes before the month** ("5 Dec 2026"), on the reader's own clock:
+   `lib/format/date.ts`, never `useFormatter` or `toLocaleString` without the
+   page's language.
+3. **Names in a row go through `joinList`**, and an initial through `bareName`
+   ("Dr Emma" is E): `lib/format/text.ts`.
+4. **The server writes in the page's language**, in the field without a suffix.
+   Show `x.text ?? x.text_ar` with `dir="auto"`, so an older server still has
+   something to say.
+5. **A country is picked by name and shown as its code** (`CountryCodeSelect`),
+   starting from the nutritionist's own.
+
 Previous rule, kept for context:
 
 > "Stitch mockups are references; the code must conform to these tokens,
